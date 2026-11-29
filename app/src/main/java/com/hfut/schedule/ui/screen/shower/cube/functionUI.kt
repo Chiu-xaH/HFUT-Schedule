@@ -68,7 +68,7 @@ fun GuaGuaSettings(innerPadding: PaddingValues) {
 //                           Icon(painterResource(id = R.drawable.reset_iso), contentDescription = EMPTY_STRING)
 //                       },
 //                       trailingContent = {
-//                           Switch(checked = autoUseCode, onCheckedChange = { autoUseCode = it })
+//                           CustomSwitch(checked = autoUseCode, onCheckedChange = { autoUseCode = it })
 //                       },
 //                       modifier = Modifier.clickable { autoUseCode = !autoUseCode }
 //                   )

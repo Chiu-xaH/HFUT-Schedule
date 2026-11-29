@@ -32,6 +32,7 @@ import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.saveString
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.ui.component.container.TransplantListItem
+import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.EMPTY_STRING
@@ -62,7 +63,7 @@ fun LockUI(innerPadding : PaddingValues,hazeState: HazeState) {
                 Icon(painter = painterResource(id = R.drawable.lock), contentDescription = EMPTY_STRING)
             },
             trailingContent = {
-                Switch(checked = pin, onCheckedChange = {_->
+                CustomSwitch(checked = pin, onCheckedChange = {_->
                     showDialog = true
                 })
             }

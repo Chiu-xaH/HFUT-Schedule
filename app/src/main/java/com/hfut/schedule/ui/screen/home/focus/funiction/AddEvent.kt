@@ -139,6 +139,7 @@ import com.hfut.schedule.ui.component.icon.BrushIcon
 import com.hfut.schedule.ui.component.icon.LoadingIcon
 import com.hfut.schedule.ui.component.input.CustomTextField
 import com.hfut.schedule.ui.component.input.WheelPicker
+import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.status.StatusIcon
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
@@ -1334,7 +1335,7 @@ fun AddEventUI(
                 CardListItem(
                     headlineContent = { Text("同时克隆卡片至本地")},
                     supportingContent = { Text(if(isClone)"上传卡片时，同时添加入本地聚焦当中" else "仅共享卡片 自己无需使用")},
-                    trailingContent = { Switch(checked = isClone, onCheckedChange = { ch -> isClone = ch }) },
+                    trailingContent = { CustomSwitch(checked = isClone, onCheckedChange = { ch -> isClone = ch }) },
                     modifier = Modifier.clickable { isClone = !isClone }
                 )
                 Spacer(Modifier.height(5.dp))

@@ -37,6 +37,7 @@ import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.hfut.schedule.ui.component.media.SimpleVideo
 import com.hfut.schedule.ui.component.media.checkOrDownloadVideo
+import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.nav.destination.SettingsAiApiKeyDestination
 import com.hfut.schedule.ui.nav.destination.SettingsHuiXinPasswordDestination
@@ -129,7 +130,7 @@ fun NetworkSettingsScreen(
                     headlineContent = { Text(text = stringResource(R.string.network_settings_auto_refresh_login_title)) },
                     supportingContent = { Text(text = stringResource(R.string.network_settings_auto_refresh_login_description)) },
                     leadingContent = { Icon(painterResource(R.drawable.rotate_auto), contentDescription = "Localized description",) },
-                    trailingContent = { Switch(checked = false, enabled = false, onCheckedChange = { showDevelopingToast() })},
+                    trailingContent = { CustomSwitch(checked = false, enabled = false, onCheckedChange = { showDevelopingToast() })},
                     modifier = Modifier.clickable { showDevelopingToast() }
                 )
                 PaddingHorizontalDivider()
@@ -165,7 +166,7 @@ fun NetworkSettingsScreen(
                     headlineContent = { Text(text = stringResource(R.string.network_settings_update_data_title)) },
                     supportingContent = { Text(text = stringResource(R.string.network_settings_update_data_description)) },
                     leadingContent = { Icon(painterResource(R.drawable.cloud_upload), contentDescription = "Localized description",) },
-                    trailingContent = { Switch(
+                    trailingContent = { CustomSwitch(
                         checked = enableUserTrack,
                         onCheckedChange = {
                             scope.launch {

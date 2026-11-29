@@ -41,6 +41,7 @@ import com.hfut.schedule.logic.util.sys.PermissionSet
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
+import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.ScrollText
@@ -91,7 +92,7 @@ fun DownloadMLUI(innerPadding : PaddingValues) {
             TransplantListItem(
                 headlineContent = { Text("图片验证码自动填充") },
                 trailingContent = {
-                    Switch(
+                    CustomSwitch(
                         checked = enableOcrCaptcha,
                         onCheckedChange = {
                             scope.launch {

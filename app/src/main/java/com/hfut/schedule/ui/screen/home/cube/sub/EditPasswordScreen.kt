@@ -40,6 +40,7 @@ import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.hfut.schedule.ui.component.icon.LoadingIcon
 import com.hfut.schedule.ui.component.input.CustomTextField
+import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getHuiXinPsk
@@ -156,7 +157,7 @@ fun EditHuixXinPasswordScreen(innerPadding : PaddingValues) {
                             Text("若已不是当前密码,请重新切换开关以录入新密码到本地")
                         }
                     },
-                    trailingContent = { Switch(checked = useEditedPwd, onCheckedChange = {
+                    trailingContent = { CustomSwitch(checked = useEditedPwd, onCheckedChange = {
                         click()
                     }) },
                     leadingContent = { Icon(painterResource(R.drawable.edit),null) },
@@ -262,7 +263,7 @@ fun EditHuixXinPasswordScreen(innerPadding : PaddingValues) {
                                     Text("若已不是当前密码,请重新切换开关以录入新密码到本地")
                                 }
                             },
-                            trailingContent = { Switch(checked = useEditedPwd, onCheckedChange = {
+                            trailingContent = { CustomSwitch(checked = useEditedPwd, onCheckedChange = {
                                 click()
                             }) },
                             leadingContent = { Icon(painterResource(R.drawable.edit),null) },

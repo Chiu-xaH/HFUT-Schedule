@@ -53,6 +53,7 @@ import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.hfut.schedule.ui.component.input.CustomTextField
 import com.hfut.schedule.ui.component.screen.pager.CustomTabRow
+import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.nav.destination.WebVpnDestination
 
 import com.hfut.schedule.ui.screen.home.search.function.my.webLab.isValidWebUrl
@@ -386,7 +387,7 @@ private fun EnableGlobalWebVpn(
         headlineContent = { Text("全局WebVpn")},
         supportingContent = { Text("打开后,App内所有打开网页的场景都将自动转换为WebVpn链接;仅登录WebVpn时可打开,退出App后自动关闭")},
         trailingContent = {
-            Switch(checked = enable, enabled = webVpn, onCheckedChange = {
+            CustomSwitch(checked = enable, enabled = webVpn, onCheckedChange = {
                 switch()
             })
         },

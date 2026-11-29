@@ -50,6 +50,7 @@ import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.hfut.schedule.ui.component.icon.LoadingIcon
+import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.nav.destination.SettingsBackupDestination
 import com.hfut.schedule.ui.nav.destination.VersionInfoDestination
@@ -189,8 +190,8 @@ fun FixUI(
                     Text("打开后，将禁用数据库，防止版本升级造成崩溃影响整个应用")
                 },
                 trailingContent = {
-                    Switch(
-                        !enableDataStore,
+                    CustomSwitch(
+                        checked = !enableDataStore,
                         onCheckedChange = {
                             scope.launch {
                                 DataStoreManager.saveEnableDataStore(!enableDataStore)
@@ -323,7 +324,7 @@ fun BugShare() {
             CrashHandler.enableSaveLogToFile = !CrashHandler.enableSaveLogToFile
         },
         trailingContent = {
-            Switch(checked = CrashHandler.enableSaveLogToFile, onCheckedChange = {
+            CustomSwitch(checked = CrashHandler.enableSaveLogToFile, onCheckedChange = {
                 activity?.let { PermissionSet.checkAndRequestStoragePermission(it) }
                 CrashHandler.enableSaveLogToFile = !CrashHandler.enableSaveLogToFile
             })

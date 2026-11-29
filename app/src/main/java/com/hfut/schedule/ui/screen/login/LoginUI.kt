@@ -94,6 +94,7 @@ import com.hfut.schedule.ui.component.input.CustomTextField
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.ui.component.network.UrlImageWithAutoOcr
 import com.hfut.schedule.ui.component.screen.Party
+import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.BottomSheetTopBar
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.screen.card.function.main.RefreshHuiXin
@@ -544,7 +545,7 @@ fun LoginScreen(
                                             Icon(painterResource(R.drawable.arrow_split),null)
                                         },
                                         trailingContent = {
-                                            Switch(checked = GlobalUiStateHolder.excludeJxglstu,onCheckedChange = { ch ->
+                                            CustomSwitch(checked = GlobalUiStateHolder.excludeJxglstu,onCheckedChange = { ch ->
                                                 scope.launch {
                                                     GlobalUiStateHolder.excludeJxglstu = !GlobalUiStateHolder.excludeJxglstu
                                                     refresh(vm)
@@ -560,7 +561,7 @@ fun LoginScreen(
                                     supportingContent = { Text("外地访问支持刷新教务系统和访问内网链接,不受教务封网限制;\n登陆成功后，在 查询中心-WebVpn 可打开全局WebVpn，即可直接登录使用大创系统、图书馆、一些封网的通知公告等内容")},
                                     leadingContent = { Icon(painterResource(R.drawable.vpn_key),null) },
                                     trailingContent = {
-                                        Switch(checked = GlobalUiStateHolder.webVpn,onCheckedChange = {
+                                        CustomSwitch(checked = GlobalUiStateHolder.webVpn,onCheckedChange = {
                                             GlobalUiStateHolder.switchWebVpn()
                                         })
                                     },
