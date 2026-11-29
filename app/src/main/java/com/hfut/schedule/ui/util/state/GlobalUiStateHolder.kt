@@ -59,6 +59,7 @@ object GlobalUiStateHolder {
     var postedUse = false
     var dragWeekButtonHeight by mutableStateOf(0.dp)
     var excludeJxglstu by mutableStateOf(false)
+    var ab by mutableStateOf(false)
 
     var shaderState by mutableStateOf<ShaderState?>(null)
 

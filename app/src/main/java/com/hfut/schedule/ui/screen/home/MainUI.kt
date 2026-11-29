@@ -28,6 +28,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -151,6 +152,7 @@ import com.hfut.schedule.ui.model.NavigationBarIcon
 import com.hfut.schedule.ui.model.NavigationBarItemDataDynamic
 import com.hfut.schedule.ui.model.NavigationBarItemDynamicIconModern
 import com.hfut.schedule.ui.model.NewNavigationBarItemData
+import com.hfut.schedule.ui.model.choice.ColorMode
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
 import com.hfut.schedule.ui.nav.destination.ControlCenterDestination
 import com.hfut.schedule.ui.nav.destination.FunctionsSortDestination
@@ -185,10 +187,14 @@ import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.navigationBarSupplementPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.style.special.backDropSource
+import com.hfut.schedule.ui.style.special.enableEffect
 import com.hfut.schedule.ui.style.special.newBottomBarBlur
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
+import com.hfut.schedule.ui.theme.DifferentTheme
+import com.hfut.schedule.ui.theme.Theme
 import com.hfut.schedule.ui.theme.warnColor
+import com.hfut.schedule.ui.util.isThemeDark
 import com.hfut.schedule.ui.util.loadBitmap
 import com.hfut.schedule.ui.util.nav2Composable
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
@@ -223,6 +229,7 @@ import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import sh.calvin.reorderable.ReorderableItem
@@ -369,6 +376,7 @@ fun MainScreen(
 
     val customBackground by DataStoreManager.customBackground.collectAsState(initial = EMPTY_STRING)
     val useCustomBackground = customBackground != EMPTY_STRING
+    val inCustomBackgroundCalendar = targetPage == CALENDAR && useCustomBackground
     val context = LocalContext.current
     var zhiJianStudentId by rememberSaveable { mutableStateOf(getPersonInfo().getStudentIdFinally() ?: EMPTY_STRING) }
     // 捏合手势
@@ -404,596 +412,608 @@ fun MainScreen(
         )
     }
 
-    Scaffold (
-        modifier = Modifier.let {
-            if (targetPage != CALENDAR) {
-                it.nestedScroll(scrollBehavior.nestedScrollConnection)
-            } else {
-                it
+    val currentColorModeIndex by DataStoreManager.colorModeForCalendar.collectAsState(initial = ColorMode.AUTO.code)
+    Theme(
+        if(inCustomBackgroundCalendar) {
+            when(currentColorModeIndex) {
+                ColorMode.DARK.code -> true
+                ColorMode.LIGHT.code -> false
+                else -> isThemeDark()
             }
-        },
-        floatingActionButton = {
-            val dest = AddEventDestination(origin = HomeDestination(FOCUS).key)
-            AnimatedVisibility(
-                enter = scaleIn(),
-                exit = scaleOut(),
-                visible = isNavigationIconVisible && (targetPage == FOCUS)
-            ) {
-                SharedContainer(
-                    key = dest.key,
-                    shape = (FloatingActionButtonDefaults.shape as? CornerBasedShape) ?: MaterialTheme.shapes.large,
-                    containerColor = FloatingActionButtonDefaults.containerColor,
-                ) {
-                    FloatingActionButton(
-                        shape = NoneRoundShape,
-                        elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
-                        onClick = {
-                            navHostTopController.push(dest)
-                        },
-                    ) {
-                        Icon(
-                            painterResource(AddEventDestination.ADD_ICON),
-                            "Add Button",
-                        )
-                    }
-                }
-            }
-        },
-        topBar = {
-            Column(
-                modifier = Modifier.let {
-                    if(targetPage == CALENDAR && useCustomBackground) {
-                       it
-                    } else {
-                        it.topBarBlur(
-                            hazeState,
-                            backgroundColor = if(targetPage == SETTINGS) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surface
-                        )
-                    }
-                }
-            ) {
+        } else {
+            isThemeDark()
+        }
+    ) {
+        Scaffold (
+            modifier = Modifier.let {
                 if (targetPage != CALENDAR) {
-                    MediumTopAppBar(
-                        colors = topBarTransplantColor(),
-                        navigationIcon = {
-                            if (targetPage == FOCUS && isNavigationIconVisible && celebrationText != null) {
-                                Box(modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP - 7.dp)) {
-                                    ScrollText(
-                                        text = celebrationText,
-                                        style = MaterialTheme.typography.headlineMedium,
-                                        color = MaterialTheme.colorScheme.secondaryContainer
-                                    )
-                                }
-                            }
-                        },
-                        title = {
-                            ScrollText(
-                                topBarText(targetPage,context),
-                                modifier = Modifier.controlCenterDrag(),
-                                style = topBarTitleStyle()
-                            )
-                        },
-                        actions = {
-                            when (targetPage) {
-                                FUNCTIONS -> {
-                                    Row(modifier = Modifier.padding(horizontal = BUTTON_END_PADDING)){
-                                        LiquidButton(
-                                            onClick = {
-                                                navHostTopController.push(
-                                                    FunctionsSortDestination,
-                                                    effect = SlideTransitionEffect()
-                                                )
-                                            },
-                                            backdrop = backdrop,
-                                            isCircle = true,
-                                        ) {
-                                            Icon(
-                                                painterResource(id = R.drawable.edit),
-                                                contentDescription = EMPTY_STRING,
-                                            )
-                                        }
-                                        Spacer(Modifier.width(BUTTON_PADDING))
-                                        LiquidButton(
-                                            onClick = {
-                                                showSearch = !showSearch
-                                            },
-                                            backdrop = backdrop,
-                                            isCircle = true,
-                                        ) {
-                                            Icon(
-                                                painterResource(id = R.drawable.search),
-                                                contentDescription = EMPTY_STRING,
-                                            )
-                                        }
-                                    }
-                                }
-
-                                FOCUS -> {
-                                    Row(modifier = Modifier.padding(end = APP_HORIZONTAL_DP-CARD_NORMAL_DP)) {
-                                        // ApiToSupabase(vm)
-                                        LiquidButton(
-                                            onClick = {
-                                                navHostTopController.push(NotificationBoxDestination, effect = SlideTransitionEffect(Direction.BOTTOM))
-                                            },
-                                            backdrop = backdrop,
-                                            isCircle = count == 0
-                                        ) {
-                                            BadgedBox(badge = {
-                                                if (count != 0) {
-                                                    Badge {
-                                                        Text(text = count.toString())
-                                                    }
-                                                }
-                                            }) {
-                                                Icon(
-                                                    painterResource(NotificationBoxDestination.icon),
-                                                    contentDescription = EMPTY_STRING
-                                                )
-                                            }
-                                        }
-                                        Spacer(Modifier.width(BUTTON_PADDING))
-                                        if (ifSaved) {
-                                            LiquidButton(
-                                                onClick = {
-                                                    refreshLogin(context)
-                                                },
-                                                backdrop = backdrop,
-                                                isCircle = true,
-                                            ) {
-                                                Icon(
-                                                    painter = painterResource(id = R.drawable.login),
-                                                    contentDescription = EMPTY_STRING,
-                                                )
-                                            }
-                                        } else {
-                                            LiquidButton(
-                                                onClick = {},
-                                                backdrop = backdrop,
-                                                isCircle = false,
-                                            ) {
-                                                Text(
-                                                    text = if (GlobalUiStateHolder.webVpn) "WebVpn" else "已登录",
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                                SETTINGS -> {
-                                   Row(modifier = Modifier.padding(end = APP_HORIZONTAL_DP-CARD_NORMAL_DP)) {
-                                       val enableDataStore by DataStoreManager.enableDataStore.collectAsState(initial = true)
-
-                                       if(!AppVersion.isNormalEnv || !enableDataStore) {
-                                           LiquidButton(
-                                               onClick = {
-                                                   floatingController.push(AppEnvWarningWindow)
-                                               },
-                                               isCircle = true,
-                                               backdrop = backdrop
-                                           ) {
-                                               Icon(
-                                                   painterResource(R.drawable.planner_review),
-                                                   null,
-                                                   tint = warnColor()
-                                               )
-                                           }
-                                           Spacer(Modifier.width(BUTTON_PADDING))
-                                       }
-                                       LiquidButton(
-                                           onClick = {
-                                               navHostTopController.push(SettingsSearchDestination, effect = RollTransitionEffect())
-                                           },
-                                           isCircle = true,
-                                           backdrop = backdrop
-                                       ) {
-                                           Icon(
-                                               painterResource(R.drawable.search),
-                                               null
-                                           )
-                                       }
-                                   }
-                                }
-                                else -> {}
-                            }
-                        },
-                        scrollBehavior = scrollBehavior,
-                    )
-                    when (targetPage) {
-                        FOCUS -> CustomTabRow(pagerState, titles)
-                        FUNCTIONS -> {
-                            if (showSearch) {
-                                SearchFuncs(searchText,backdrop, onShow = {
-                                    searchText = EMPTY_STRING
-                                    showSearch = it
-                                }) {
-                                    searchText = it
-                                }
-                            }
-                        }
-
-                        else -> {}
-                    }
+                    it.nestedScroll(scrollBehavior.nestedScrollConnection)
                 } else {
-                    val density = LocalDensity.current
-                    if(useCustomBackground) {
-                        var rightOffsetPx by remember { mutableStateOf<Float?>(null) }
-                        val iconColor = IconButtonDefaults.iconButtonColors().contentColor
-                        TopAppBar(
+                    it
+                }
+            },
+            floatingActionButton = {
+                val dest = AddEventDestination(origin = HomeDestination(FOCUS).key)
+                AnimatedVisibility(
+                    enter = scaleIn(),
+                    exit = scaleOut(),
+                    visible = isNavigationIconVisible && (targetPage == FOCUS)
+                ) {
+                    SharedContainer(
+                        key = dest.key,
+                        shape = (FloatingActionButtonDefaults.shape as? CornerBasedShape) ?: MaterialTheme.shapes.large,
+                        containerColor = FloatingActionButtonDefaults.containerColor,
+                    ) {
+                        FloatingActionButton(
+                            shape = NoneRoundShape,
+                            elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
+                            onClick = {
+                                navHostTopController.push(dest)
+                            },
+                        ) {
+                            Icon(
+                                painterResource(AddEventDestination.ADD_ICON),
+                                "Add Button",
+                            )
+                        }
+                    }
+                }
+            },
+            topBar = {
+                Column(
+                    modifier = Modifier.let {
+                        if(inCustomBackgroundCalendar) {
+                            it
+                        } else {
+                            it.topBarBlur(
+                                hazeState,
+                                backgroundColor = if(targetPage == SETTINGS) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surface
+                            )
+                        }
+                    }
+                ) {
+                    if (targetPage != CALENDAR) {
+                        MediumTopAppBar(
                             colors = topBarTransplantColor(),
                             navigationIcon = {
-                                Surface(
-                                    shape = CircleShape,
-                                    modifier = Modifier
-                                        // 限制右边界
-                                        .let {
-                                            rightOffsetPx?.let { offset ->
-                                                it.widthIn(max = with(density) { offset.toDp() } - CARD_NORMAL_DP*1)
-                                            } ?: it
-                                        }
-                                        .padding(horizontal = APP_HORIZONTAL_DP - (if (showAll) 1.75.dp else 2.5.dp) * 3)
-                                        .clip(CircleShape)
-                                        .calendarSquareBackDrop(
-                                            backdrop = backdrop,
-                                            CalendarSquareBackDropSource.BUTTON,
-                                        ),
-                                    color = Color.Transparent
-                                ) {
-                                    ScrollText(
-                                        topBarText(CALENDAR,context),
-                                        modifier = Modifier
-                                            .padding(
-                                                vertical = CARD_NORMAL_DP * 2,
-                                                horizontal = CARD_NORMAL_DP * 3
-                                            )
-                                            .controlCenterDrag(),
-                                        fontSize = 20.5.sp
-                                    )
-                                }
-                            },
-                            title = {},
-                            actions = {
-                                Row(
-                                    modifier = Modifier.onGloballyPositioned {
-                                        rightOffsetPx = it.positionInWindow().x
-                                    }
-                                ) {
-                                    val isFriend = CourseType.entries.all { swapUI > it.code }
-                                    if (isFriend) {
-                                        Surface(
-                                            shape = CircleShape,
-                                            modifier = Modifier
-                                                .clip(CircleShape)
-                                                .calendarSquareBackDrop(
-                                                    backdrop,
-                                                    CalendarSquareBackDropSource.BUTTON
-                                                )
-                                                .clickable {
-                                                    navHostTopController.push(
-                                                        WorkAndRestDestination(
-                                                            swapUI.toString()
-                                                        ),
-                                                        effect = JumpTransitionEffectWallpaper()
-                                                    )
-                                                },
-                                            color = Color.Transparent
-                                        ) {
-                                            Icon(
-                                                tint = iconColor,
-                                                painter = painterResource(id = WorkAndRestDestination.ICON),
-                                                contentDescription = EMPTY_STRING,
-                                                modifier = Modifier
-                                                    .padding(CARD_NORMAL_DP * 3)
-                                            )
-                                        }
-                                    } else {
-                                        Surface(
-                                            shape = CircleShape,
-                                            modifier = Modifier
-                                                .clip(CircleShape)
-                                                .calendarSquareBackDrop(
-                                                    backdrop,
-                                                    CalendarSquareBackDropSource.BUTTON
-                                                )
-                                                .clickable {
-                                                    navHostTopController.push(
-                                                        TermCoursesDestination(
-                                                            ifSaved,
-                                                            CALENDAR.name,
-                                                        ),
-                                                        effect = JumpTransitionEffectWallpaper()
-                                                    )
-                                                }
-                                            ,
-                                            color = Color.Transparent
-                                        ) {
-                                            Icon(
-                                                tint = iconColor,
-                                                painter = painterResource(id = R.drawable.category),
-                                                contentDescription = EMPTY_STRING,
-                                                modifier = Modifier
-                                                    .padding(CARD_NORMAL_DP * 3)
-                                            )
-                                        }
-                                    }
-                                    Spacer(Modifier.width(BUTTON_PADDING))
-                                    Surface(
-                                        shape = CircleShape,
-                                        modifier = Modifier
-                                            .clip(CircleShape)
-                                            .calendarSquareBackDrop(
-                                                backdrop,
-                                                CalendarSquareBackDropSource.BUTTON
-                                            )
-                                            .clickable {
-                                                showBottomSheet_multi = true
-                                            }
-                                        ,
-                                        color = Color.Transparent
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(id = R.drawable.tab_inactive),
-                                            contentDescription = EMPTY_STRING,
-                                            tint = iconColor,
-                                            modifier = Modifier.padding(CARD_NORMAL_DP*3)
+                                if (targetPage == FOCUS && isNavigationIconVisible && celebrationText != null) {
+                                    Box(modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP - 7.dp)) {
+                                        ScrollText(
+                                            text = celebrationText,
+                                            style = MaterialTheme.typography.headlineMedium,
+                                            color = MaterialTheme.colorScheme.secondaryContainer
                                         )
                                     }
-                                    Spacer(Modifier.width(BUTTON_PADDING))
-                                    Surface(
-                                        shape = CircleShape,
-                                        modifier = Modifier
-                                            .clip(CircleShape)
-                                            .calendarSquareBackDrop(
-                                                backdrop,
-                                                CalendarSquareBackDropSource.BUTTON
-                                            )
-                                            .clickable {
-                                                showAll = !showAll
-                                            }
-                                        ,
-                                        color = Color.Transparent
-                                    ) {
-                                        val animatedImageVector = AnimatedImageVector.animatedVectorResource(id = R.drawable.ic_anim_expand)
-                                        val painter = rememberAnimatedVectorPainter(animatedImageVector, showAll)
-                                        Icon(
-                                            painter = painter,
-                                            contentDescription = EMPTY_STRING,
-                                            modifier = Modifier.padding(CARD_NORMAL_DP*3),
-                                            tint = iconColor,
-                                        )
-                                    }
-                                    Spacer(Modifier.width(APP_HORIZONTAL_DP-(if (showAll) 1.75.dp else 2.5.dp)*3))
                                 }
                             },
-                        )
-                        if(swapUI == CourseType.ZHI_JIAN.code) {
-                            ZhiJianSearchBar(backdrop,true,zhiJianStudentId,showAll) {
-                                zhiJianStudentId = it
-                            }
-                        }
-                        ScheduleTopDate(showAll, today,backdrop)
-                    } else {
-                        TopAppBar(
-                            colors = topBarTransplantColor(),
                             title = {
                                 ScrollText(
-                                    topBarText(CALENDAR,context),
+                                    topBarText(targetPage,context),
                                     modifier = Modifier.controlCenterDrag(),
                                     style = topBarTitleStyle()
                                 )
                             },
                             actions = {
-                                Row(modifier = Modifier.padding(end = BUTTON_END_PADDING)) {
-                                    val courseTypeEntries = remember { CourseType.entries }
-                                    val isFriend = remember(swapUI) { courseTypeEntries.all { swapUI > it.code } }
-                                    if (isFriend) {
-                                        val dest = remember(swapUI) { WorkAndRestDestination(swapUI.toString()) }
-                                        LiquidButton(
-                                            onClick = {
-                                                navHostTopController.push(
-                                                    dest,
-                                                    effect = JumpTransitionEffectWallpaper()
+                                when (targetPage) {
+                                    FUNCTIONS -> {
+                                        Row(modifier = Modifier.padding(horizontal = BUTTON_END_PADDING)){
+                                            LiquidButton(
+                                                onClick = {
+                                                    navHostTopController.push(
+                                                        FunctionsSortDestination,
+                                                        effect = SlideTransitionEffect()
+                                                    )
+                                                },
+                                                backdrop = backdrop,
+                                                isCircle = true,
+                                            ) {
+                                                Icon(
+                                                    painterResource(id = R.drawable.edit),
+                                                    contentDescription = EMPTY_STRING,
                                                 )
-                                            },
-                                            backdrop = backdrop,
-                                            isCircle = true
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = WorkAndRestDestination.ICON),
-                                                contentDescription = EMPTY_STRING,
-                                            )
-                                        }
-                                    } else {
-                                        val dest = remember(ifSaved) { TermCoursesDestination(ifSaved, CALENDAR.name) }
-                                        LiquidButton(
-                                            onClick = {
-                                                navHostTopController.push(
-                                                    dest,
-                                                    effect = JumpTransitionEffectWallpaper()
+                                            }
+                                            Spacer(Modifier.width(BUTTON_PADDING))
+                                            LiquidButton(
+                                                onClick = {
+                                                    showSearch = !showSearch
+                                                },
+                                                backdrop = backdrop,
+                                                isCircle = true,
+                                            ) {
+                                                Icon(
+                                                    painterResource(id = R.drawable.search),
+                                                    contentDescription = EMPTY_STRING,
                                                 )
-                                            },
-                                            backdrop = backdrop,
-                                            isCircle = true
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = TermCoursesDestination.ICON),
-                                                contentDescription = EMPTY_STRING,
-                                            )
+                                            }
                                         }
                                     }
-                                    Spacer(Modifier.width(BUTTON_PADDING))
-                                    LiquidButton(
-                                        onClick = {
-                                            showBottomSheet_multi = true
-                                        },
-                                        backdrop = backdrop,
-                                        isCircle = true
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(id = R.drawable.tab_inactive),
-                                            contentDescription = EMPTY_STRING,
-                                        )
+
+                                    FOCUS -> {
+                                        Row(modifier = Modifier.padding(end = APP_HORIZONTAL_DP-CARD_NORMAL_DP)) {
+                                            // ApiToSupabase(vm)
+                                            LiquidButton(
+                                                onClick = {
+                                                    navHostTopController.push(NotificationBoxDestination, effect = SlideTransitionEffect(Direction.BOTTOM))
+                                                },
+                                                backdrop = backdrop,
+                                                isCircle = count == 0
+                                            ) {
+                                                BadgedBox(badge = {
+                                                    if (count != 0) {
+                                                        Badge {
+                                                            Text(text = count.toString())
+                                                        }
+                                                    }
+                                                }) {
+                                                    Icon(
+                                                        painterResource(NotificationBoxDestination.icon),
+                                                        contentDescription = EMPTY_STRING
+                                                    )
+                                                }
+                                            }
+                                            Spacer(Modifier.width(BUTTON_PADDING))
+                                            if (ifSaved) {
+                                                LiquidButton(
+                                                    onClick = {
+                                                        refreshLogin(context)
+                                                    },
+                                                    backdrop = backdrop,
+                                                    isCircle = true,
+                                                ) {
+                                                    Icon(
+                                                        painter = painterResource(id = R.drawable.login),
+                                                        contentDescription = EMPTY_STRING,
+                                                    )
+                                                }
+                                            } else {
+                                                LiquidButton(
+                                                    onClick = {},
+                                                    backdrop = backdrop,
+                                                    isCircle = false,
+                                                ) {
+                                                    Text(
+                                                        text = if (GlobalUiStateHolder.webVpn) "WebVpn" else "已登录",
+                                                    )
+                                                }
+                                            }
+                                        }
                                     }
-                                    Spacer(Modifier.width(BUTTON_PADDING))
-                                    // 动画写在内部
-                                    AnimatedExpandLiquidIconButton(
-                                        backdrop = backdrop,
-                                        valueState = showAll,
-                                        onClick = { showAll = !showAll }
-                                    )
+                                    SETTINGS -> {
+                                        Row(modifier = Modifier.padding(end = APP_HORIZONTAL_DP-CARD_NORMAL_DP)) {
+                                            val enableDataStore by DataStoreManager.enableDataStore.collectAsState(initial = true)
+
+                                            if(!AppVersion.isNormalEnv || !enableDataStore) {
+                                                LiquidButton(
+                                                    onClick = {
+                                                        floatingController.push(AppEnvWarningWindow)
+                                                    },
+                                                    isCircle = true,
+                                                    backdrop = backdrop
+                                                ) {
+                                                    Icon(
+                                                        painterResource(R.drawable.planner_review),
+                                                        null,
+                                                        tint = warnColor()
+                                                    )
+                                                }
+                                                Spacer(Modifier.width(BUTTON_PADDING))
+                                            }
+                                            LiquidButton(
+                                                onClick = {
+                                                    navHostTopController.push(SettingsSearchDestination, effect = RollTransitionEffect())
+                                                },
+                                                isCircle = true,
+                                                backdrop = backdrop
+                                            ) {
+                                                Icon(
+                                                    painterResource(R.drawable.search),
+                                                    null
+                                                )
+                                            }
+                                        }
+                                    }
+                                    else -> {}
                                 }
                             },
+                            scrollBehavior = scrollBehavior,
                         )
-                        if(swapUI == CourseType.ZHI_JIAN.code) {
-                            ZhiJianSearchBar(backdrop,false,zhiJianStudentId,showAll) {
-                                zhiJianStudentId = it
+                        when (targetPage) {
+                            FOCUS -> CustomTabRow(pagerState, titles)
+                            FUNCTIONS -> {
+                                if (showSearch) {
+                                    SearchFuncs(searchText,backdrop, onShow = {
+                                        searchText = EMPTY_STRING
+                                        showSearch = it
+                                    }) {
+                                        searchText = it
+                                    }
+                                }
                             }
+
+                            else -> {}
                         }
-                        ScheduleTopDate(showAll, today)
+                    } else {
+                        val density = LocalDensity.current
+                        if(useCustomBackground) {
+                            var rightOffsetPx by remember { mutableStateOf<Float?>(null) }
+                            val iconColor = IconButtonDefaults.iconButtonColors().contentColor
+                            TopAppBar(
+                                colors = topBarTransplantColor(),
+                                navigationIcon = {
+                                    Surface(
+                                        shape = CircleShape,
+                                        modifier = Modifier
+                                            // 限制右边界
+                                            .let {
+                                                rightOffsetPx?.let { offset ->
+                                                    it.widthIn(max = with(density) { offset.toDp() } - CARD_NORMAL_DP*1)
+                                                } ?: it
+                                            }
+                                            .padding(horizontal = APP_HORIZONTAL_DP - (if (showAll) 1.75.dp else 2.5.dp) * 3)
+                                            .clip(CircleShape)
+                                            .calendarSquareBackDrop(
+                                                backdrop = backdrop,
+                                                CalendarSquareBackDropSource.BUTTON,
+                                            ),
+                                        color = Color.Transparent
+                                    ) {
+                                        ScrollText(
+                                            topBarText(CALENDAR,context),
+                                            modifier = Modifier
+                                                .padding(
+                                                    vertical = CARD_NORMAL_DP * 2,
+                                                    horizontal = CARD_NORMAL_DP * 3
+                                                )
+                                                .controlCenterDrag(),
+                                            fontSize = 20.5.sp
+                                        )
+                                    }
+                                },
+                                title = {},
+                                actions = {
+                                    Row(
+                                        modifier = Modifier.onGloballyPositioned {
+                                            rightOffsetPx = it.positionInWindow().x
+                                        }
+                                    ) {
+                                        val isFriend = CourseType.entries.all { swapUI > it.code }
+                                        if (isFriend) {
+                                            Surface(
+                                                shape = CircleShape,
+                                                modifier = Modifier
+                                                    .clip(CircleShape)
+                                                    .calendarSquareBackDrop(
+                                                        backdrop,
+                                                        CalendarSquareBackDropSource.BUTTON
+                                                    )
+                                                    .clickable {
+                                                        navHostTopController.push(
+                                                            WorkAndRestDestination(
+                                                                swapUI.toString()
+                                                            ),
+                                                            effect = JumpTransitionEffectWallpaper()
+                                                        )
+                                                    },
+                                                color = Color.Transparent
+                                            ) {
+                                                Icon(
+                                                    tint = iconColor,
+                                                    painter = painterResource(id = WorkAndRestDestination.ICON),
+                                                    contentDescription = EMPTY_STRING,
+                                                    modifier = Modifier
+                                                        .padding(CARD_NORMAL_DP * 3)
+                                                )
+                                            }
+                                        } else {
+                                            Surface(
+                                                shape = CircleShape,
+                                                modifier = Modifier
+                                                    .clip(CircleShape)
+                                                    .calendarSquareBackDrop(
+                                                        backdrop,
+                                                        CalendarSquareBackDropSource.BUTTON
+                                                    )
+                                                    .clickable {
+                                                        navHostTopController.push(
+                                                            TermCoursesDestination(
+                                                                ifSaved,
+                                                                CALENDAR.name,
+                                                            ),
+                                                            effect = JumpTransitionEffectWallpaper()
+                                                        )
+                                                    }
+                                                ,
+                                                color = Color.Transparent
+                                            ) {
+                                                Icon(
+                                                    tint = iconColor,
+                                                    painter = painterResource(id = R.drawable.category),
+                                                    contentDescription = EMPTY_STRING,
+                                                    modifier = Modifier
+                                                        .padding(CARD_NORMAL_DP * 3)
+                                                )
+                                            }
+                                        }
+                                        Spacer(Modifier.width(BUTTON_PADDING))
+                                        Surface(
+                                            shape = CircleShape,
+                                            modifier = Modifier
+                                                .clip(CircleShape)
+                                                .calendarSquareBackDrop(
+                                                    backdrop,
+                                                    CalendarSquareBackDropSource.BUTTON
+                                                )
+                                                .clickable {
+                                                    showBottomSheet_multi = true
+                                                }
+                                            ,
+                                            color = Color.Transparent
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(id = R.drawable.tab_inactive),
+                                                contentDescription = EMPTY_STRING,
+                                                tint = iconColor,
+                                                modifier = Modifier.padding(CARD_NORMAL_DP*3)
+                                            )
+                                        }
+                                        Spacer(Modifier.width(BUTTON_PADDING))
+                                        Surface(
+                                            shape = CircleShape,
+                                            modifier = Modifier
+                                                .clip(CircleShape)
+                                                .calendarSquareBackDrop(
+                                                    backdrop,
+                                                    CalendarSquareBackDropSource.BUTTON
+                                                )
+                                                .clickable {
+                                                    showAll = !showAll
+                                                }
+                                            ,
+                                            color = Color.Transparent
+                                        ) {
+                                            val animatedImageVector = AnimatedImageVector.animatedVectorResource(id = R.drawable.ic_anim_expand)
+                                            val painter = rememberAnimatedVectorPainter(animatedImageVector, showAll)
+                                            Icon(
+                                                painter = painter,
+                                                contentDescription = EMPTY_STRING,
+                                                modifier = Modifier.padding(CARD_NORMAL_DP*3),
+                                                tint = iconColor,
+                                            )
+                                        }
+                                        Spacer(Modifier.width(APP_HORIZONTAL_DP-(if (showAll) 1.75.dp else 2.5.dp)*3))
+                                    }
+                                },
+                            )
+                            if(swapUI == CourseType.ZHI_JIAN.code) {
+                                ZhiJianSearchBar(backdrop,true,zhiJianStudentId,showAll) {
+                                    zhiJianStudentId = it
+                                }
+                            }
+                            ScheduleTopDate(showAll, today,backdrop)
+                        } else {
+                            TopAppBar(
+                                colors = topBarTransplantColor(),
+                                title = {
+                                    ScrollText(
+                                        topBarText(CALENDAR,context),
+                                        modifier = Modifier.controlCenterDrag(),
+                                        style = topBarTitleStyle()
+                                    )
+                                },
+                                actions = {
+                                    Row(modifier = Modifier.padding(end = BUTTON_END_PADDING)) {
+                                        val courseTypeEntries = remember { CourseType.entries }
+                                        val isFriend = remember(swapUI) { courseTypeEntries.all { swapUI > it.code } }
+                                        if (isFriend) {
+                                            val dest = remember(swapUI) { WorkAndRestDestination(swapUI.toString()) }
+                                            LiquidButton(
+                                                onClick = {
+                                                    navHostTopController.push(
+                                                        dest,
+                                                        effect = JumpTransitionEffectWallpaper()
+                                                    )
+                                                },
+                                                backdrop = backdrop,
+                                                isCircle = true
+                                            ) {
+                                                Icon(
+                                                    painter = painterResource(id = WorkAndRestDestination.ICON),
+                                                    contentDescription = EMPTY_STRING,
+                                                )
+                                            }
+                                        } else {
+                                            val dest = remember(ifSaved) { TermCoursesDestination(ifSaved, CALENDAR.name) }
+                                            LiquidButton(
+                                                onClick = {
+                                                    navHostTopController.push(
+                                                        dest,
+                                                        effect = JumpTransitionEffectWallpaper()
+                                                    )
+                                                },
+                                                backdrop = backdrop,
+                                                isCircle = true
+                                            ) {
+                                                Icon(
+                                                    painter = painterResource(id = TermCoursesDestination.ICON),
+                                                    contentDescription = EMPTY_STRING,
+                                                )
+                                            }
+                                        }
+                                        Spacer(Modifier.width(BUTTON_PADDING))
+                                        LiquidButton(
+                                            onClick = {
+                                                showBottomSheet_multi = true
+                                            },
+                                            backdrop = backdrop,
+                                            isCircle = true
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(id = R.drawable.tab_inactive),
+                                                contentDescription = EMPTY_STRING,
+                                            )
+                                        }
+                                        Spacer(Modifier.width(BUTTON_PADDING))
+                                        // 动画写在内部
+                                        AnimatedExpandLiquidIconButton(
+                                            backdrop = backdrop,
+                                            valueState = showAll,
+                                            onClick = { showAll = !showAll }
+                                        )
+                                    }
+                                },
+                            )
+                            if(swapUI == CourseType.ZHI_JIAN.code) {
+                                ZhiJianSearchBar(backdrop,false,zhiJianStudentId,showAll) {
+                                    zhiJianStudentId = it
+                                }
+                            }
+                            ScheduleTopDate(showAll, today)
+                        }
                     }
                 }
-            }
-        },
-        bottomBar = {
-            @OptIn(ExperimentalNavigationBarApi::class)
-            val newItems = remember(showBadge, update) {
-                listOf(
-                    NewNavigationBarItemData(
-                        icon = NavigationBarIcon.Resource(
-                            resId = R.drawable.avd_calendar
+            },
+            bottomBar = {
+                @OptIn(ExperimentalNavigationBarApi::class)
+                val newItems = remember(showBadge, update) {
+                    listOf(
+                        NewNavigationBarItemData(
+                            icon = NavigationBarIcon.Resource(
+                                resId = R.drawable.avd_calendar
+                            ),
+                            iconType = IconType.ANIMATED,
+                            text = "课程表",
+                            route = CALENDAR.name
                         ),
-                        iconType = IconType.ANIMATED,
-                        text = "课程表",
-                        route = CALENDAR.name
-                    ),
-                    NewNavigationBarItemData(
-                        icon = NavigationBarIcon.Resource(
-                            resId = R.drawable.avd_lightbulb
+                        NewNavigationBarItemData(
+                            icon = NavigationBarIcon.Resource(
+                                resId = R.drawable.avd_lightbulb
+                            ),
+                            iconType = IconType.ANIMATED,
+                            text = "聚焦",
+                            route = FOCUS.name
                         ),
-                        iconType = IconType.ANIMATED,
-                        text = "聚焦",
-                        route = FOCUS.name
-                    ),
-                    NewNavigationBarItemData(
-                        icon = NavigationBarIcon.Resource(
-                            resId = R.drawable.avd_category_search
+                        NewNavigationBarItemData(
+                            icon = NavigationBarIcon.Resource(
+                                resId = R.drawable.avd_category_search
+                            ),
+                            iconType = IconType.ANIMATED,
+                            text = "查询中心",
+                            route = FUNCTIONS.name
                         ),
-                        iconType = IconType.ANIMATED,
-                        text = "查询中心",
-                        route = FUNCTIONS.name
-                    ),
-                    NewNavigationBarItemData(
-                        icon = NavigationBarIcon.Resource(
-                            resId = if (showBadge) R.drawable.avd_deployed_code_update else R.drawable.avd_deployed_code
-                        ),
-                        iconType = IconType.ANIMATED,
-                        text = "选项",
-                        badge = {
-                            if (showBadge) Badge{ Text("1") }
+                        NewNavigationBarItemData(
+                            icon = NavigationBarIcon.Resource(
+                                resId = if (showBadge) R.drawable.avd_deployed_code_update else R.drawable.avd_deployed_code
+                            ),
+                            iconType = IconType.ANIMATED,
+                            text = "选项",
+                            badge = {
+                                if (showBadge) Badge{ Text("1") }
+                            },
+                            route = SETTINGS.name
+                        )
+                    )
+                }
+                val items = listOf(
+                    NavigationBarItemDataDynamic(
+                        CALENDAR.name,
+                        "课程表",
+                        icon = { selected ->
+                            NavigationBarItemDynamicIconModern(
+                                selected,
+                                R.drawable.avd_calendar
+                            )
                         },
-                        route = SETTINGS.name
+                    ),
+                    NavigationBarItemDataDynamic(
+                        FOCUS.name,
+                        "聚焦",
+                        icon = { selected ->
+                            NavigationBarItemDynamicIconModern(
+                                selected,
+                                R.drawable.avd_lightbulb
+                            )
+                        },
+                    ),
+                    NavigationBarItemDataDynamic(
+                        FUNCTIONS.name,
+                        "查询中心",
+                        icon = { selected ->
+                            NavigationBarItemDynamicIconModern(
+                                selected,
+                                R.drawable.avd_category_search,
+                            )
+                        },
+                    ),
+                    NavigationBarItemDataDynamic(
+                        SETTINGS.name,
+                        "选项",
+                        icon = { selected ->
+                            NavigationBarItemDynamicIconModern(
+                                selected,
+                                if (!showBadge) R.drawable.avd_deployed_code else R.drawable.avd_deployed_code_update,
+                            )
+                        },
+                        badge = {
+                            if (showBadge) Badge { Text("1") }
+                        }
                     )
                 )
-            }
-            val items = listOf(
-                NavigationBarItemDataDynamic(
-                    CALENDAR.name,
-                    "课程表",
-                    icon = { selected ->
-                        NavigationBarItemDynamicIconModern(
-                            selected,
-                            R.drawable.avd_calendar
-                        )
-                    },
-                ),
-                NavigationBarItemDataDynamic(
-                    FOCUS.name,
-                    "聚焦",
-                    icon = { selected ->
-                        NavigationBarItemDynamicIconModern(
-                            selected,
-                            R.drawable.avd_lightbulb
-                        )
-                    },
-                ),
-                NavigationBarItemDataDynamic(
-                    FUNCTIONS.name,
-                    "查询中心",
-                    icon = { selected ->
-                        NavigationBarItemDynamicIconModern(
-                            selected,
-                            R.drawable.avd_category_search,
-                        )
-                    },
-                ),
-                NavigationBarItemDataDynamic(
-                    SETTINGS.name,
-                    "选项",
-                    icon = { selected ->
-                        NavigationBarItemDynamicIconModern(
-                            selected,
-                            if (!showBadge) R.drawable.avd_deployed_code else R.drawable.avd_deployed_code_update,
-                        )
-                    },
-                    badge = {
-                        if (showBadge) Badge { Text("1") }
-                    }
-                )
-            )
-            val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
-            val color = if(targetPage == SETTINGS) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surface
-            if (enableNewBottomBar){
-                val useBackground = useCustomBackground && targetPage == CALENDAR
-                val paddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = true)
-                val shape = remember(
+                val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
+                val color = if(targetPage == SETTINGS) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surface
+                if (enableNewBottomBar){
+                    val useBackground = useCustomBackground && targetPage == CALENDAR
+                    val paddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = true)
+                    val shape = remember(
 //                    paddingSafely
-                ) {
+                    ) {
 //                    val corner = ScreenCornerHelper.corner
 //                    if(paddingSafely || corner == 0.dp) {
                         CircleShape
 //                    } else {
 //                        RoundedCornerShape(corner)
 //                    }
-                }
-                Box(
-                    modifier = Modifier
-                        .let {
-                            if (useBackground) {
-                                it
-                            } else {
-                                it
-                                    .background(
-                                        Brush.verticalGradient(
-                                            colorStops = arrayOf(
-                                                0.0f to color.copy(alpha = 0f),
-                                                1.0f to color.copy(alpha = 0.95f),
-                                            )
-                                        )
-                                    )
-                            }
-                        }
-                ) {
-                    /*
-                    Spacer(
+                    }
+                    Box(
                         modifier = Modifier
                             .let {
                                 if (useBackground) {
                                     it
                                 } else {
-                                    it.newBottomBarBlur(hazeState, color)
+                                    it
+                                        .background(
+                                            Brush.verticalGradient(
+                                                colorStops = arrayOf(
+                                                    0.0f to color.copy(alpha = 0f),
+                                                    1.0f to color.copy(alpha = 0.95f),
+                                                )
+                                            )
+                                        )
                                 }
                             }
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
-                            .navigationBarsPadding()
-                            .height(APP_HORIZONTAL_DP * if(paddingSafely) 1.75f else 1f)
-                    )
-                     */
-                    val customBackgroundAlpha by DataStoreManager.customCalendarSquareAlpha.collectAsState(initial = MyApplication.CALENDAR_SQUARE_ALPHA)
+                    ) {
+                        /*
+                        Spacer(
+                            modifier = Modifier
+                                .let {
+                                    if (useBackground) {
+                                        it
+                                    } else {
+                                        it.newBottomBarBlur(hazeState, color)
+                                    }
+                                }
+                                .align(Alignment.BottomCenter)
+                                .fillMaxWidth()
+                                .navigationBarsPadding()
+                                .height(APP_HORIZONTAL_DP * if(paddingSafely) 1.75f else 1f)
+                        )
+                         */
+                        val customBackgroundAlpha by DataStoreManager.customCalendarSquareAlpha.collectAsState(initial = MyApplication.CALENDAR_SQUARE_ALPHA)
 //                    val maxValue = remember { .8f }
-                    val finalColor = if(useBackground) {
+                        val finalColor = if(useBackground) {
 //                        val backgroundAlpha = customBackgroundAlpha.coerceIn(maxValue/2f,maxValue)
-                        MaterialTheme.colorScheme.onSurface.copy(.1f)
-                    } else {
-                        MaterialTheme.colorScheme.primary.copy(.1f)
+                            MaterialTheme.colorScheme.onSurface.copy(.1f)
+                        } else {
+                            MaterialTheme.colorScheme.primary.copy(.1f)
 //                        (
 //                                if(isThemeDark())
 //                                    MaterialTheme.colorScheme.secondaryContainer
@@ -1001,251 +1021,252 @@ fun MainScreen(
 //                                    MaterialTheme.colorScheme.surfaceBright
 //                        ).copy(maxValue)
 //                        MaterialTheme.colorScheme.surfaceBright.copy(maxValue)
-                    }
-                    @OptIn(ExperimentalNavigationBarApi::class)
-                    NavigationBar(
-                        enabled = isEnabled,
-                        hazeState = null,
-                        hapticsEnabled = false,
-                        trackColor = if(useBackground) MaterialTheme.colorScheme.surfaceContainer.copy(customBackgroundAlpha) else MaterialTheme.colorScheme.surfaceContainerLow.copy(.75f),
-                        aimAssist = true,
-                        elevation = 0.dp,
-                        itemHorizontalPadding = 0.dp,
-                        indicatorBlur = if(useBackground) 0.dp else 2.dp,
-                        indicatorColor = finalColor,
-                        contentColor = MaterialTheme.colorScheme.onSurface,
-                        selectedContentColor = if(useBackground) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
-                        hazeModifier = Modifier
-                            .let {
-                                if(useBackground) {
-                                    it.calendarSquareBackDrop(backdrop,CalendarSquareBackDropSource.BOTTOM, shape = shape)
-                                } else {
-                                    it.bottomBarBackDrop(backdrop,color ,shape)
-                                }
-                            }
-                            .let {
-                                if(isEnabled) {
-                                    it
-                                } else {
-                                    it
-                                        .mask(color.copy(.5f))
-                                        .shimmerEffect(angle = ShimmerAngle.START_TO_END)
-                                }
-                            }
-                        ,
-                        shape = shape,
-                        modifier = Modifier
-                            .padding(horizontal = APP_HORIZONTAL_DP)
-                            .let {
-                                if (paddingSafely) {
-                                    it.padding(bottom = APP_HORIZONTAL_DP)
-                                } else {
-                                    // 额外垫高
-                                    it.navigationBarSupplementPadding()
-                                }
-                            }
-                            .navigationBarsPadding()
-                        ,
-                    ) {
-                        newItems.forEachIndexed { _, data ->
-                            val selected = navController.isCurrentRouteWithoutArgs(data.route)
-                            /*
-                             * 我试着在内部做校验， 但是内部
-                             * items.isNotEmpty() 和 items.count { it.selected }  ==  1 都不能作为验证，
-                             * 因为在初始阶段这样无意义且一定会返回失败相关的部分
-                             * 所以使用时尽量用单点源， 如果一下子多个 Item 声明自己被选中， 会发生什么我也不清楚
-                             * */
-                            NavigationBarItem(
-                                selected = selected,
-                                icon = data.icon,
-                                iconType = data.iconType,
-                                text = data.text,
-                                badge = data.badge,
-                                route = data.route,
-                                onClick = {
-                                    if (!selected) {
-                                        navController.navigateForBottomBar(data.route)
+                        }
+                        @OptIn(ExperimentalNavigationBarApi::class)
+                        NavigationBar(
+                            enabled = isEnabled,
+                            hazeState = null,
+                            hapticsEnabled = false,
+                            trackColor = if(useBackground) MaterialTheme.colorScheme.surfaceContainer.copy(customBackgroundAlpha) else MaterialTheme.colorScheme.surfaceContainerLow.copy(.75f),
+                            aimAssist = true,
+                            elevation = 0.dp,
+                            itemHorizontalPadding = 0.dp,
+                            indicatorBlur = if(useBackground) 0.dp else 2.dp,
+                            indicatorColor = finalColor,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            selectedContentColor = if(useBackground) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+                            hazeModifier = Modifier
+                                .let {
+                                    if(useBackground) {
+                                        it.calendarSquareBackDrop(backdrop,CalendarSquareBackDropSource.BOTTOM, shape = shape)
+                                    } else {
+                                        it.bottomBarBackDrop(backdrop,color ,shape)
                                     }
-                                },
+                                }
+                                .let {
+                                    if(isEnabled) {
+                                        it
+                                    } else {
+                                        it
+                                            .mask(color.copy(.5f))
+                                            .shimmerEffect(angle = ShimmerAngle.START_TO_END)
+                                    }
+                                }
+                            ,
+                            shape = shape,
+                            modifier = Modifier
+                                .padding(horizontal = APP_HORIZONTAL_DP)
+                                .let {
+                                    if (paddingSafely) {
+                                        it.padding(bottom = APP_HORIZONTAL_DP)
+                                    } else {
+                                        // 额外垫高
+                                        it.navigationBarSupplementPadding()
+                                    }
+                                }
+                                .navigationBarsPadding()
+                            ,
+                        ) {
+                            newItems.forEachIndexed { _, data ->
+                                val selected = navController.isCurrentRouteWithoutArgs(data.route)
+                                /*
+                                 * 我试着在内部做校验， 但是内部
+                                 * items.isNotEmpty() 和 items.count { it.selected }  ==  1 都不能作为验证，
+                                 * 因为在初始阶段这样无意义且一定会返回失败相关的部分
+                                 * 所以使用时尽量用单点源， 如果一下子多个 Item 声明自己被选中， 会发生什么我也不清楚
+                                 * */
+                                NavigationBarItem(
+                                    selected = selected,
+                                    icon = data.icon,
+                                    iconType = data.iconType,
+                                    text = data.text,
+                                    badge = data.badge,
+                                    route = data.route,
+                                    onClick = {
+                                        if (!selected) {
+                                            navController.navigateForBottomBar(data.route)
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                    }
+                } else {
+                    if(useCustomBackground && targetPage == CALENDAR) {
+                        // TDOO
+                        SpecialBottomBar(backdrop,items,navController,isEnabled)
+                    } else {
+                        HazeBottomBarDynamic(hazeState,items,navController,isEnabled,color)
+                    }
+                }
+            },
+        ) { innerPadding ->
+            NavHost(
+                navController = navController,
+                startDestination = first.name,
+                enterTransition = {
+                    AppAnimationManager.centerAnimation.enter
+                },
+                exitTransition = {
+                    AppAnimationManager.centerAnimation.exit
+                },
+                modifier = Modifier
+                    .hazeSource(state = hazeState)
+                    .backDropSource(backdrop)
+            ) {
+                nav2Composable(CALENDAR.name) {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        // 背景图层
+                        if (useCustomBackground) {
+                            // 状态栏反色
+                            val file = remember(customBackground) { File(customBackground) }
+                            val color by produceState<Int?>(initialValue = null) {
+                                value = withContext(Dispatchers.IO) {
+                                    val bitmap = loadBitmap(file) ?: return@withContext null
+                                    val result = pickColorFromTop(bitmap)
+                                    bitmap.recycle()
+                                    result
+                                }
+                            }
+                            TransparentSystemBars(color?.let { it1 -> Color(it1) })
+                            GlideImage(
+                                model = file,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .backDropSource(backGroundSource)
+                                    .fillMaxSize()
                             )
                         }
-                    }
-                }
-            } else {
-                if(useCustomBackground && targetPage == CALENDAR) {
-                    // TDOO
-                    SpecialBottomBar(backdrop,items,navController,isEnabled)
-                } else {
-                    HazeBottomBarDynamic(hazeState,items,navController,isEnabled,color)
-                }
-            }
-        },
-    ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = first.name,
-            enterTransition = {
-                AppAnimationManager.centerAnimation.enter
-            },
-            exitTransition = {
-                AppAnimationManager.centerAnimation.exit
-            },
-            modifier = Modifier
-                .hazeSource(state = hazeState)
-                .backDropSource(backdrop)
-        ) {
-            nav2Composable(CALENDAR.name) {
-                Box(modifier = Modifier.fillMaxSize()) {
-                    // 背景图层
-                    if (useCustomBackground) {
-                        // 状态栏反色
-                        val file = remember(customBackground) { File(customBackground) }
-                        val color by produceState<Int?>(initialValue = null) {
-                            value = withContext(Dispatchers.IO) {
-                                val bitmap = loadBitmap(file) ?: return@withContext null
-                                val result = pickColorFromTop(bitmap)
-                                bitmap.recycle()
-                                result
-                            }
-                        }
-                        TransparentSystemBars(color?.let { it1 -> Color(it1) })
-                        GlideImage(
-                            model = file,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
+
+                        Scaffold(
+                            containerColor = if (!useCustomBackground) {
+                                MaterialTheme.colorScheme.background
+                            } else {
+                                Color.Transparent
+                            },
+
                             modifier = Modifier
-                                .backDropSource(backGroundSource)
-                                .fillMaxSize()
-                        )
-                    }
-
-                    Scaffold(
-                        containerColor = if (!useCustomBackground) {
-                            MaterialTheme.colorScheme.background
-                        } else {
-                            Color.Transparent
-                        },
-
-                        modifier = Modifier
-                            .pointerInput(Unit) {
-                                detectTransformGestures { _, pan, zoom, _ ->
-                                    scaleFactor.floatValue *= zoom
+                                .pointerInput(Unit) {
+                                    detectTransformGestures { _, pan, zoom, _ ->
+                                        scaleFactor.floatValue *= zoom
+                                    }
                                 }
-                            }
-                    ) {
-                        val isFriend = CourseType.entries.all { swapUI > it.code }
-                        if (!isFriend) {
-                            // 非好友课表
-                            when (swapUI) {
-                                // 社区
-                                CourseType.COMMUNITY.code -> CommunityCourseTableUI(
+                        ) {
+                            val isFriend = CourseType.entries.all { swapUI > it.code }
+                            if (!isFriend) {
+                                // 非好友课表
+                                when (swapUI) {
+                                    // 社区
+                                    CourseType.COMMUNITY.code -> CommunityCourseTableUI(
+                                        scaleFactor.floatValue,
+                                        showAll,
+                                        innerPadding,
+                                        onDateChange = { new -> today = new },
+                                        today = today,
+                                        hazeState = hazeState,
+                                        backGroundHaze = if (useCustomBackground) backGroundSource else null,
+                                        onSwapShowAll = { showAll = it },
+                                        onRestoreHeight = { smoothToOne(scaleFactor) }
+                                    )
+                                    // 合工大教务
+                                    CourseType.UNI_APP.code -> UniAppCoursesScreen(
+                                        scaleFactor.floatValue,
+                                        showAll,
+                                        innerPadding,
+                                        { newDate -> today = newDate },
+                                        today,
+                                        hazeState,
+                                        if (useCustomBackground) backGroundSource else null,
+                                        { showAll = it },
+                                        { smoothToOne(scaleFactor) }
+                                    )
+                                    // 教务
+                                    CourseType.JXGLSTU.code -> JxglstuCourseTableUI(
+                                        scaleFactor.floatValue,
+                                        showAll,
+                                        vm,
+                                        innerPadding,
+                                        if (isLogin) GlobalUiStateHolder.webVpn else false,
+                                        isLogin,
+                                        { newDate -> today = newDate },
+                                        today,
+                                        hazeState,
+                                        if (useCustomBackground) backGroundSource else null,
+                                        isEnabled,
+                                        { isEnabled = it },
+                                        { showAll = it },
+                                        { smoothToOne(scaleFactor) }
+                                    )
+                                    // 教务2
+                                    CourseType.JXGLSTU2.code -> JxglstuCourseTableTwo(
+                                        showAll,
+                                        vm,
+                                        hazeState,
+                                        innerPadding,
+                                        TotalCourseDataSource.MINE,
+                                        onDateChange = { new -> today = new },
+                                        today = today,
+                                        backGroundHaze = if (useCustomBackground) backGroundSource else null,
+                                        { showAll = it },
+                                    )
+                                    // 指尖工大
+                                    CourseType.ZHI_JIAN.code -> ZhiJianCourseTableUI(
+                                        showAll,
+                                        vm,
+                                        innerPadding,
+                                        zhiJianStudentId,
+                                        today = today,
+                                        onDateChange = { new -> today = new },
+                                        backGroundHaze = if (useCustomBackground) backGroundSource else null,
+                                        hazeState,
+                                        { showAll = it }
+                                    )
+                                    // 自定义导入课表 数据库id+3=swapUI
+//                                else -> CustomSchedules(showAll,innerPadding,vmUI,swapUI-4,{newDate-> today = newDate}, today)
+                                }
+                            } else // 好友课表 swapUI为学号
+                                CommunityCourseTableUI(
                                     scaleFactor.floatValue,
                                     showAll,
                                     innerPadding,
+                                    friendUserName = swapUI.toString(),
                                     onDateChange = { new -> today = new },
                                     today = today,
-                                    hazeState = hazeState,
+                                    hazeState,
                                     backGroundHaze = if (useCustomBackground) backGroundSource else null,
                                     onSwapShowAll = { showAll = it },
                                     onRestoreHeight = { smoothToOne(scaleFactor) }
                                 )
-                                // 合工大教务
-                                CourseType.UNI_APP.code -> UniAppCoursesScreen(
-                                    scaleFactor.floatValue,
-                                    showAll,
-                                    innerPadding,
-                                    { newDate -> today = newDate },
-                                    today,
-                                    hazeState,
-                                    if (useCustomBackground) backGroundSource else null,
-                                    { showAll = it },
-                                    { smoothToOne(scaleFactor) }
-                                )
-                                // 教务
-                                CourseType.JXGLSTU.code -> JxglstuCourseTableUI(
-                                    scaleFactor.floatValue,
-                                    showAll,
-                                    vm,
-                                    innerPadding,
-                                    if (isLogin) GlobalUiStateHolder.webVpn else false,
-                                    isLogin,
-                                    { newDate -> today = newDate },
-                                    today,
-                                    hazeState,
-                                    if (useCustomBackground) backGroundSource else null,
-                                    isEnabled,
-                                    { isEnabled = it },
-                                    { showAll = it },
-                                    { smoothToOne(scaleFactor) }
-                                )
-                                // 教务2
-                                CourseType.JXGLSTU2.code -> JxglstuCourseTableTwo(
-                                    showAll,
-                                    vm,
-                                    hazeState,
-                                    innerPadding,
-                                    TotalCourseDataSource.MINE,
-                                    onDateChange = { new -> today = new },
-                                    today = today,
-                                    backGroundHaze = if (useCustomBackground) backGroundSource else null,
-                                    { showAll = it },
-                                )
-                                // 指尖工大
-                                CourseType.ZHI_JIAN.code -> ZhiJianCourseTableUI(
-                                    showAll,
-                                    vm,
-                                    innerPadding,
-                                    zhiJianStudentId,
-                                    today = today,
-                                    onDateChange = { new -> today = new },
-                                    backGroundHaze = if (useCustomBackground) backGroundSource else null,
-                                    hazeState,
-                                    { showAll = it }
-                                )
-                                // 自定义导入课表 数据库id+3=swapUI
-//                                else -> CustomSchedules(showAll,innerPadding,vmUI,swapUI-4,{newDate-> today = newDate}, today)
-                            }
-                        } else // 好友课表 swapUI为学号
-                            CommunityCourseTableUI(
-                                scaleFactor.floatValue,
-                                showAll,
-                                innerPadding,
-                                friendUserName = swapUI.toString(),
-                                onDateChange = { new -> today = new },
-                                today = today,
-                                hazeState,
-                                backGroundHaze = if (useCustomBackground) backGroundSource else null,
-                                onSwapShowAll = { showAll = it },
-                                onRestoreHeight = { smoothToOne(scaleFactor) }
-                            )
+                        }
                     }
                 }
-            }
-            nav2Composable(FOCUS.name) {
-                Scaffold {
-                    TodayScreen(
-                        vm,
-                        innerPadding,
-                        ifSaved,
-                        pagerState,
-                        hazeState = hazeState,
-                    )
+                nav2Composable(FOCUS.name) {
+                    Scaffold {
+                        TodayScreen(
+                            vm,
+                            innerPadding,
+                            ifSaved,
+                            pagerState,
+                            hazeState = hazeState,
+                        )
+                    }
                 }
-            }
-            nav2Composable(FUNCTIONS.name) {
-                Scaffold {
-                    SearchScreen(
-                        vm,
-                        ifSaved,
-                        innerPadding,
-                        searchText,
-                        hazeState = hazeState,
-                    )
+                nav2Composable(FUNCTIONS.name) {
+                    Scaffold {
+                        SearchScreen(
+                            vm,
+                            ifSaved,
+                            innerPadding,
+                            searchText,
+                            hazeState = hazeState,
+                        )
+                    }
                 }
-            }
-            nav2Composable(SETTINGS.name) {
-                Scaffold {
-                    HomeSettingScreen(innerPadding,vm)
+                nav2Composable(SETTINGS.name) {
+                    Scaffold {
+                        HomeSettingScreen(innerPadding,vm)
+                    }
                 }
             }
         }

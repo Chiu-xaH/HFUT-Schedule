@@ -19,7 +19,7 @@
     <string name="appearance_settings_pick_color_by_hue_band_description">点击手动输入颜色值</string>
     <string name="appearance_settings_choice_theme_light">浅色</string>
     <string name="appearance_settings_choice_theme_dark">深色</string>
-    <string name="appearance_settings_choice_theme_auto">跟随系统</string>
+    <string name="appearance_settings_choice_theme_auto">跟随</string>
     <string name="appearance_settings_theme_description">启用设备深浅色</string>
     <string name="appearance_settings_choice_theme">自定义深浅色, 当前: %s</string>
     <string name="appearance_settings_effect_half_title">特效</string>

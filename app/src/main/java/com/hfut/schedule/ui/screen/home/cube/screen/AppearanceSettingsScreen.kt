@@ -121,9 +121,12 @@ import com.hfut.schedule.ui.nav.destination.SettingsScreenCornerDestination
 import com.hfut.schedule.ui.nav.effect.CONTROL_CENTER_ALPHA
 import com.hfut.schedule.ui.style.shader.scaleMirror
 import com.hfut.schedule.ui.style.special.backDropSource
+import com.hfut.schedule.ui.style.special.enableEffect
+import com.hfut.schedule.ui.theme.Theme
 import com.hfut.schedule.ui.util.ICON_DEFAULT_SIZE
 import com.hfut.schedule.ui.util.extractColor
 import com.hfut.schedule.ui.util.hsvToLong
+import com.hfut.schedule.ui.util.isLightColor
 import com.hfut.schedule.ui.util.isThemeDark
 import com.hfut.schedule.ui.util.loadBitmap
 import com.hfut.schedule.ui.util.longToHexColor
@@ -1119,7 +1122,7 @@ private fun ExtensionSample() {
 fun CalendarUISettings(
     isTiny : Boolean  = false
 ) {
-    val enableShowCalendarTimeLine by DataStoreManager.enableShowCalendarTimeLine.collectAsState(initial = false)
+    val enableShowCalendarTimeLine by DataStoreManager.enableShowCalendarTimeLine.collectAsState(initial = true)
     val calendarSquareHeightNew by DataStoreManager.calendarSquareHeight.collectAsState(initial = MyApplication.CALENDAR_SQUARE_HEIGHT)
     val calendarSquareTextSize by DataStoreManager.calendarSquareTextSize.collectAsState(initial = 1f)
     val calendarSquareTextPadding by DataStoreManager.calendarSquareTextPadding.collectAsState(initial = MyApplication.CALENDAR_SQUARE_TEXT_PADDING)
@@ -1141,6 +1144,13 @@ fun CalendarUISettings(
                     showToast(context.getString(R.string.appearance_settings_toast_set_calendar_background))
                     extractColor(imageUri)?.let { color ->
                         DataStoreManager.saveCustomColor(color)
+                        DataStoreManager.saveColorModeForCalendar(
+                            if(isLightColor(color)) {
+                                ColorMode.LIGHT
+                            } else {
+                                ColorMode.DARK
+                            }
+                        )
                     }
                 }
             }
@@ -1164,7 +1174,8 @@ fun CalendarUISettings(
 
 
     val activity = LocalActivity.current
-    val density = LocalDensity.current
+    val navController = LocalNavController.current
+    val currentColorModeIndex by DataStoreManager.colorModeForCalendar.collectAsState(initial = ColorMode.AUTO.code)
 
     Column(
         modifier = Modifier.let {
@@ -1172,88 +1183,123 @@ fun CalendarUISettings(
             else it
         }
     ) {
-        Box {
-            val backdrop = rememberLayerBackdrop()
-            wallpaper?.let {
-                Image(
-                    bitmap = it.asImageBitmap(),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .matchParentSize()
-                        .backDropSource(backdrop)
-                        .mask(MaterialTheme.colorScheme.surface.copy(customSquareAlpha))
-                        /*
-                        .blur(
-                            with(density) {
-                                (customSquareBlur*20f).toDp()
-                            }
-                        )
-                         */
-                    ,
-                    contentScale = ContentScale.Crop
-                )
-            }
-            TransplantListItem(
-                headlineContent = {
-                    Text(stringResource(R.string.appearance_settings_calendar_background_title))
-                },
-                supportingContent = {
-                    if(!isTiny)
-                        Text(stringResource(R.string.appearance_settings_calendar_background_description))
-                },
-                modifier = Modifier.clickable {
-                    pickMultipleMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                },
-                leadingContent = {
-                    Icon(painterResource(R.drawable.image),null)
-                },
-                trailingContent = {
-                    if(useCustomBackground) {
-                        LiquidButton(
-                            backdrop = backdrop,
-                            isCircle = true,
-                            onClick = {
-                                scope.launch {
-                                    deleteCustomBackground(context)
-                                }
-                            }
-                        ) {
-                            Icon(painterResource(R.drawable.delete),null)
-                        }
-                    } else {
-                        LiquidButton(
-                            backdrop = backdrop,
-                            isCircle = true,
-                            onClick = {
-                                scope.launch {
-                                    activity?.let { PermissionSet.checkAndRequestStoragePermission(it) }
-                                    wallpaper = getWallpaper()
-                                    if(wallpaper == null) {
-                                        return@launch
+        Theme(
+            if(wallpaper == null) {
+                isThemeDark()
+            } else {
+                when(currentColorModeIndex) {
+                    ColorMode.DARK.code -> true
+                    ColorMode.LIGHT.code -> false
+                    else -> isThemeDark()
+                }
+            },
+            enableAnimate = enableEffect()
+        ) {
+            Box {
+                val backdrop = rememberLayerBackdrop()
+                wallpaper?.let {
+                    Image(
+                        bitmap = it.asImageBitmap(),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .matchParentSize()
+                            .backDropSource(backdrop)
+                            .mask(MaterialTheme.colorScheme.surface.copy(customSquareAlpha))
+                            .blur(1.5.dp)
+                        ,
+                        contentScale = ContentScale.Crop
+                    )
+                }
+                TransplantListItem(
+                    headlineContent = {
+                        Text(stringResource(R.string.appearance_settings_calendar_background_title))
+                    },
+                    supportingContent = {
+                        if(!isTiny)
+                            Text(stringResource(R.string.appearance_settings_calendar_background_description))
+                    },
+                    modifier = Modifier.clickable {
+                        pickMultipleMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    },
+                    leadingContent = {
+                        Icon(painterResource(R.drawable.image),null)
+                    },
+                    trailingContent = {
+                        if(useCustomBackground) {
+                            LiquidButton(
+                                backdrop = backdrop,
+                                isCircle = true,
+                                onClick = {
+                                    scope.launch {
+                                        deleteCustomBackground(context)
                                     }
-                                    deleteCustomBackground(context)
-                                    val savedPath = persistImage(context, wallpaper!!)
-                                    savedPath?.let {
-                                        DataStoreManager.saveCustomBackground(it)
-                                        showToast(context.getString(R.string.appearance_settings_toast_set_calendar_background))
-                                        extractColor(wallpaper!!).let { color ->
-                                            DataStoreManager.saveCustomColor(color)
+                                }
+                            ) {
+                                Icon(painterResource(R.drawable.delete),null)
+                            }
+                        } else {
+                            LiquidButton(
+                                backdrop = backdrop,
+                                isCircle = true,
+                                onClick = {
+                                    scope.launch {
+                                        activity?.let { PermissionSet.checkAndRequestStoragePermission(it) }
+                                        wallpaper = getWallpaper()
+                                        if(wallpaper == null) {
+                                            return@launch
+                                        }
+                                        deleteCustomBackground(context)
+                                        val savedPath = persistImage(context, wallpaper!!)
+                                        savedPath?.let {
+                                            DataStoreManager.saveCustomBackground(it)
+                                            showToast(context.getString(R.string.appearance_settings_toast_set_calendar_background))
+                                            extractColor(wallpaper!!).let { color ->
+                                                DataStoreManager.saveCustomColor(color)
+                                            }
                                         }
                                     }
-                                }
-                            },
-                        ) {
-                            Icon(painterResource(R.drawable.wallpaper),null)
+                                },
+                            ) {
+                                Icon(painterResource(R.drawable.wallpaper),null)
+                            }
                         }
                     }
-                }
-            )
+                )
+            }
         }
 
         if(useCustomBackground) {
             if(!isTiny && (wallpaper == null || customSquareAlpha == 1f)) {
                 PaddingHorizontalDivider()
             }
+            TransplantListItem(
+                headlineContent = { Text(text = stringResource(R.string.appearance_settings_theme_title)) },
+                leadingContent = {
+                    Icon(
+                        painterResource(
+                            when(currentColorModeIndex) {
+                                ColorMode.DARK.code -> R.drawable.dark_mode
+                                ColorMode.LIGHT.code -> R.drawable.light_mode
+                                else -> R.drawable.routine
+                            }
+                        ),
+                        contentDescription = "Localized description",
+                    )
+                }
+            )
+            CustomSingleChoiceRow<ColorMode>(
+                selected = currentColorModeIndex,
+                modifier = Modifier.let {
+                    if(isTiny) it
+                    else it.padding(bottom = APP_HORIZONTAL_DP)
+                }
+            ) {
+                scope.launch {
+                    DataStoreManager.saveColorModeForCalendar(it)
+                }
+            }
+            if(!isTiny)
+                PaddingHorizontalDivider()
             TransplantListItem(
                 headlineContent = {
                     Text(
@@ -1452,30 +1498,31 @@ fun CalendarUISettings(
             valueRange = 1f..2f,
             processText = calendarSquareTextPadding.roundOffString(2)
         )
-        if(!isTiny)
+        if(!isTiny) {
             PaddingHorizontalDivider()
-        TransplantListItem(
-            headlineContent = {
-                Text("显示横轴时间线")
-            },
-            supportingContent = {
-                if(!isTiny)
-                    Text("显示横向的直线以标注今天的进度")
-            },
-            trailingContent = {
-                Switch(
-                    checked = enableShowCalendarTimeLine,
-                    onCheckedChange = {
-                        scope.launch {
-                            DataStoreManager.saveEnableSHowCalendarTimeLine(!enableShowCalendarTimeLine)
+            TransplantListItem(
+                headlineContent = {
+                    Text("显示横轴时间线")
+                },
+                supportingContent = {
+                    if (!isTiny)
+                        Text("显示横向的直线以标注今天的进度")
+                },
+                trailingContent = {
+                    Switch(
+                        checked = enableShowCalendarTimeLine,
+                        onCheckedChange = {
+                            scope.launch {
+                                DataStoreManager.saveEnableSHowCalendarTimeLine(!enableShowCalendarTimeLine)
+                            }
                         }
-                    }
-                )
-            },
-            leadingContent = {
-                Icon(painterResource(R.drawable.line_end_circle),null)
-            },
-        )
+                    )
+                },
+                leadingContent = {
+                    Icon(painterResource(R.drawable.line_end_circle), null)
+                },
+            )
+        }
     }
 }
 

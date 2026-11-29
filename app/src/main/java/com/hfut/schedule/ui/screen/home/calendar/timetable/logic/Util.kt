@@ -59,7 +59,7 @@ fun Modifier.drawCurrentTimeLine(
     todayColumnIndex: Int? = null,
     columnWidthPx: Float = 0f,
 ): Modifier {
-    val enableShowCalendarTimeLine by DataStoreManager.enableShowCalendarTimeLine.collectAsState(initial = false)
+    val enableShowCalendarTimeLine by DataStoreManager.enableShowCalendarTimeLine.collectAsState(initial = true)
     if(!enableShowCalendarTimeLine) {
         return this
     }

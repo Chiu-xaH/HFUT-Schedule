@@ -44,6 +44,7 @@ import com.hfut.schedule.ui.nav.destination.AddEventDestination
 import com.hfut.schedule.ui.nav.destination.AiDestination
 import com.hfut.schedule.ui.nav.destination.AppointmentDestination
 import com.hfut.schedule.ui.nav.destination.PersonInfoDestination
+import com.hfut.schedule.ui.nav.destination.SettingsAppearanceDestination
 import com.hfut.schedule.ui.nav.destination.TrackDestination
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
 import com.hfut.schedule.ui.nav.window.base.FloatingWindow
@@ -70,6 +71,7 @@ fun VersionInfo() {
         UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
         UpdateItems("新增 社区预约","位于 查询中心-社区预约",to = To.Screen(AppointmentDestination))
         UpdateItems("新增 校友平台的入口","位于 查询中心-校友平台")
+        UpdateItems("新增 课程表使用背景时支持自定义深浅色","位于 选项-外观-课程表-深浅色",to = To.Screen(SettingsAppearanceDestination))
         UpdateItems("修复 指间工大、教务处通知公告在新底栏下的避让Bug")
         UpdateItems("优化 新底栏的显示可读性")
         UpdateItems("优化 课程表与空教室时间线的显示可读性")

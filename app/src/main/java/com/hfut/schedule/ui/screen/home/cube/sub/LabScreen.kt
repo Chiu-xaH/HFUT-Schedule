@@ -22,8 +22,11 @@ import com.hfut.schedule.logic.util.sys.JumpTransitionEffectWallpaper
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
+import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
+import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.nav.destination.SettingsAppearanceDestination
+import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.navigation.util.LocalNavController
 import kotlinx.coroutines.launch
@@ -66,6 +69,26 @@ fun LabScreen(innerPadding : PaddingValues) {
                     },
                     modifier = Modifier.clickable {
                         navController.push(SettingsAppearanceDestination, effect = JumpTransitionEffectWallpaper())
+                    }
+                )
+                PaddingHorizontalDivider()
+                TransplantListItem(
+                    headlineContent = {
+                        Text("Theme AB实验")
+                    },
+                    leadingContent = {
+                        Icon(painterResource(R.drawable.label),null)
+                    },
+                    trailingContent = {
+                        CustomSwitch(
+                            checked = GlobalUiStateHolder.ab,
+                            onCheckedChange = {
+                                GlobalUiStateHolder.ab = !GlobalUiStateHolder.ab
+                            }
+                        )
+                    },
+                    modifier = Modifier.clickable {
+                        GlobalUiStateHolder.ab = !GlobalUiStateHolder.ab
                     }
                 )
             }

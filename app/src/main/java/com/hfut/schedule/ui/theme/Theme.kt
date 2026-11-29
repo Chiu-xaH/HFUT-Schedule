@@ -27,7 +27,9 @@ import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.ui.model.choice.ColorMode
 import com.hfut.schedule.ui.model.ColorStyle
 import com.hfut.schedule.ui.util.deepen
+import com.hfut.schedule.ui.util.isThemeDark
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
+import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.materialkolor.rememberDynamicColorScheme
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.style.color.TransparentSystemBars
@@ -41,23 +43,14 @@ fun AppTheme(
 ) {
     val context = LocalContext.current
 
-    // 自主取色
-    val customColor by DataStoreManager.customColor.collectAsState(initial = -1L)
-    val enableDynamicColor = customColor == -1L
-    // 跟随系统深色模式
     val currentColorModeIndex by DataStoreManager.colorMode.collectAsState(initial = null)
-    // Compose深色
     val isInDark = when(currentColorModeIndex) {
-        ColorMode.DARK.code -> {
-            true
-        }
-        ColorMode.LIGHT.code -> {
-            false
-        }
-        else -> {
-            isSystemInDarkTheme()
-        }
+        ColorMode.DARK.code -> true
+        ColorMode.LIGHT.code -> false
+        // 跟随系统深色模式
+        else -> isSystemInDarkTheme()
     }
+
     // View体系跟随App深浅色
     LaunchedEffect(currentColorModeIndex) {
         when(currentColorModeIndex) {
@@ -72,6 +65,25 @@ fun AppTheme(
             }
         }
     }
+
+    Theme(isInDark, true, content)
+    TransparentSystemBars(isInDark)
+}
+
+/**
+ * 需要自己处理状态栏颜色！
+ * @param enableAnimate 颜色切换动画，启用后切换过程做其他动效会卡！！保证切换颜色时别做其他动效
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun Theme(
+    isInDark: Boolean,
+    enableAnimate : Boolean = false,
+    content: @Composable () -> Unit
+) {
+    // 自主取色
+    val customColor by DataStoreManager.customColor.collectAsState(initial = -1L)
+    val enableDynamicColor = customColor == -1L
     // OLED 纯黑
     val usePureBlack by DataStoreManager.enablePureDark.collectAsState(initial = false)
 
@@ -124,14 +136,42 @@ fun AppTheme(
         }
     }
 
-    val animatedColorScheme = rememberAnimatedColorScheme(colorScheme)
+    val animatedColorScheme = if(enableAnimate) {
+        rememberAnimatedColorScheme(colorScheme)
+    } else {
+        colorScheme
+    }
 
     MaterialExpressiveTheme (
         colorScheme = animatedColorScheme,
         typography = Typography,
         content = content
     )
-    TransparentSystemBars(isInDark)
+}
+
+@Composable
+fun Theme(
+    colorMode: ColorMode,
+    enableAnimate : Boolean = false,
+    content: @Composable () -> Unit
+) {
+    val isInDark = when(colorMode) {
+        ColorMode.DARK -> true
+        ColorMode.LIGHT -> false
+        ColorMode.AUTO -> isThemeDark()
+    }
+    Theme(isInDark,enableAnimate, content)
+}
+
+@Composable
+fun DifferentTheme(
+    enable : Boolean = true,
+    enableAnimate : Boolean = false,
+    content: @Composable () -> Unit
+) {
+    val isThemeDark = isThemeDark()
+    val isInDark = if(enable) !isThemeDark else isThemeDark
+    Theme(isInDark, enableAnimate, content)
 }
 
 /**

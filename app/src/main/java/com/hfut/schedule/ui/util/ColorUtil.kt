@@ -22,6 +22,7 @@ import com.hfut.schedule.logic.util.other.AppVersion
 import com.xah.common.logic.util.LogUtil
 import java.io.File
 import kotlin.math.abs
+import kotlin.math.pow
 
 fun parseColor(input: String): Long? {
     return try {
@@ -109,6 +110,21 @@ fun extractColor(bitmap: Bitmap): Long {
         .generate()
 
     return palette.getDominantColor(AColor.GRAY).toLong()
+}
+
+fun isLightColor(color: Long): Boolean {
+    val red = ((color shr 16) and 0xFF) / 255.0
+    val green = ((color shr 8) and 0xFF) / 255.0
+    val blue = (color and 0xFF) / 255.0
+
+    fun linearize(value: Double) = if (value <= 0.04045) {
+        value / 12.92
+    } else {
+        ((value + 0.055) / 1.055).pow(2.4)
+    }
+
+    val luminance = 0.2126 * linearize(red) + 0.7152 * linearize(green) + 0.0722 * linearize(blue)
+    return luminance > 0.5
 }
 
 fun resToBitmap(context: Context,@DrawableRes resId: Int) : Bitmap? = try {
