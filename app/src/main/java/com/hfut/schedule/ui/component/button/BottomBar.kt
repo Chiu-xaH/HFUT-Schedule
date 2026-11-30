@@ -247,37 +247,10 @@ fun HazeBottomBarV2(
     val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
     if (enableNewBottomBar){
         val paddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = true)
-        val shape = remember(
-//            paddingSafely
-        ) {
-//            val corner = ScreenCornerHelper.corner
-//            if(paddingSafely || corner == 0.dp) {
-                CircleShape
-//            } else {
-//                RoundedCornerShape(corner)
-//            }
-        }
+        val shape = remember { CircleShape }
         Box(
-            modifier = Modifier
-                .background(
-                    Brush.verticalGradient(
-                        colorStops = arrayOf(
-                            0.0f to color.copy(alpha = 0f),
-                            1.0f to color.copy(alpha = 0.95f),
-                        )
-                    )
-                )
+            modifier = Modifier.bottomBarV2Mask()
         ) {
-            /*
-            Spacer(
-                modifier = Modifier
-                    .newBottomBarBlur(hazeState,color)
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .height(APP_HORIZONTAL_DP * if(paddingSafely) 1.75f else 1f)
-            )
-             */
             @OptIn(ExperimentalNavigationBarApi::class)
             (com.hfut.schedule.ui.model.NavigationBar(
                 enabled = enabled,
@@ -288,16 +261,9 @@ fun HazeBottomBarV2(
                 itemHorizontalPadding = 0.dp,
                 indicatorBlur = 2.dp,
                 indicatorColor = MaterialTheme.colorScheme.primary.copy(.1f),
-//                    (
-//                            if(isThemeDark())
-//                                MaterialTheme.colorScheme.secondaryContainer
-//                            else
-//                                MaterialTheme.colorScheme.surfaceBright
-//                    ).copy(.8f),
                 contentColor = MaterialTheme.colorScheme.onSurface,
                 hazeModifier = Modifier
                     .bottomBarBackDrop(backdrop, color ,shape)
-//                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(.25f))
                     .let {
                         if (enabled) {
                             it
@@ -339,4 +305,21 @@ fun HazeBottomBarV2(
     } else {
         HazeBottomBar(hazeState,list,navController,enabled,color)
     }
+}
+
+@Composable
+fun Modifier.bottomBarV2Mask(): Modifier {
+    val maskColor = if(isThemeDark()) {
+        MaterialTheme.colorScheme.surface
+    } else {
+        MaterialTheme.colorScheme.surfaceContainer
+    }
+    return this.background(
+        Brush.verticalGradient(
+            colorStops = arrayOf(
+                0.0f to maskColor.copy(alpha = 0f),
+                1.0f to maskColor.copy(alpha = 0.9f),
+            )
+        )
+    )
 }

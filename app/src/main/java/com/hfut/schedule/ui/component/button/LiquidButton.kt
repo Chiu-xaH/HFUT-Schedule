@@ -411,18 +411,14 @@ fun Modifier.bottomBarBackDrop(
     shape : RoundedCornerShape = CircleShape,
 ) : Modifier {
     val blur by DataStoreManager.enableHazeBlur.collectAsState(initial = true)
-    val finalColor = MaterialTheme.colorScheme.surfaceContainerLow.copy(.6f)
+    val finalColor = MaterialTheme.colorScheme.surfaceContainerLow.copy(.5f)
 //   .275f
     val isTransiting = enableEffect()
     val isThemeDark = isThemeDark()
 
     return this.drawBackdrop(
         highlight = {
-            if(isThemeDark) {
-                Highlight.Default.copy(width = 0.25.dp)
-            } else {
-                Highlight.Plain
-            }
+            Highlight.Default.copy(width = if(isThemeDark) 0.25.dp else 0.5.dp)
         },
         backdrop = if (isTransiting) backdrop else rememberLayerBackdrop(),
         shape = { shape },

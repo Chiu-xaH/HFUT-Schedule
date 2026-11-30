@@ -133,6 +133,7 @@ import com.hfut.schedule.ui.component.button.LiquidButton
 import com.hfut.schedule.ui.component.button.SpecialBottomBar
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
 import com.hfut.schedule.ui.component.button.bottomBarBackDrop
+import com.hfut.schedule.ui.component.button.bottomBarV2Mask
 import com.hfut.schedule.ui.component.button.calendarSquareBackDrop
 import com.hfut.schedule.ui.component.button.containerBackDrop
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
@@ -187,6 +188,7 @@ import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.navigationBarSupplementPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.style.special.backDropSource
+import com.hfut.schedule.ui.style.special.bottomBarBlur
 import com.hfut.schedule.ui.style.special.enableEffect
 import com.hfut.schedule.ui.style.special.newBottomBarBlur
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
@@ -646,7 +648,7 @@ fun MainScreen(
                                             // 限制右边界
                                             .let {
                                                 rightOffsetPx?.let { offset ->
-                                                    it.widthIn(max = with(density) { offset.toDp() } - CARD_NORMAL_DP*1)
+                                                    it.widthIn(max = with(density) { offset.toDp() } - CARD_NORMAL_DP * 1)
                                                 } ?: it
                                             }
                                             .padding(horizontal = APP_HORIZONTAL_DP - (if (showAll) 1.75.dp else 2.5.dp) * 3)
@@ -963,65 +965,23 @@ fun MainScreen(
                 if (enableNewBottomBar){
                     val useBackground = useCustomBackground && targetPage == CALENDAR
                     val paddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = true)
-                    val shape = remember(
-//                    paddingSafely
-                    ) {
-//                    val corner = ScreenCornerHelper.corner
-//                    if(paddingSafely || corner == 0.dp) {
-                        CircleShape
-//                    } else {
-//                        RoundedCornerShape(corner)
-//                    }
-                    }
+                    val shape = remember { CircleShape }
                     Box(
                         modifier = Modifier
                             .let {
                                 if (useBackground) {
                                     it
                                 } else {
-                                    it
-                                        .background(
-                                            Brush.verticalGradient(
-                                                colorStops = arrayOf(
-                                                    0.0f to color.copy(alpha = 0f),
-                                                    1.0f to color.copy(alpha = 0.95f),
-                                                )
-                                            )
-                                        )
+                                    it.bottomBarV2Mask()
                                 }
                             }
                     ) {
-                        /*
-                        Spacer(
-                            modifier = Modifier
-                                .let {
-                                    if (useBackground) {
-                                        it
-                                    } else {
-                                        it.newBottomBarBlur(hazeState, color)
-                                    }
-                                }
-                                .align(Alignment.BottomCenter)
-                                .fillMaxWidth()
-                                .navigationBarsPadding()
-                                .height(APP_HORIZONTAL_DP * if(paddingSafely) 1.75f else 1f)
-                        )
-                         */
                         val customBackgroundAlpha by DataStoreManager.customCalendarSquareAlpha.collectAsState(initial = MyApplication.CALENDAR_SQUARE_ALPHA)
-//                    val maxValue = remember { .8f }
                         val finalColor = if(useBackground) {
-//                        val backgroundAlpha = customBackgroundAlpha.coerceIn(maxValue/2f,maxValue)
-                            MaterialTheme.colorScheme.onSurface.copy(.1f)
+                            MaterialTheme.colorScheme.onSurface
                         } else {
-                            MaterialTheme.colorScheme.primary.copy(.1f)
-//                        (
-//                                if(isThemeDark())
-//                                    MaterialTheme.colorScheme.secondaryContainer
-//                                else
-//                                    MaterialTheme.colorScheme.surfaceBright
-//                        ).copy(maxValue)
-//                        MaterialTheme.colorScheme.surfaceBright.copy(maxValue)
-                        }
+                            MaterialTheme.colorScheme.primary
+                        }.copy(.1f)
                         @OptIn(ExperimentalNavigationBarApi::class)
                         NavigationBar(
                             enabled = isEnabled,
@@ -1688,7 +1648,7 @@ private fun ZhiJianSearchBar(
                 modifier = Modifier
                     .clip(MaterialTheme.shapes.medium)
                     .let {
-                        if(useBg) {
+                        if (useBg) {
                             it.calendarSquareBackDrop(
                                 backdrop,
                                 CalendarSquareBackDropSource.SQUARE,
