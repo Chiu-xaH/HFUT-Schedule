@@ -5,6 +5,7 @@ data class JxglstuCourseTimeResponse(
 )
 
 data class JxglstuCourseTimeResult(
+    val nameZh: String,
     val courseUnitList : List<JxglstuCourseTime>
 )
 

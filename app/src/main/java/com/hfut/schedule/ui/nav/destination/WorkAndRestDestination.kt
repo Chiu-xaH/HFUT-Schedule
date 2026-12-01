@@ -7,7 +7,7 @@ import com.hfut.schedule.ui.nav.destination.base.NavDestination
 import com.xah.common.ui.util.res
 
 data class WorkAndRestDestination(
-    val name : String?
+    val name : String? = null
 ) : NavDestination() {
     override val key = "${KEY}_$name"
     override val title = TITLE

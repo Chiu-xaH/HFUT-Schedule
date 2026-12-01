@@ -239,7 +239,7 @@ fun SearchScreen(
                 SearchAppBean(23,"饮水机 ${context.getString(R.string.navigation_label_hot_water)}机 趣智校园", { HotWater() }),
                 SearchAppBean(24,"${ClassroomDestination.TITLE.asString(context)} 空教室", { Classroom() }, ClassroomDestination().key),
                 SearchAppBean(25,"体育 云运动 乐跑 校园跑 ${context.getString(R.string.navigation_label_physical_fitness_test)} 体育测试 体检", { LePaoYun() }, WebViewDestination.getKey(Constant.PE_HOME_URL)),
-                SearchAppBean(26,"${WorkAndRestDestination.TITLE.asString(context)} 校历", { WorkAndRest() }, WorkAndRestDestination(null).key),
+                SearchAppBean(26,"${WorkAndRestDestination.TITLE.asString(context)} 校历", { WorkAndRest() }, WorkAndRestDestination().key),
                 SearchAppBean(27,"${context.getString(R.string.navigation_label_chsi)}", { XueXin() }, WebViewDestination.getKey(Constant.XUE_XIN_URL)),
                 SearchAppBean(28,"${LifeDestination.TITLE.asString(context)} 校园 天气 新生 楼层导向 地图 ${TermReportDestination.title.asString(context)} 学期总结 成绩 消费 图书馆 借阅 统计 报表", { Life() }, LifeDestination().key),
                 SearchAppBean(29,"${TransferMajorDestination.title.asString(context)}", { Transfer(ifSaved) }, TransferMajorDestination.key),

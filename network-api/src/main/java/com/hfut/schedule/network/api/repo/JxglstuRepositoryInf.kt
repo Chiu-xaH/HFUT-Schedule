@@ -6,7 +6,7 @@ import com.hfut.schedule.network.api.model.response.html.JxglstuTermGrade
 import com.hfut.schedule.network.api.model.response.html.JxglstuTransferMajorDetail
 import com.hfut.schedule.network.api.model.response.json.jxglstu.JxglstuSelectedCourseConfirmation
 import com.hfut.schedule.network.api.model.response.json.jxglstu.JxglstuSelectedCourseConfirmationType
-import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuCourseTime
+import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuCourseTimeResult
 import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuLesson
 import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuTermLessonResponse
 import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuTextbook
@@ -112,7 +112,7 @@ interface JxglstuRepositoryInf {
         datumData : UiStateHolder<String>
     ) : Unit?
     suspend fun getInfo(cookie : String,studentId : UiStateHolder<Int>)
-    suspend fun getLessonTimes(cookie: String,timeCampusId : Int,holder : UiStateHolder<List<JxglstuCourseTime>>)
+    suspend fun getLessonTimes(cookie: String,timeCampusId : Int,holder : UiStateHolder<JxglstuCourseTimeResult>)
     suspend fun getProgram(
         cookie: String,
         studentId: UiStateHolder<Int>,

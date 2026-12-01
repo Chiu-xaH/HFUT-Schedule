@@ -152,7 +152,7 @@ val deepLinks = listOf(
     DeepLink(ProgramCompetitionDestination.KEY) { ProgramCompetitionDestination(true) },
     DeepLink(ProgramDestination.KEY) { ProgramDestination(true) },
     DeepLink(TermCoursesDestination.KEY) { TermCoursesDestination(true,"deeplink") },
-    DeepLink(WorkAndRestDestination.KEY) { WorkAndRestDestination(null) },
+    DeepLink(WorkAndRestDestination.KEY) { WorkAndRestDestination() },
     DeepLink(AddEventDestination.KEY) { AddEventDestination() },
     /* TODO:等合工大教务版评教上线后
     DeepLink(SurveyDestination.KEY) { SurveyDestination(true) },

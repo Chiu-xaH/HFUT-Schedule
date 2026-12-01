@@ -58,7 +58,6 @@ import com.hfut.schedule.network.api.model.response.json.guagua.GuaGuaBillRespon
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinMonthBill
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinFeeType
 import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuTextbook
-import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuCourseTime
 import com.hfut.schedule.network.api.model.response.json.jxglstu.transfer.JxglstuTransferMajorMyApplyResponse
 import com.hfut.schedule.network.api.model.response.json.jxglstu.select.JxglstuSelectCourseResponse
 import com.hfut.schedule.network.api.model.response.json.jxglstu.select.JxglstuSelectCourseDetailResponse
@@ -131,6 +130,7 @@ import com.hfut.schedule.network.api.model.response.json.community.CommunityPlac
 import com.hfut.schedule.network.api.model.response.json.community.CommunitySeatsAppointment
 import com.hfut.schedule.network.api.model.response.json.jxglstu.JxglstuSelectedCourseConfirmation
 import com.hfut.schedule.network.api.model.response.json.jxglstu.JxglstuSelectedCourseConfirmationType
+import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuCourseTimeResult
 import com.hfut.schedule.network.api.model.response.json.one.OneSchoolEmailResponse
 import com.hfut.schedule.network.api.model.response.json.qweather.QWeatherNowResponse
 import com.hfut.schedule.network.api.model.response.json.qweather.QWeatherWarnResponse
@@ -373,7 +373,7 @@ class NetWorkViewModel : ViewModel() {
     val jxglstuPasswordResp = UiStateHolder<String>()
     suspend fun getAccount(cookie : String) = JxglstuRepository.getAccount(cookie,jxglstuPasswordResp)
 
-    val lessonTimesResponse = UiStateHolder<List<JxglstuCourseTime>>()
+    val lessonTimesResponse = UiStateHolder<JxglstuCourseTimeResult>()
     suspend fun getLessonTimes(cookie: String,timeCampusId : Int) = JxglstuRepository.getLessonTimes(cookie,timeCampusId,lessonTimesResponse)
 
     val programData = UiStateHolder<JxglstuProgramResponse>()
