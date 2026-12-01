@@ -118,6 +118,7 @@ import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.logic.util.isEmptyOrBlank
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.CoroutineScope
@@ -158,7 +159,7 @@ private fun loginClick(
     scope.launch {
         async {
             //登录
-            if (username.length != 10)
+            if (username.isEmptyOrBlank())
                 showToast("请输入正确的账号")
             else
                 outputAES?.let { it1 -> vm.login(username, it1,loginFlavoring,code) }

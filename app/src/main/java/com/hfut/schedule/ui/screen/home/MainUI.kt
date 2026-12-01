@@ -204,14 +204,17 @@ import com.hfut.schedule.ui.util.navigation.currentRouteWithoutArgs
 import com.hfut.schedule.ui.util.navigation.isCurrentRouteWithoutArgs
 import com.hfut.schedule.ui.util.navigation.navigateForBottomBar
 import com.hfut.schedule.ui.util.pickColorFromTop
+import com.hfut.schedule.ui.util.state.GlobalEventHolder
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.sharednav.common.helper.NoneRoundShape
+import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.isEmptyOrBlank
+import com.xah.common.logic.util.isNotEmptyAndBlank
 import com.xah.common.ui.component.text.BottomTip
 import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
@@ -787,7 +790,7 @@ fun MainScreen(
                                 },
                             )
                             if(swapUI == CourseType.ZHI_JIAN.code) {
-                                ZhiJianSearchBar(backdrop,true,zhiJianStudentId,showAll) {
+                                ZhiJianSearchBar(vm,backdrop,true,zhiJianStudentId,showAll) {
                                     zhiJianStudentId = it
                                 }
                             }
@@ -865,7 +868,7 @@ fun MainScreen(
                                 },
                             )
                             if(swapUI == CourseType.ZHI_JIAN.code) {
-                                ZhiJianSearchBar(backdrop,false,zhiJianStudentId,showAll) {
+                                ZhiJianSearchBar(vm,backdrop,false,zhiJianStudentId,showAll) {
                                     zhiJianStudentId = it
                                 }
                             }
@@ -1477,6 +1480,7 @@ fun SearchEditScreen() {
 
 @Composable
 private fun ZhiJianSearchBar(
+    vm : NetWorkViewModel,
     backdrop: Backdrop,
     useBg : Boolean,
     input : String,
@@ -1557,8 +1561,8 @@ private fun ZhiJianSearchBar(
                                         showToast("空名")
                                         return@launch
                                     }
-                                    if(input.length != 10) {
-                                        showToast("学号长度不规范(10位)")
+                                    if(input.isEmptyOrBlank()) {
+                                        showToast("学号不能为空")
                                         return@launch
                                     }
                                     val result = DataBaseManager.friendDao.insert(FriendEntity(
@@ -1599,8 +1603,12 @@ private fun ZhiJianSearchBar(
                                 headlineContent = {
                                     Text(item.name)
                                 },
-                                supportingContent = {
-                                    item.major?.let { Text(it) }
+                                supportingContent = item.major?.let {
+                                    if(it.isNotEmptyAndBlank()) {
+                                        { Text(it) }
+                                    } else {
+                                        null
+                                    }
                                 },
                                 leadingContent = {
                                     Icon(painterResource(
@@ -1624,6 +1632,7 @@ private fun ZhiJianSearchBar(
                                 },
                                 modifier = Modifier.clickable {
                                     onValueChange(item.studentId)
+                                    GlobalEventHolder.refreshNetworkZhiJianCoursesCallback.emit(Unit)
                                     showSelectDialog = false
                                 }
                             )
@@ -1639,6 +1648,7 @@ private fun ZhiJianSearchBar(
         }
     }
 
+    val uiState by vm.zhiJianCourseResp.state.collectAsState()
 
     Column {
         Row(modifier = Modifier.padding(horizontal =
@@ -1679,23 +1689,33 @@ private fun ZhiJianSearchBar(
                     }
                 },
                 trailingIcon = {
-                    if(saved) {
-                        IconButton(
-                            onClick = {
-                                delId = savedData.id
-                                showDelDialog = true
+                    if(uiState is NetworkUiState.Success) {
+                        if(saved) {
+                            IconButton(
+                                onClick = {
+                                    delId = savedData.id
+                                    showDelDialog = true
+                                }
+                            ) {
+                                Icon(painterResource(R.drawable.delete),null)
                             }
-                        ) {
-                            Icon(painterResource(R.drawable.delete),null)
+                        } else {
+                            IconButton(
+                                onClick = {
+                                    showAddDialog = true
+                                },
+                                enabled = input.length == 10
+                            ) {
+                                Icon(painterResource(R.drawable.save),null)
+                            }
                         }
                     } else {
                         IconButton(
                             onClick = {
-                                showAddDialog = true
-                            },
-                            enabled = input.length == 10
+                                GlobalEventHolder.refreshNetworkZhiJianCoursesCallback.emit(Unit)
+                            }
                         ) {
-                            Icon(painterResource(R.drawable.save),null)
+                            Icon(painterResource(R.drawable.search),null)
                         }
                     }
                 },

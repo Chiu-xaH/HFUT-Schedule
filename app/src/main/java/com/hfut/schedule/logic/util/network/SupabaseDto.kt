@@ -13,6 +13,7 @@ import com.hfut.schedule.logic.util.sys.toUTC
 import com.hfut.schedule.ui.screen.home.focus.funiction.parseTimeItem
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.transfer.EventCampus
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.logic.util.isNotEmptyAndBlank
 
 // 转换层
 fun supabaseEventDtoToEntity(dto : SupabaseEventOutput) : SupabaseEventEntity = with(dto) {
@@ -66,7 +67,7 @@ fun supabaseEventEntityToDto(entity : SupabaseEventEntity) : SupabaseEventsInput
     }
 }
 
-fun isValidStudentId(id : String) = id.length == 10
+fun isValidStudentId(id : String) = id.isNotEmptyAndBlank()
 
 fun DateTimeBean.toTimestamp(): String = with(this) {
     parseTimeItem(year) + "-" + parseTimeItem(month) + "-" + parseTimeItem(day) + "T" + parseTimeItem(hour) + ":" + parseTimeItem(minute) + ":00"

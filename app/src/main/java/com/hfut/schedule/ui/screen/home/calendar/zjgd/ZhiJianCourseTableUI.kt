@@ -42,6 +42,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -88,6 +89,7 @@ import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.safe
 import com.hfut.schedule.ui.style.CalendarStyle
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.style.special.calendarSquareGlass
+import com.hfut.schedule.ui.util.state.GlobalEventHolder
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.Backdrop
 import com.xah.common.logic.util.EMPTY_STRING
@@ -125,6 +127,11 @@ fun ZhiJianCourseTableUI(
         vm.getZhiJianCourses(studentId,date,token)
     }
 
+    LaunchedEffect(Unit) {
+        GlobalEventHolder.refreshNetworkZhiJianCoursesCallback.flow.collect { _ ->
+            refreshNetwork()
+        }
+    }
 
     val termStartDate by DataStoreManager.termStartDate.collectAsState(initial = null)
     var currentWeek by rememberSaveable { mutableLongStateOf(1) }
@@ -188,10 +195,7 @@ fun ZhiJianCourseTableUI(
     }
 
 
-    LaunchedEffect(currentWeek,studentId) {
-        if(studentId.length != 10) {
-            return@LaunchedEffect
-        }
+    LaunchedEffect(currentWeek) {
         refreshNetwork()
     }
     var multiWeekday by remember { mutableIntStateOf(0) }
