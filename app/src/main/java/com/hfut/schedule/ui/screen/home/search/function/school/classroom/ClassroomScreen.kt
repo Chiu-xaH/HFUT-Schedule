@@ -170,6 +170,7 @@ private val items = listOf(
 @Composable
 fun ClassroomScreen(
     vm : NetWorkViewModel,
+    keyword : String?
 ) {
     val hazeState = rememberHazeBlur()
     val navController = rememberNavController()
@@ -188,7 +189,7 @@ fun ClassroomScreen(
     var campus by remember { mutableStateOf(getCampus()) }
     val selectedBuildings = remember { mutableStateListOf<UniAppBuilding>() }
     val selectedFloors = remember { mutableStateListOf<Int>() }
-    var input by rememberSaveable { mutableStateOf(EMPTY_STRING) }
+    var input by rememberSaveable { mutableStateOf(keyword ?: EMPTY_STRING) }
 
     val refreshNetworkSearch = suspend m@ {
         var jwt = DataStoreManager.uniAppJwt.first()
@@ -201,6 +202,12 @@ fun ClassroomScreen(
         }
         vm.uniAppSearchClassroomsResp.clear()
         vm.searchClassrooms(input,jwt,1)
+    }
+
+    LaunchedEffect(keyword) {
+        if(keyword != null) {
+            refreshNetworkSearch()
+        }
     }
 
     var showFilterBox by rememberSaveable { mutableStateOf(true) }
@@ -375,7 +382,11 @@ fun ClassroomScreen(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = ClassroomBarItems.EMPTY_CLASSROOM.name,
+            startDestination = if(keyword != null) {
+                ClassroomBarItems.CLASSROOM_LESSONS.name
+            } else {
+                ClassroomBarItems.EMPTY_CLASSROOM.name
+            },
             modifier = Modifier
                 .backDropSource(backDrop)
                 .hazeSource(state = hazeState)

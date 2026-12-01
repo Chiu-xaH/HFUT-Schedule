@@ -9,9 +9,9 @@ import com.xah.navigation.util.LocalNavDependencies
 import com.xah.common.ui.util.res
 
 data class ClassroomDestination(
-    val origin : String = "Search"
+    val keyword : String? = null
 ) : NavDestination() {
-    override val key = "${KEY}_$origin"
+    override val key = "${KEY}_${keyword}"
     override val title = TITLE
     override val icon = ICON
 
@@ -24,6 +24,6 @@ data class ClassroomDestination(
     @Composable
     override fun Content() {
         val vm = LocalNavDependencies.current.get<NetWorkViewModel>()
-        ClassroomScreen(vm)
+        ClassroomScreen(vm,keyword)
     }
 }

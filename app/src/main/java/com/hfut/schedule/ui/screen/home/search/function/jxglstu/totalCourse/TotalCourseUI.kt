@@ -646,7 +646,7 @@ fun DetailItems(
                 }
 
                 classroom?.let {
-                    val dest = ClassroomDestination("CourseDetail")
+                    val dest = ClassroomDestination(classroom)
                     val floorDest = LifeDestination(LifeBarItems.CAMPUS)
                     SharedContainer(
                         key = dest.key,
