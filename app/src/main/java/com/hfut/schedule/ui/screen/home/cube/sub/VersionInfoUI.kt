@@ -45,6 +45,7 @@ import com.hfut.schedule.ui.nav.destination.AiDestination
 import com.hfut.schedule.ui.nav.destination.AppointmentDestination
 import com.hfut.schedule.ui.nav.destination.PersonInfoDestination
 import com.hfut.schedule.ui.nav.destination.SettingsAppearanceDestination
+import com.hfut.schedule.ui.nav.destination.SettingsLabDestination
 import com.hfut.schedule.ui.nav.destination.TrackDestination
 import com.hfut.schedule.ui.nav.destination.VersionInfoDestination
 import com.hfut.schedule.ui.nav.destination.WorkAndRestDestination
@@ -73,10 +74,10 @@ fun VersionInfo() {
         UpdateItems("新增 社区预约一级页面","位于 查询中心-社区预约",to = To.Screen(AppointmentDestination))//
         UpdateItems("新增 校友平台的入口","位于 查询中心-校友平台")//
         UpdateItems("新增 课程表使用背景时支持自定义深浅色","位于 选项-外观-课程表-深浅色",to = To.Screen(SettingsAppearanceDestination))//
-        UpdateItems("重构 新增日程","支持一次性添加若干时间段、选择日期时支持多选若干天",to = To.Screen(AddEventDestination(origin = VersionInfoDestination.key)))
+        UpdateItems("新增 聚合日程(Beta)","支持一次性添加若干时间段，位于 选项-应用与配置-实验室",to = To.Screen(SettingsLabDestination))//
         UpdateItems("重构 作息，抛弃旧的智慧社区数据源","需重新刷新登录后可用，位于 查询中心-作息")//
         UpdateItems("修复 指间工大、教务处通知公告在新底栏下的避让Bug")//
-        UpdateItems("优化 课程详情中对于教室查询的跳转处理", developers = listOf("G-E-E-D", Constant.GITHUB_DEVELOPER_NAME))//
+        UpdateItems("优化 课程详情中对于教室查询的跳转处理", developers = listOf("KYLeonis", Constant.GITHUB_DEVELOPER_NAME))//
         UpdateItems("优化 部分界面的可读性")//
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
 //        UpdateItems("新增 语言切换功能","位于 选项-偏好与配置-语言，支持中英文",to = To.Screen(SettingsConfigurationDestination))

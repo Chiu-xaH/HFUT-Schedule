@@ -119,7 +119,7 @@ private fun CustomItemUI(item: CustomEventDTO,activity: Activity,hazeState: Haze
                     showToast("id错误")
                 }
             },
-            dialogText = "要删除此项吗",
+            dialogText = "要删除此日程吗",
             hazeState = hazeState
         )
 

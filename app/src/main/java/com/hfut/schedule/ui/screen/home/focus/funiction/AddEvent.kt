@@ -1,8 +1,6 @@
 package com.hfut.schedule.ui.screen.home.focus.funiction
 
 import android.annotation.SuppressLint
-import android.os.Handler
-import android.os.Looper
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
@@ -30,6 +28,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -48,6 +47,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -58,12 +58,10 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -80,20 +78,19 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -103,12 +100,11 @@ import com.hfut.schedule.R
 import com.hfut.schedule.logic.database.core.DataBaseManager
 import com.hfut.schedule.logic.database.entity.CustomEventDTO
 import com.hfut.schedule.logic.database.entity.CustomEventType
+import com.hfut.schedule.logic.database.repository.CustomEventRepository
 import com.hfut.schedule.logic.database.util.CustomEventMapper
 import com.hfut.schedule.logic.model.enumeration.LocalEvent
-import com.hfut.schedule.logic.model.supabase.SupabaseEventOutput
 import com.hfut.schedule.logic.network.repo.UniAppRepository
 import com.hfut.schedule.logic.util.helper.getCampus
-import com.hfut.schedule.logic.util.network.state.reEmptyLiveDta
 import com.hfut.schedule.logic.util.other.AppVersion
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.JumpTransitionEffectWallpaper
@@ -126,9 +122,11 @@ import com.hfut.schedule.ui.component.button.LiquidButton
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
+import com.hfut.schedule.ui.component.container.ComponentStack
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
+import com.hfut.schedule.ui.component.container.largeCardColor
 import com.hfut.schedule.ui.component.dialog.DatePickerDialog
 import com.hfut.schedule.ui.component.dialog.DateRangePickerDialog
 import com.hfut.schedule.ui.component.dialog.LittleDialog
@@ -143,16 +141,13 @@ import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.status.StatusIcon
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
-import com.hfut.schedule.ui.nav.destination.AiDestination
 import com.hfut.schedule.ui.nav.destination.SupabaseDestination
 import com.hfut.schedule.ui.nav.destination.SupabaseLoginDestination
-import com.hfut.schedule.ui.nav.effect.ControlCenterTransitionEffect
 import com.hfut.schedule.ui.screen.home.calendar.common.dateToWeek
 import com.hfut.schedule.ui.screen.home.calendar.common.numToChinese
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.transfer.EventCampus
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.transfer.getEventCampus
-import com.hfut.schedule.ui.screen.supabase.home.getInsertedEventId
 import com.hfut.schedule.ui.screen.supabase.login.loginSupabaseWithCheck
 import com.hfut.schedule.ui.style.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledTransplant
@@ -168,6 +163,8 @@ import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.model.Campus
 import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.logic.util.isNotEmptyAndBlank
+import com.xah.common.logic.util.isNotNullAndEmptyAndBlank
 import com.xah.common.ui.component.status.CustomSingleChoiceRow
 import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.component.text.BottomTip
@@ -180,10 +177,7 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.common.ui.style.padding.navigationBarHeightPadding
 import com.xah.common.ui.util.text
-import com.xah.navigation.anim.effect.IslandTransitionEffect
-import com.xah.navigation.anim.effect.RollTransitionEffect
 import com.xah.navigation.model.action.LaunchMode
-import com.xah.navigation.model.anim.effect.sub.Rotation
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
@@ -281,25 +275,91 @@ fun AddEventScreen(
     val context = LocalContext.current
     val backDrop = rememberLayerBackdrop()
     val hazeState = rememberHazeBlur()
+    var searchedIds by remember { mutableStateOf(emptyList<Int>()) }
 
     if(showDialog) {
         LittleDialog(
             onDismissRequest = { showDialog = false },
             onConfirmation = {
-                if(eventId >= 0) {
-                    scope.launch {
-                        async { DataBaseManager.customEventDao.del(eventId) }.await()
-                        launch { showDialog = false }
-                        launch(Dispatchers.Main) {
-                            navController.pop()
+                searchedIds.forEach { id ->
+                    if (id >= 0) {
+                        scope.launch {
+                            async { DataBaseManager.customEventDao.del(id) }.await()
+                            launch { showDialog = false }
+                            launch(Dispatchers.Main) {
+                                navController.pop()
+                            }
+                        }
+                    } else {
+                        showToast("id错误")
+                    }
+                }
+                showDialog = false
+            },
+            dialogText =
+                "要删除此日程吗" + if (searchedIds.size > 1) {
+                    "，此日程共${searchedIds.size}个时间段，将会被全部删除"
+                } else {
+                    EMPTY_STRING
+                },
+        )
+        /*
+        if(searchedIds.size > 1) {
+            LittleDialog(
+                onDismissRequest = { showDialog = false },
+                onConfirmation = {
+                    if(eventId >= 0) {
+                        scope.launch {
+                            async { DataBaseManager.customEventDao.del(eventId) }.await()
+                            launch { showDialog = false }
+                            launch(Dispatchers.Main) {
+                                navController.pop()
+                            }
+                        }
+                    } else {
+                        showToast("id错误")
+                    }
+                },
+                onConfirmation2 = {
+                    searchedIds.forEach { id ->
+                        if(id >= 0) {
+                            scope.launch {
+                                async { DataBaseManager.customEventDao.del(id) }.await()
+                                launch { showDialog = false }
+                                launch(Dispatchers.Main) {
+                                    navController.pop()
+                                }
+                            }
+                        } else {
+                            showToast("id错误")
                         }
                     }
-                } else {
-                    showToast("id错误")
-                }
-            },
-            dialogText = "要删除此项吗",
-        )
+                    showDialog = false
+                },
+                conformText = "仅本日程",
+                conformText2 = "所有关联日程(${searchedIds.size}个)",
+                dialogText = "要删除日程吗",
+            )
+        } else {
+            LittleDialog(
+                onDismissRequest = { showDialog = false },
+                onConfirmation = {
+                    if(eventId >= 0) {
+                        scope.launch {
+                            async { DataBaseManager.customEventDao.del(eventId) }.await()
+                            launch { showDialog = false }
+                            launch(Dispatchers.Main) {
+                                navController.pop()
+                            }
+                        }
+                    } else {
+                        showToast("id错误")
+                    }
+                },
+                dialogText = "要删除此日程吗",
+            )
+        }
+         */
     }
 
     Scaffold (
@@ -438,7 +498,12 @@ fun AddEventScreen(
                     }
                 }
                 true -> {
-                    AddEventUI(vm,isSupabase,eventId,enableCopy,innerPadding) {
+                    AddEventUI(
+                        vm,isSupabase,eventId,enableCopy,innerPadding,
+                        onSearchedIds = {
+                            searchedIds = it
+                        }
+                    ) {
                         navController.pop()
                     }
                 }
@@ -633,86 +698,94 @@ private fun SharedTransitionScope.SurfaceUI(
     }
 }
 
+private fun generateRemark(
+    isScheduleType : Boolean,
+    date : Pair<String,String>,
+    time : Pair<String, String>
+) : String {
+    return if(isScheduleType) {
+        if(date.first == date.second) { // 当天日程
+            "${date.first.substringAfter("-")} " +
+                    // 同时间
+                    if(time.first == time.second) {
+                        time.first
+                    } else {
+                        time.first + " ~ " + time.second
+                    }
+        } else {
+            "${date.first.substringAfter("-") + " " + time.first} ~ ${date.second.substringAfter("-") + " " + time.second}"
+        }
+    } else {
+        date.second.substringAfter("-") + " " + time.second + " 截止"
+    }
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun AddEventUI(
+private fun AddEventUI(
     vm: NetWorkViewModel,
     isSupabase : Boolean,
     eventId: Int = -1,
     enableCopy : Boolean = false,
     innerPadding : PaddingValues,
-    showChange: (Boolean) -> Unit
+    onSearchedIds: (List<Int>) -> Unit = {},
+    showChange: (Boolean) -> Unit,
 ) {
     val groupId = remember { UUID.randomUUID().toString() }
     var enabled by remember { mutableStateOf(false) }
-    val editedData by produceState<CustomEventDTO?>(initialValue = null) {
+    val editedData by produceState(initialValue = emptyList()) {
         if(eventId <= 0) {
             return@produceState
         }
-        value = DataBaseManager.customEventDao.getById(eventId)?.let {
+        value = CustomEventRepository.getGroupById(eventId).map {
             CustomEventMapper.entityToDto(it)
         }
     }
     var isScheduleType by remember { mutableStateOf(true) }
     var title by remember { mutableStateOf(EMPTY_STRING) }
-    var description by remember { mutableStateOf(EMPTY_STRING) }
-    var remark by remember { mutableStateOf(EMPTY_STRING) }
-
-    var time by remember { mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING)) }
-    var date by remember { mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING)) }
     val timeParts = remember { mutableStateListOf(TimePart()) }
+    val willDelIds = remember { mutableSetOf<Int>() }
 
+    // 外置数据填入
     LaunchedEffect(editedData) {
-        editedData?.let {
-            isScheduleType = it.type == CustomEventType.SCHEDULE
-            title = it.title
-            description = it.description ?: EMPTY_STRING
-            remark = it.remark
+        if(editedData.isEmpty()) {
+            return@LaunchedEffect
+        }
+        onSearchedIds(editedData.map { it.id })
+        val head = editedData.find { it.id == eventId } ?: editedData[0]
+        isScheduleType = head.type == CustomEventType.SCHEDULE
+        title = head.title
 
+        timeParts.clear()
+        editedData.forEach {
             val preDateTime = it.dateTime
             val preStart = preDateTime.start
             val preEnd = preDateTime.end
-            time = Pair(
+            val bean = TimePart(
+                remark = it.remark,
+                eventId = it.id,
+                supabaseId = it.supabaseId,
+            )
+            bean.time = Pair(
                 "${parseTimeItem(preStart.hour)}:${parseTimeItem(preStart.minute)}",
                 "${parseTimeItem(preEnd.hour)}:${parseTimeItem(preEnd.minute)}"
             )
-            date = Pair(
+            bean.date = Pair(
                 "${preStart.year}-${parseTimeItem(preStart.month)}-${parseTimeItem(preStart.day)}",
                 "${preEnd.year}-${parseTimeItem(preEnd.month)}-${parseTimeItem(preEnd.day)}"
             )
+            bean.description = it.description ?: EMPTY_STRING
+            timeParts.add(bean)
         }
     }
 
-    var showSelectDateDialog by remember { mutableStateOf(false) }
-    var showSelectTimeDialog by remember { mutableStateOf(false) }
     var showSupabaseDialog by remember { mutableStateOf(false) }
+    var showDelAndUpdateDialog by remember { mutableStateOf(false) }
 
 
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(date,time) {
-        remark = if(isScheduleType) {
-            if(date.first == date.second) { // 当天日程
-                "${date.first.substringAfter("-")} " +
-                        // 同时间
-                        if(time.first == time.second) {
-                            time.first
-                        } else {
-                            time.first + " ~ " + time.second
-                        }
-            } else {
-                "${date.first.substringAfter("-") + " " + time.first} ~ ${date.second.substringAfter("-") + " " + time.second}"
-            }
-        } else {
-            date.second.substringAfter("-") + " " + time.second + " 截止"
-        }
-    }
     var campus by remember { mutableStateOf(getEventCampus()) }
-
-    // 向上回传数据
-    LaunchedEffect(title,time,date,remark) {
-        enabled = title.isNotBlank() && title.isNotEmpty() && time.first.isNotEmpty() && time.second.isNotEmpty() && date.first.isNotEmpty() && date.second.isNotEmpty() && remark.isNotBlank() && remark.isNotEmpty()
-    }
 
     val jwt by DataStoreManager.supabaseJwt.collectAsState(initial = EMPTY_STRING)
     var isClone by remember { mutableStateOf(true) }
@@ -722,29 +795,7 @@ fun AddEventUI(
         Icon(painterResource(if(isScheduleType) R.drawable.calendar else R.drawable.timer),null)
     }
 
-    if(showSelectDateDialog)
-        EventDatePickerDialog(
-            isScheduleType,
-            onSelected = {
-                when(it) {
-                    is EventDatePickerSelectedResult.Date -> {
-                        date = Pair(it.date,it.date)
-                        // fixme 临时写法，可以改成hashset
-//                        dates.clear()
-//                        dates.addAll(it.dates)
-                    }
-                    is EventDatePickerSelectedResult.Range -> {
-                        date = it.range
-                    }
-                }
-            }
-        ) {
-            showSelectDateDialog = false
-        }
-    if(showSelectTimeDialog)
-        TimeRangePickerDialog(isScheduleType,onSelected = { time = it }, defaultValue = time) { showSelectTimeDialog = false }
-
-
+    /* TODO P3 Supabase
     LaunchedEffect(updateLoading) {
         if(isSupabase && updateLoading) {
             val entity = parseToDateTime(startDate = date.first, startTime = time.first, endDate = date.second, endTime = time.second)?.let {
@@ -805,6 +856,8 @@ fun AddEventUI(
         }
     }
 
+     */
+
     if(showSupabaseDialog) {
         LittleDialog(
             onConfirmation = {
@@ -817,7 +870,72 @@ fun AddEventUI(
     }
     var bottomHeight by remember { mutableStateOf(0.dp) }
     val color = MaterialTheme.colorScheme.surface
-    val useCreate = editedData == null || enableCopy
+    val useCreate = editedData.isEmpty() || enableCopy
+
+    fun updateData() {
+        scope.launch {
+            async {
+                // 增/更
+                val isSingle = timeParts.size == 1
+                timeParts.forEach { item ->
+                    with(item) {
+                        val entity = parseToDateTime(startDate = date.first, startTime = time.first, endDate = date.second, endTime = time.second)?.let {
+                            CustomEventDTO(
+                                title = title,
+                                dateTime = it,
+                                type = if (isScheduleType) CustomEventType.SCHEDULE else CustomEventType.NET_COURSE,
+                                description = description.let { desc -> if (desc.isNotEmptyAndBlank()) desc else null },
+                                remark = remark!!,
+                                supabaseId = supabaseId,
+                                groupId = if(isSingle) null else groupId
+                            )
+                        }
+                        if(enabled && entity != null) {
+                            // 添加到数据库
+                            val targetEntity = CustomEventMapper.dtoToEntity(entity)
+                            val result = async {
+                                if (useCreate || item.eventId == null) {
+                                    DataBaseManager.customEventDao.insert(targetEntity).toInt()
+                                } else {
+                                    DataBaseManager.customEventDao.update(targetEntity.copy(id = item.eventId))
+                                }
+                            }.await()
+                            if(result <= 0) {
+                                showToast("执行失败")
+                            } else {
+                                showToast("执行成功")
+                            }
+                        }
+                    }
+                }
+
+                // 删除
+                if(willDelIds.isNotEmpty()) {
+                    willDelIds.forEach { id ->
+                        if (id >= 0) {
+                            DataBaseManager.customEventDao.del(id)
+                        } else {
+                            showToast("id错误")
+                        }
+                    }
+                }
+            }.await()
+            // 关闭
+            launch { showChange(false) }
+        }
+    }
+
+    if(showDelAndUpdateDialog) {
+        LittleDialog(
+            onConfirmation = {
+                updateData()
+                showDelAndUpdateDialog = false
+            },
+            onDismissRequest = { showDelAndUpdateDialog = false },
+            dialogText = "本次更新操作伴随着删除${willDelIds.size}个时间段，是否继续?"
+        )
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -839,58 +957,46 @@ fun AddEventUI(
                 )
                 .appNavigationBarPadding()
         ){
-
+            val dividerColor = defaultDividerColor().compositeOver(MaterialTheme.colorScheme.surface)
             OutlinedCard(
                 shape = MaterialTheme.shapes.medium,
+                border = BorderStroke(1.dp, dividerColor),
+                colors = CardDefaults.outlinedCardColors(containerColor = dividerColor),
                 modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP, vertical = CARD_NORMAL_DP),
             ) {
-                TransplantListItem(
-                    headlineContent = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    leadingContent = typeIcon,
-                    overlineContent = { Text(remark,maxLines = 1,overflow = TextOverflow.Ellipsis) },
-                    supportingContent =  if(description.isNotBlank() && description.isNotEmpty()) { { Text(description,maxLines = 1,overflow = TextOverflow.Ellipsis) } } else null,
-                )
+                val firstIdx = timeParts.indexOfFirst { it.eventId == eventId }.takeIf { it != -1 } ?: 0
+                ComponentStack(
+                    items = timeParts,
+                    initialIndex = firstIdx.coerceIn(timeParts.indices),
+                    itemKey = { it.eventId },
+                ) { item ->
+                    with(item) {
+                        TransplantListItem(
+                            headlineContent = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            leadingContent = typeIcon,
+                            overlineContent = { Text(remark ?: EMPTY_STRING,maxLines = 1,overflow = TextOverflow.Ellipsis) },
+                            supportingContent =  if(description.isNotEmptyAndBlank()) {
+                                { Text(description,maxLines = 1,overflow = TextOverflow.Ellipsis) }
+                            } else {
+                                null
+                            },
+                            modifier = Modifier.clip(MaterialTheme.shapes.medium),
+                            color = MaterialTheme.colorScheme.surface
+                        )
+                    }
+                }
             }
             Button(
                 onClick = {
                     if(!isSupabase) {
-                        scope.launch {
-                            async {
-                                val entity = parseToDateTime(startDate = date.first, startTime = time.first, endDate = date.second, endTime = time.second)?.let {
-                                    CustomEventDTO(
-                                        title = title,
-                                        dateTime = it,
-                                        type = if(isScheduleType) CustomEventType.SCHEDULE else CustomEventType.NET_COURSE,
-                                        description = description.let { desp -> if(desp.isNotEmpty() && desp.isNotBlank()) desp else null },
-                                        remark = remark,
-                                        supabaseId = null,
-                                        groupId = null
-                                    )
-                                }
-                                if(enabled && entity != null) {
-                                    // 添加到数据库
-                                    val targetEntity = CustomEventMapper.dtoToEntity(entity)
-                                    val result = async {
-                                        if (useCreate) {
-                                            DataBaseManager.customEventDao.insert(targetEntity).toInt()
-                                        } else {
-                                            val sId = editedData!!.supabaseId
-                                            DataBaseManager.customEventDao.update(targetEntity.copy(id = eventId, supabaseId = sId))
-                                        }
-                                    }.await()
-                                    if(result <= 0) {
-                                        showToast("执行失败")
-                                    } else {
-                                        showToast("执行成功")
-                                    }
-                                }
-                            }.await()
-                            // 关闭
-                            launch { showChange(false) }
+                        if(willDelIds.isNotEmpty()) {
+                            // 有需要删除的时间段，需要弹窗提示
+                            showDelAndUpdateDialog = true
+                            return@Button
                         }
-                    } else {
-                        if(enabled)
-                            showSupabaseDialog = true
+                        updateData()
+                    } else if(enabled) {
+                        showSupabaseDialog = true
                     }
                 },
                 shape = MaterialTheme.shapes.medium,
@@ -910,13 +1016,6 @@ fun AddEventUI(
 
         }
 
-        val weekInfoStart by produceState<Pair<Int, Int>?>(initialValue = null,key1 = date) {
-            value = dateToWeek(date.first)
-        }
-        val weekInfoEnd by produceState<Pair<Int, Int>?>(initialValue = null,key1 = date) {
-            value = dateToWeek(date.second)
-        }
-
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
             InnerPaddingHeight(innerPadding,true)
             CustomSingleChoiceRow(
@@ -927,8 +1026,6 @@ fun AddEventUI(
                     LocalEvent.DEADLINE -> false
                     LocalEvent.SCHEDULE -> true
                 }
-                date = Pair(EMPTY_STRING,EMPTY_STRING)
-                time = Pair(EMPTY_STRING,EMPTY_STRING)
             }
             CardListItem(
                 cardModifier = Modifier.padding(bottom = CARD_NORMAL_DP),
@@ -943,15 +1040,11 @@ fun AddEventUI(
                 },
                 modifier = Modifier.clickable {
                     isScheduleType = !isScheduleType
-                    date = Pair(EMPTY_STRING,EMPTY_STRING)
-                    time = Pair(EMPTY_STRING,EMPTY_STRING)
                 },
                 leadingContent = {
                     FilledTonalIconButton(
                         onClick = {
                             isScheduleType = !isScheduleType
-                            date = Pair(EMPTY_STRING,EMPTY_STRING)
-                            time = Pair(EMPTY_STRING,EMPTY_STRING)
                         },
                         content = typeIcon
                     )
@@ -961,38 +1054,69 @@ fun AddEventUI(
             CustomTextField(input = title, label = { Text("标题") },singleLine = false) { title = it }
             if(isScheduleType) {
                 DividerTextExpandedWith("时间段") {
+                    LaunchedEffect(Unit) {
+                        snapshotFlow {
+                            timeParts.map { it.enabled }
+                        }.collect { enabledList ->
+                            enabled = enabledList.all { it } && title.isNotEmptyAndBlank()
+                        }
+                    }
                     timeParts.forEachIndexed { index, item ->
-                        CustomCard(color = cardNormalColor()) {
+                        val isCurrentPart = item.eventId == eventId
+                        var thisShowSelectDateDialog by remember { mutableStateOf(false) }
+                        var thisShowSelectTimeDialog by remember { mutableStateOf(false) }
+
+                        if(thisShowSelectDateDialog)
+                            EventDatePickerDialog(
+                                isScheduleType,
+                                onSelected = {
+                                    val d = (it as EventDatePickerSelectedResult.Date).date
+                                    item.date = Pair(d,d)
+                                }
+                            ) {
+                                thisShowSelectDateDialog = false
+                            }
+                        if(thisShowSelectTimeDialog)
+                            TimeRangePickerDialog(isScheduleType,onSelected = { item.time = it }, defaultValue = item.time) { thisShowSelectTimeDialog = false }
+
+                        // 每一个TImePart都是合法的
+                        LaunchedEffect(title,item.time,item.date) {
+                            // remark自动生成
+                            item.remark = generateRemark(true,item.date,item.time)
+                            item.enabled = title.isNotEmptyAndBlank() && item.time.first.isNotEmpty() && item.time.second.isNotEmpty() && item.date.first.isNotEmpty() && item.date.second.isNotEmpty() && item.remark.isNotNullAndEmptyAndBlank()
+                        }
+
+                        CustomCard(color = if(isCurrentPart) largeCardColor() else cardNormalColor()) {
                             Column {
-                                var displaySelector by remember { mutableStateOf(false) }
+                                var thisDisplaySelector by remember { mutableStateOf(false) }
                                 CustomTextField(
-                                    input = description,
-                                    label = { Text("备注(可为空)") },
+                                    input = item.description,
+                                    label = { Text("备注(选填)") },
                                     singleLine = false,
                                     shape = NoneRoundShape,
                                     colors = TextFieldDefaults.colors().copy(
-                                        focusedIndicatorColor = if(!displaySelector) Color.Transparent else defaultDividerColor(),
-                                        unfocusedIndicatorColor = if(!displaySelector) Color.Transparent else defaultDividerColor(),
+                                        focusedIndicatorColor = if(!thisDisplaySelector) Color.Transparent else defaultDividerColor(),
+                                        unfocusedIndicatorColor = if(!thisDisplaySelector) Color.Transparent else defaultDividerColor(),
                                         focusedContainerColor = Color.Transparent,
                                         unfocusedContainerColor = Color.Transparent
                                     ),
                                     trailingIcon = {
                                         IconButton(
                                             onClick = {
-                                                displaySelector = !displaySelector
+                                                thisDisplaySelector = !thisDisplaySelector
                                             }
                                         ) {
                                             val animatedImageVector = AnimatedImageVector.animatedVectorResource(id = R.drawable.ic_anim_expand)
-                                            val painter = rememberAnimatedVectorPainter(animatedImageVector, displaySelector)
+                                            val painter = rememberAnimatedVectorPainter(animatedImageVector, thisDisplaySelector)
                                             Icon(painter, null)
                                         }
                                     },
                                     modifier = Modifier,
                                 ) {
-                                    description = it
+                                    item.description = it
                                 }
                                 AnimatedVisibility(
-                                    visible = displaySelector,
+                                    visible = thisDisplaySelector,
                                     enter = slideInVertically(
                                         initialOffsetY = { -40 }
                                     ) + expandVertically(
@@ -1003,22 +1127,25 @@ fun AddEventUI(
                                     exit = slideOutVertically() + shrinkVertically() + fadeOut() + scaleOut(targetScale = 1.2f)
                                 ) {
                                     BuildingsSelector(vm) {
-                                        description = it
+                                        item.description = it
                                     }
                                 }
                             }
                             PaddingHorizontalDivider(isDashed = true)
                             TransplantListItem(
                                 headlineContent = {
-                                    val timeStr = if(time.first.isEmpty() || time.second.isEmpty()) {
+                                    val thisWeekInfoStart by produceState<Pair<Int, Int>?>(initialValue = null,key1 = item.date) {
+                                        value = dateToWeek(item.date.first)
+                                    }
+                                    val thisTimeStr = if(item.time.first.isEmpty() || item.time.second.isEmpty()) {
                                         "----"
-                                    } else if(time.first == time.second) {
-                                        time.first
+                                    } else if(item.time.first == item.time.second) {
+                                        item.time.first
                                     } else {
-                                        time.first + "~" + time.second
+                                        item.time.first + "~" + item.time.second
                                     }
                                     Text(
-                                        date.second.ifEmpty { "----" } +  (weekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + timeStr
+                                        item.date.second.ifEmpty { "----" } +  (thisWeekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + thisTimeStr
                                     )
                                 },
                                 leadingContent = { Icon(painterResource(R.drawable.schedule),null) }
@@ -1029,16 +1156,19 @@ fun AddEventUI(
 //                                dates.clear()
 //                            },
                                     CardBottomButton("选择日期") {
-                                        showSelectDateDialog = true
+                                        thisShowSelectDateDialog = true
                                     },
                                     CardBottomButton("选择时间") {
-                                        showSelectTimeDialog = true
+                                        thisShowSelectTimeDialog = true
                                     },
 //                                CardBottomButton("复制", show = false) {
 //                                    showDevelopingToast()
 //                                },
                                     CardBottomButton("删除", errorColor = true, show = timeParts.size != 1) {
                                         timeParts.removeAt(index)
+                                        item.eventId?.let {
+                                            willDelIds.add(it)
+                                        }
                                     }
                                 )
                             )
@@ -1046,48 +1176,76 @@ fun AddEventUI(
                     }
                     FilledTonalButton (
                         onClick = {
-                            showDevelopingToast()
-//                            timeParts.add(TimePart())
+                            timeParts.add(TimePart())
                         },
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = APP_HORIZONTAL_DP),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = APP_HORIZONTAL_DP),
                         shape = MaterialTheme.shapes.medium,
                         colors = ButtonDefaults.filledTonalButtonColors(containerColor = cardNormalColor())
                     ) {
-                        Text("添加")
+                        Text("添加时间段")
                     }
                 }
             } else {
+                val timePart = timeParts[0]
+                var thisShowSelectDateDialog by remember { mutableStateOf(false) }
+                var thisShowSelectTimeDialog by remember { mutableStateOf(false) }
+
+                if(thisShowSelectDateDialog)
+                    EventDatePickerDialog(
+                        false,
+                        onSelected = {
+                            timePart.date = (it as EventDatePickerSelectedResult.Range).range
+                        }
+                    ) {
+                        thisShowSelectDateDialog = false
+                    }
+                if(thisShowSelectTimeDialog)
+                    TimeRangePickerDialog(false,onSelected = { timePart.time = it }, defaultValue = timePart.time) { thisShowSelectTimeDialog = false }
+
+                val weekInfoEnd by produceState<Pair<Int, Int>?>(initialValue = null,key1 = timePart.date) {
+                    value = dateToWeek(timePart.date.second)
+                }
+
+                // 每一个TImePart都是合法的
+                LaunchedEffect(title,timePart.time,timePart.date) {
+                    // remark自动生成
+                    timePart.remark = generateRemark(false,timePart.date,timePart.time)
+                    enabled = title.isNotEmptyAndBlank() && timePart.time.first.isNotEmpty() && timePart.time.second.isNotEmpty() && timePart.date.first.isNotEmpty() && timePart.date.second.isNotEmpty() && timePart.remark.isNotNullAndEmptyAndBlank()
+                }
+
                 Spacer(Modifier.height(CARD_NORMAL_DP*2))
                 CustomCard(color = cardNormalColor()) {
-                    var displaySelector by remember { mutableStateOf(false) }
+                    var thisDisplaySelector by remember { mutableStateOf(false) }
                     CustomTextField(
-                        input = description,
+                        input = timePart.description,
                         label = { Text("备注(可为空)") },
                         singleLine = false,
                         shape = NoneRoundShape,
                         colors = TextFieldDefaults.colors().copy(
-                            focusedIndicatorColor = if(!displaySelector) Color.Transparent else defaultDividerColor(),
-                            unfocusedIndicatorColor = if(!displaySelector) Color.Transparent else defaultDividerColor(),
+                            focusedIndicatorColor = if(!thisDisplaySelector) Color.Transparent else defaultDividerColor(),
+                            unfocusedIndicatorColor = if(!thisDisplaySelector) Color.Transparent else defaultDividerColor(),
                             focusedContainerColor = Color.Transparent,
                             unfocusedContainerColor = Color.Transparent
                         ),
                         trailingIcon = {
                             IconButton(
                                 onClick = {
-                                    displaySelector = !displaySelector
+                                    thisDisplaySelector = !thisDisplaySelector
                                 }
                             ) {
                                 val animatedImageVector = AnimatedImageVector.animatedVectorResource(id = R.drawable.ic_anim_expand)
-                                val painter = rememberAnimatedVectorPainter(animatedImageVector, displaySelector)
+                                val painter = rememberAnimatedVectorPainter(animatedImageVector, thisDisplaySelector)
                                 Icon(painter, null)
                             }
                         },
                         modifier = Modifier,
                     ) {
-                        description = it
+                        timePart.description = it
                     }
                     AnimatedVisibility(
-                        visible = displaySelector,
+                        visible = thisDisplaySelector,
                         enter = slideInVertically(
                             initialOffsetY = { -40 }
                         ) + expandVertically(
@@ -1098,7 +1256,7 @@ fun AddEventUI(
                         exit = slideOutVertically() + shrinkVertically() + fadeOut() + scaleOut(targetScale = 1.2f)
                     ) {
                         BuildingsSelector(vm) {
-                            description = it
+                            timePart.description = it
                         }
                     }
                 }
@@ -1107,7 +1265,7 @@ fun AddEventUI(
                     TransplantListItem(
                         headlineContent = {
                             Text(
-                                "结束 ${date.second +  (weekInfoEnd?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + time.second}"
+                                "结束 ${timePart.date.second +  (weekInfoEnd?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + timePart.time.second}"
                             )
                         },
                         leadingContent = { Icon(painterResource(R.drawable.schedule),null) }
@@ -1115,10 +1273,10 @@ fun AddEventUI(
                     BottomTextButtonGroup(
                         listOf(
                             CardBottomButton("选择截止日期") {
-                                showSelectDateDialog = true
+                                thisShowSelectDateDialog = true
                             },
                             CardBottomButton("选择截止时间") {
-                                showSelectTimeDialog = true
+                                thisShowSelectTimeDialog = true
                             },
                         )
                     )
@@ -1126,8 +1284,6 @@ fun AddEventUI(
             }
 
             Spacer(Modifier.height(CARD_NORMAL_DP*2))
-//                CustomTextField(input = remark, label = { Text("时间显示文案") }, singleLine = false) { remark = it }
-//                Spacer(Modifier.height(CARD_NORMAL_DP*2))
 
             if(isSupabase) {
                 var isEditMode by remember { mutableStateOf(false) }
@@ -1145,7 +1301,7 @@ fun AddEventUI(
                             showDelDialog = false
                         },
                         onDismissRequest = { showDelDialog = false },
-                        dialogText = "要删除此项吗"
+                        dialogText = "要删除此日程吗"
                     )
                 }
                 if(showAddDialog) {
@@ -1342,13 +1498,15 @@ fun AddEventUI(
                 BottomTip("结果将上传至云端,仅持有校园邮箱用户可访问")
             }
             InnerPaddingHeight(innerPadding,false)
-            Spacer(Modifier.height(bottomHeight + APP_HORIZONTAL_DP).appNavigationBarPadding())
+            Spacer(Modifier
+                .height(bottomHeight + APP_HORIZONTAL_DP)
+                .appNavigationBarPadding())
         }
     }
 }
 
 private class OuterApp
-// TODO:后续改成滚轮
+
 @Composable
 private fun BuildingsSelector(
     vm : NetWorkViewModel,
@@ -1582,8 +1740,16 @@ private fun EventDatePickerDialog(
 }
 
 private data class TimePart(
-    val remark : String? = null,
-    val date : List<String> = emptyList(),
-    val time : Pair<String,String> = Pair(EMPTY_STRING,EMPTY_STRING),
-    val id : String = UUID.randomUUID().toString()
-)
+//    var description : String? = null,
+    var remark : String? = null,
+//    var date : Pair<String,String> = Pair(EMPTY_STRING,EMPTY_STRING),
+//    var time : Pair<String,String> = Pair(EMPTY_STRING,EMPTY_STRING),
+    val eventId : Int? = null,
+    val supabaseId : Int? = null,
+//    val groupId : String? = null
+) {
+    var enabled by mutableStateOf(false)
+    var description by mutableStateOf(EMPTY_STRING)
+    var date by mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING))
+    var time by mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING))
+}

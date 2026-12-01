@@ -1,9 +1,13 @@
 package com.hfut.schedule.ui.nav.destination
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import com.hfut.schedule.R
+import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.ui.screen.home.focus.funiction.AddEventScreen
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
+import com.hfut.schedule.ui.screen.home.focus.funiction.AddEventScreenOld
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.navigation.util.LocalNavDependencies
 import com.xah.common.ui.model.text.UiText
@@ -38,6 +42,11 @@ data class AddEventDestination(
         } else {
             id
         }
-        AddEventScreen(vm,eventId,enableCopy,isSupabase)
+        val enableNewAddEvent by DataStoreManager.enableNewAddEvent.collectAsState(initial = false)
+        if(enableNewAddEvent) {
+            AddEventScreen(vm,eventId,enableCopy,isSupabase)
+        } else {
+            AddEventScreenOld(vm,eventId,enableCopy,isSupabase)
+        }
     }
 }

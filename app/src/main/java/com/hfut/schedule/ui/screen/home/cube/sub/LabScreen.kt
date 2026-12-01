@@ -17,6 +17,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import com.hfut.schedule.R
+import com.hfut.schedule.logic.util.other.AppVersion
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.JumpTransitionEffectWallpaper
 import com.hfut.schedule.ui.component.container.CardListItem
@@ -34,13 +35,15 @@ import kotlinx.coroutines.launch
 @Composable
 fun LabScreen(innerPadding : PaddingValues) {
     val navController = LocalNavController.current
+    val scope = rememberCoroutineScope()
+    val enableNewAddEvent by DataStoreManager.enableNewAddEvent.collectAsState(initial = false)
 
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
         InnerPaddingHeight(innerPadding,true)
         CardListItem(
             color = MaterialTheme.colorScheme.surface,
             headlineContent = {
-                Text("本页面功能不代表最终是否正式使用，可能会随后续版本重新调整")
+                Text("本页面功能可能存在稳定性问题，且不代表最终是否正式使用，可能会随后续版本重新调整")
             },
             leadingContent = {
                 Icon(painterResource(R.drawable.info),null)
@@ -74,23 +77,49 @@ fun LabScreen(innerPadding : PaddingValues) {
                 PaddingHorizontalDivider()
                 TransplantListItem(
                     headlineContent = {
-                        Text("Theme AB实验")
+                        Text("聚合日程")
                     },
                     leadingContent = {
-                        Icon(painterResource(R.drawable.label),null)
+                        Icon(painterResource(R.drawable.calendar),null)
                     },
                     trailingContent = {
                         CustomSwitch(
-                            checked = GlobalUiStateHolder.ab,
+                            checked = enableNewAddEvent,
                             onCheckedChange = {
-                                GlobalUiStateHolder.ab = !GlobalUiStateHolder.ab
+                                scope.launch {
+                                    DataStoreManager.saveEnableNewAddEvent(!enableNewAddEvent)
+                                }
                             }
                         )
                     },
                     modifier = Modifier.clickable {
-                        GlobalUiStateHolder.ab = !GlobalUiStateHolder.ab
+                        scope.launch {
+                            DataStoreManager.saveEnableNewAddEvent(!enableNewAddEvent)
+                        }
                     }
                 )
+                if(AppVersion.isDev) {
+                    PaddingHorizontalDivider()
+                    TransplantListItem(
+                        headlineContent = {
+                            Text("AB实验")
+                        },
+                        leadingContent = {
+                            Icon(painterResource(R.drawable.label),null)
+                        },
+                        trailingContent = {
+                            CustomSwitch(
+                                checked = GlobalUiStateHolder.ab,
+                                onCheckedChange = {
+                                    GlobalUiStateHolder.ab = !GlobalUiStateHolder.ab
+                                }
+                            )
+                        },
+                        modifier = Modifier.clickable {
+                            GlobalUiStateHolder.ab = !GlobalUiStateHolder.ab
+                        }
+                    )
+                }
             }
         }
         InnerPaddingHeight(innerPadding,false)

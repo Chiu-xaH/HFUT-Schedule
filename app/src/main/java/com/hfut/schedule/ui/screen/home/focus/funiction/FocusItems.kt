@@ -468,7 +468,7 @@ fun CustomItemUI(
                     showToast("id错误")
                 }
             },
-            dialogText = "要删除此项吗",
+            dialogText = "要删除此日程吗(仅本时间段)",
             hazeState = hazeState
         )
 
