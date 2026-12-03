@@ -33,8 +33,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
@@ -231,7 +232,24 @@ fun TopBarNavigationIcon(
             )
     ) {
         Box(
-            modifier = Modifier.padding(DIVIDER_TEXT_VERTICAL_PADDING-1.dp)
+            modifier = Modifier
+                .padding(DIVIDER_TEXT_VERTICAL_PADDING - 1.dp)
+                .drawBehind {
+                    // 低版本没有模糊，用渐变代替
+                    if(!AppVersion.CAN_MOTION_BLUR) {
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colorStops = arrayOf(
+                                    0f to surfaceColor.copy(alpha = 0.9f),
+                                    1f to surfaceColor.copy(alpha = 0f)
+                                ),
+                                center = this.center,
+                                radius = size.minDimension / 2f
+                            )
+                        )
+                    }
+                },
+            contentAlignment = Alignment.Center
         ) {
             val icon = remember(canPop) {
                 if(canPop) {
@@ -240,24 +258,14 @@ fun TopBarNavigationIcon(
                     R.drawable.close
                 }
             }
-            Icon(
-                painterResource(icon),
-                contentDescription = null,
-                tint =  surfaceColor,
-                modifier = Modifier
-                    .let {
-                        if(AppVersion.CAN_MOTION_BLUR) {
-                            it.blur(CARD_NORMAL_DP)
-                        } else {
-                            it.shadow(
-                                elevation = APP_HORIZONTAL_DP,
-                                shape = CircleShape,
-                                ambientColor = surfaceColor,
-                                spotColor = surfaceColor
-                            )
-                        }
-                    }
-            )
+            if(AppVersion.CAN_MOTION_BLUR) {
+                Icon(
+                    painterResource(icon),
+                    contentDescription = null,
+                    tint =  surfaceColor,
+                    modifier = Modifier.blur(CARD_NORMAL_DP)
+                )
+            }
             Icon(
                 painterResource(icon),
                 contentDescription = null,

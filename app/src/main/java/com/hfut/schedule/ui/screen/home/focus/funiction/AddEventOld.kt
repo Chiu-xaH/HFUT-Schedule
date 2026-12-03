@@ -97,6 +97,7 @@ import com.hfut.schedule.ui.component.button.BUTTON_PADDING
 import com.hfut.schedule.ui.component.button.BottomTextButtonGroup
 import com.hfut.schedule.ui.component.button.CardBottomButton
 import com.hfut.schedule.ui.component.button.LiquidButton
+import com.hfut.schedule.ui.component.button.NoPadding
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
@@ -151,6 +152,7 @@ import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.common.ui.util.text
+import com.xah.container.component.base.SharedContainer
 import com.xah.navigation.model.action.LaunchMode
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.hazeSource
@@ -772,16 +774,25 @@ private fun AddEventUIOld(
                             )
                         }
                     }
-                    FilledTonalButton (
-                        onClick = {
-                            showToast("此功能为Beta版，需要手动启用")
-                            navController.push(SettingsLabDestination, effect = JumpTransitionEffectWallpaper())
-                        },
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = APP_HORIZONTAL_DP),
+                    SharedContainer(
+                        key = SettingsLabDestination.key,
                         shape = MaterialTheme.shapes.medium,
-                        colors = ButtonDefaults.filledTonalButtonColors(containerColor = cardNormalColor())
+                        containerColor = cardNormalColor(),
+                        modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP, vertical = CARD_NORMAL_DP)
                     ) {
-                        Text("添加时间段")
+                        NoPadding {
+                            FilledTonalButton (
+                                onClick = {
+                                    showToast("此功能为Beta版，需要手动启用")
+                                    navController.push(SettingsLabDestination)
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = NoneRoundShape,
+                                colors = ButtonDefaults.filledTonalButtonColors(containerColor = cardNormalColor())
+                            ) {
+                                Text("添加时间段")
+                            }
+                        }
                     }
                 }
             } else {

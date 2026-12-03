@@ -53,30 +53,6 @@ fun LabScreen(innerPadding : PaddingValues) {
             CustomCard(color = MaterialTheme.colorScheme.surface) {
                 TransplantListItem(
                     headlineContent = {
-                        Text("底栏新样式")
-                    },
-                    supportingContent = {
-                        Text("已转正至外观设置，本入口将被移除")
-                    },
-                    leadingContent = {
-                        Icon(painterResource(R.drawable.label),null)
-                    },
-                    trailingContent = {
-                        FilledTonalIconButton(
-                            onClick = {
-                                navController.push(SettingsAppearanceDestination, effect = JumpTransitionEffectWallpaper())
-                            }
-                        ) {
-                            Icon(painterResource(R.drawable.forward),null)
-                        }
-                    },
-                    modifier = Modifier.clickable {
-                        navController.push(SettingsAppearanceDestination, effect = JumpTransitionEffectWallpaper())
-                    }
-                )
-                PaddingHorizontalDivider()
-                TransplantListItem(
-                    headlineContent = {
                         Text("聚合日程")
                     },
                     leadingContent = {

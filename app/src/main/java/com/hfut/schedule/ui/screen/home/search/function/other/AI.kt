@@ -413,7 +413,8 @@ fun AiScreen(
                         }
                     },
                     label = {
-                        Text("输入内容后发送")
+//                        Text("输入内容后发送")
+                        Text("DeepSeek v4 Flash")
                     }
                 ) {
                     input = it
