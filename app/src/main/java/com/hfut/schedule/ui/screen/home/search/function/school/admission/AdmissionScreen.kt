@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.pullrefresh.pullRefresh
@@ -69,9 +71,13 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.container.component.base.sharedContainer
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.ui.style.align.CenterScreen
+import com.xah.common.ui.style.padding.InnerPaddingHeight
+import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.launch
+
+private val pageList = AdmissionType.entries
 
 @OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -81,23 +87,36 @@ fun AdmissionScreen(
     val hazeState = rememberHazeBlur()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
+    val titles = remember {
+        pageList.map { it.description }
+    }
+    val pagerState = rememberPagerState { pageList.size }
+
     Scaffold (
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            Column {
+            Column(
+                modifier = Modifier.topBarBlur(hazeState),
+            ) {
                 MediumTopAppBar(
                     scrollBehavior = scrollBehavior,
-                    modifier = Modifier.topBarBlur(hazeState),
                     colors = topBarTransplantColor(),
                     title = { Text("本科招生", style = topBarTitleStyle()) },
                     navigationIcon = {
                         TopBarNavigationIcon()
                     },
                 )
+                CustomTabRow(pagerState,titles)
             }
-        },
-        ) { innerPadding ->
-        AdmissionListUI(vm,innerPadding)
+        }
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .hazeSource(hazeState)
+                .fillMaxSize()
+        ) {
+            AdmissionListUI(vm,innerPadding,pagerState)
+        }
     }
 }
 
@@ -106,11 +125,10 @@ fun AdmissionScreen(
 fun AdmissionListUI(
     vm: NetWorkViewModel,
     innerPadding : PaddingValues,
+    pagerState : PagerState,
 ) {
     val navController = LocalNavController.current
-    val pageList = remember { AdmissionType.entries }
-    val titles = remember { pageList.map { it.description } }
-    val pagerState = rememberPagerState { pageList.size }
+
     val uiState by vm.admissionListResp.state.collectAsState()
     val refreshNetwork : suspend(Boolean) -> Unit = m@ { skip : Boolean ->
         val type = pageList[pagerState.currentPage]
@@ -128,52 +146,57 @@ fun AdmissionListUI(
             refreshNetwork(false)
         }
     })
-    Column(modifier = Modifier.padding(innerPadding)) {
-        CustomTabRow(pagerState,titles)
-        Box(modifier = Modifier.fillMaxSize().pullRefresh(pullRefreshState)) {
-            RefreshIndicator(refreshing, pullRefreshState, Modifier.align(Alignment.TopCenter).zIndex(1f))
-            HorizontalPager(pagerState) { page ->
-                CommonNetworkScreen(uiState, onReload = { refreshNetwork(false) }) {
-                    val list = (uiState as NetworkUiState.Success).data.second.entries.toList()
-                    if(list.isEmpty()) {
-                        CenterScreen {
-                            EmptyIcon()
-                        }
-                        return@CommonNetworkScreen
+    Box(modifier = Modifier.fillMaxSize().pullRefresh(pullRefreshState)) {
+        HorizontalPager(pagerState) { page ->
+            CommonNetworkScreen(uiState, onReload = { refreshNetwork(false) }) {
+                val list = (uiState as NetworkUiState.Success).data.second.entries.toList()
+                if(list.isEmpty()) {
+                    CenterScreen {
+                        EmptyIcon()
                     }
-                    LazyVerticalGrid(
-                        columns = GridCells.Fixed(3),
-                        modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP - CARD_NORMAL_DP),
-                    ) {
-                        items(list.size) { index ->
-                            val item = list[index]
-                            val dest = AdmissionDetailDestination(
-                                list[index],
-                                pageList[page].description
-                            )
-                            SmallCard (
-                                shape = NoneRoundShape,
-                                color = cardNormalColor(),
-                                modifier = Modifier
-                                    .padding(CARD_NORMAL_DP)
-                                    .sharedContainer(
-                                        dest.key,
-                                        MaterialTheme.shapes.small,
-                                        cardNormalColor()
-                                    )
-                                    .clickableWithScale(ClickScale.SMALL.scale) {
-                                        navController.push(dest)
-                                    }
-                            ) {
-                                TransplantListItem(
-                                    headlineContent = { Text(item.key) },
+                    return@CommonNetworkScreen
+                }
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(3),
+                    modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP - CARD_NORMAL_DP),
+                ) {
+                    item(span = { GridItemSpan(maxLineSpan) }) { InnerPaddingHeight(innerPadding,true) }
+                    items(list.size) { index ->
+                        val item = list[index]
+                        val dest = AdmissionDetailDestination(
+                            list[index],
+                            pageList[page].description
+                        )
+                        SmallCard (
+                            shape = NoneRoundShape,
+                            color = cardNormalColor(),
+                            modifier = Modifier
+                                .padding(CARD_NORMAL_DP)
+                                .sharedContainer(
+                                    dest.key,
+                                    MaterialTheme.shapes.small,
+                                    cardNormalColor()
                                 )
-                            }
+                                .clickableWithScale(ClickScale.SMALL.scale) {
+                                    navController.push(dest)
+                                }
+                        ) {
+                            TransplantListItem(
+                                headlineContent = { Text(item.key) },
+                            )
                         }
                     }
+                    item(span = { GridItemSpan(maxLineSpan) }) { InnerPaddingHeight(innerPadding,false) }
                 }
             }
         }
+        RefreshIndicator(
+            refreshing,
+            pullRefreshState,
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(innerPadding)
+        )
     }
 }
 
