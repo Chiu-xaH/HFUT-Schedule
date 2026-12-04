@@ -146,6 +146,7 @@ import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.common.ui.style.mask
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.container.component.base.SharedContainer
+import com.xah.container.component.base.sharedContainer
 import com.xah.container.util.shader.pixelExtension
 import com.xah.navigation.controller.NavigationController
 import com.xah.navigation.model.anim.EffectLevel
@@ -897,21 +898,28 @@ fun SharedAppearanceSettingsScreen(
                         }
                     }
                     PaddingHorizontalDivider()
-                    SharedContainer(
-                        key = SettingsScreenCornerDestination.key,
-                        shape = MaterialTheme.shapes.medium.copy(
-                            topEnd = CornerSize(0.dp),
-                            topStart = CornerSize(0.dp),
-                        ),
-                        containerColor = backgroundColor
-                    ) {
-                        TransplantListItem(
-                            color = backgroundColor,
-                            headlineContent = { Text(text = stringResource(R.string.appearance_settings_transition_screen_corner_title)) },
-                            supportingContent = {
-                                Text(stringResource(R.string.appearance_settings_transition_screen_corner_description))
-                            },
-                            modifier = Modifier.clickable {
+                    TransplantListItem(
+                        color = if(isControlCenter) null else backgroundColor,
+                        headlineContent = { Text(text = stringResource(R.string.appearance_settings_transition_screen_corner_title)) },
+                        supportingContent = {
+                            Text(stringResource(R.string.appearance_settings_transition_screen_corner_description))
+                        },
+                        modifier = Modifier
+                            .let {
+                                if(!isControlCenter) {
+                                    it.sharedContainer(
+                                        key = SettingsScreenCornerDestination.key,
+                                        shape = MaterialTheme.shapes.medium.copy(
+                                            topEnd = CornerSize(0.dp),
+                                            topStart = CornerSize(0.dp),
+                                        ),
+                                        containerColor = backgroundColor
+                                    )
+                                } else {
+                                    it
+                                }
+                            }
+                            .clickable {
                                 scope.launch {
                                     if(isControlCenter) {
                                         navController.pop()
@@ -921,9 +929,8 @@ fun SharedAppearanceSettingsScreen(
                                     navController.push(SettingsScreenCornerDestination)
                                 }
                             },
-                            leadingContent = { Icon(painterResource(SettingsScreenCornerDestination.icon), contentDescription = "Localized description") },
-                        )
-                    }
+                        leadingContent = { Icon(painterResource(SettingsScreenCornerDestination.icon), contentDescription = "Localized description") },
+                    )
                 }
             }
         }
