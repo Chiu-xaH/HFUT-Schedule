@@ -15,10 +15,12 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.GlideException
 import com.bumptech.glide.load.model.GlideUrl
 import com.bumptech.glide.load.model.LazyHeaders
+import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy
 import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.R
+import kotlin.math.max
 
 //fun loadImage(
 //    url: String,
@@ -77,6 +79,9 @@ fun rememberImageState(
     val requestManager = remember(context) {
         Glide.with(context.applicationContext)
     }
+    // 解码上限
+    val metrics = context.resources.displayMetrics
+    val maxPx = max(metrics.widthPixels, metrics.heightPixels)
 
     DisposableEffect(url, cookie) {
         val headers = LazyHeaders.Builder().apply {
@@ -95,6 +100,8 @@ fun rememberImageState(
         Glide.with(context)
             .asBitmap()
             .load(glideUrl)
+            .override(maxPx, maxPx)
+            .downsample(DownsampleStrategy.AT_MOST)
             .into(target)
 
         onDispose {
