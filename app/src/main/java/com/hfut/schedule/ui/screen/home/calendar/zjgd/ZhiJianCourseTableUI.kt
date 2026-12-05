@@ -516,7 +516,7 @@ fun ZhiJianCourseTableUI(
                                             .clip(style.containerCorner)
                                             .calendarSquareBackDrop(
                                                 backGroundHaze,
-                                                CalendarSquareBackDropSource.CONTAINER,
+                                                CalendarSquareBackDropSource.SQUARE,
                                                 shape = style.containerCorner,
                                                 style.containerColor
                                             )
@@ -664,6 +664,16 @@ fun ZhiJianCourseTableUI(
                     onClick = {
                         weekSwap.previousWeek()
                     },
+                    containerColor = if(backGroundHaze != null) Color.Transparent else FloatingActionButtonDefaults.containerColor,
+                    modifier = Modifier.let {
+                        backGroundHaze?.let { backdrop ->
+                            it.calendarSquareBackDrop(
+                                backdrop,
+                                CalendarSquareBackDropSource.BUTTON,
+                                FloatingActionButtonDefaults.shape
+                            )
+                        } ?: it
+                    }
                 ) { Icon(painterResource(R.drawable.arrow_back), "Add Button") }
             }
             // 中间
@@ -681,6 +691,16 @@ fun ZhiJianCourseTableUI(
                     onClick = {
                         weekSwap.backToCurrentWeek()
                     },
+                    containerColor = if(backGroundHaze != null) Color.Transparent else FloatingActionButtonDefaults.containerColor,
+                    modifier = Modifier.let {
+                        backGroundHaze?.let { backdrop ->
+                            it.calendarSquareBackDrop(
+                                backdrop,
+                                CalendarSquareBackDropSource.BUTTON,
+                                FloatingActionButtonDefaults.extendedFabShape
+                            )
+                        } ?: it
+                    }
                 ) {
                     AnimatedContent(
                         targetState = currentWeek,
@@ -709,6 +729,16 @@ fun ZhiJianCourseTableUI(
                     onClick = {
                         weekSwap.nextWeek()
                     },
+                    containerColor = if(backGroundHaze != null) Color.Transparent else FloatingActionButtonDefaults.containerColor,
+                    modifier = Modifier.let {
+                        backGroundHaze?.let { backdrop ->
+                            it.calendarSquareBackDrop(
+                                backdrop,
+                                CalendarSquareBackDropSource.BUTTON,
+                                FloatingActionButtonDefaults.shape
+                            )
+                        } ?: it
+                    }
                 ) { Icon(painterResource(R.drawable.arrow_forward), "Add Button") }
             }
         }

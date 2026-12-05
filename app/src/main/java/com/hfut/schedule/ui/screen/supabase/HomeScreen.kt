@@ -106,7 +106,12 @@ fun SupabaseHome(vm : NetWorkViewModel) {
         Scaffold(
             modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
             topBar = {
-                Column(modifier = Modifier.topBarBlur(hazeState)) {
+                val color = if(bottomBarItems == SupabaseScreen.SETTINGS) {
+                    MaterialTheme.colorScheme.surfaceContainer
+                } else {
+                    MaterialTheme.colorScheme.surface
+                }
+                Column(modifier = Modifier.topBarBlur(hazeState,color)) {
                     MediumTopAppBar(
                         scrollBehavior = scrollBehavior,
                         colors = topBarTransplantColor(),

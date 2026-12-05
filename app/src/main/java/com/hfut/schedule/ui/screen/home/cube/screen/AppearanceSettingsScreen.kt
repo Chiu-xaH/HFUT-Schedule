@@ -40,6 +40,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Colors
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -103,6 +104,7 @@ import com.hfut.schedule.logic.util.sys.PermissionSet
 import com.hfut.schedule.logic.util.sys.getWallpaper
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.ui.component.button.LiquidButton
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
@@ -587,8 +589,11 @@ fun SharedAppearanceSettingsScreen(
                             showColorDialog = true
                         }
                     )
-                    Slider(
-                        value = hue,
+                    val extraSmall = MaterialTheme.shapes.extraSmall
+                    val small = MaterialTheme.shapes.small
+                    val density = LocalDensity.current
+                    ColorHueSlider(
+                        hueValue = hue,
                         onValueChange = {
                             hue = it
                             val color =  hsvToLong(hue,1f,1f)
@@ -596,34 +601,10 @@ fun SharedAppearanceSettingsScreen(
                                 DataStoreManager.saveCustomColor(color)
                             }
                         },
-                        valueRange = 0f..360f,
-                        colors = SliderDefaults.colors(
-                            thumbColor = if(useDynamicColor) Color.Transparent else MaterialTheme.colorScheme.outline,
-                            activeTrackColor = Color.Transparent,
-                            inactiveTrackColor = Color.Transparent
-                        ),
+                        thumbColor = if(useDynamicColor) Color.Transparent else MaterialTheme.colorScheme.outline,
                         modifier = Modifier
-                            .fillMaxWidth()
                             .padding(horizontal = APP_HORIZONTAL_DP)
                             .padding(bottom = APP_HORIZONTAL_DP)
-                            .height(APP_HORIZONTAL_DP * 2)
-                            .drawBehind {
-                                val trackHeight = (APP_HORIZONTAL_DP * 2 - 5.dp).toPx() // 色相带高度
-                                val centerY = size.height / 2f // thumb 居中
-                                val top = centerY - trackHeight / 2f
-                                val rect = Rect(0f, top, size.width, top + trackHeight)
-
-                                // 在滑轨上绘制渐变（色相带）
-                                val colors =
-                                    (0..360 step 10).map { hue -> Color.hsv(hue.toFloat(), 1f, 1f) }
-                                val gradient = Brush.horizontalGradient(colors = colors)
-                                drawRoundRect(
-                                    brush = gradient,
-                                    size = rect.size,
-                                    topLeft = rect.topLeft,
-                                    cornerRadius = CornerRadius(APP_HORIZONTAL_DP.value)
-                                )
-                            }
                     )
                 }
             }
@@ -1770,7 +1751,7 @@ private fun Colors(isControlCenter : Boolean) {
     RowHorizontal(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = APP_HORIZONTAL_DP, bottom = APP_HORIZONTAL_DP - 10.dp)) {
+            .padding(top = APP_HORIZONTAL_DP, bottom = APP_HORIZONTAL_DP - CARD_NORMAL_DP*4)) {
         val size = 40.dp
         val padding = APP_HORIZONTAL_DP/2
 
@@ -1795,4 +1776,47 @@ private fun Colors(isControlCenter : Boolean) {
             }
         }
     }
+}
+
+@Composable
+private fun ColorHueSlider(
+    hueValue: Float,
+    onValueChange: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+    thumbColor : Color = MaterialTheme.colorScheme.outline,
+) {
+    val extraSmall = MaterialTheme.shapes.extraSmall
+    val small = MaterialTheme.shapes.small
+    val density = LocalDensity.current
+    Slider(
+        value = hueValue,
+        onValueChange = onValueChange,
+        valueRange = 0f..360f,
+        colors = SliderDefaults.colors(
+            thumbColor = thumbColor,
+            activeTrackColor = Color.Transparent,
+            inactiveTrackColor = Color.Transparent
+        ),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(APP_HORIZONTAL_DP * 2)
+            .drawBehind {
+                val trackHeight = (APP_HORIZONTAL_DP*2 - CARD_NORMAL_DP*2).toPx()
+                val centerY = size.height / 2f
+                val top = centerY - trackHeight / 2f
+                val rect = Rect(0f, top, size.width, top + trackHeight)
+                // 在滑轨上绘制渐变色相带
+                val colors = (0..360 step 10).map { hue ->
+                    Color.hsv(hue.toFloat(), 1f, 1f)
+                }
+                val gradient = Brush.horizontalGradient(colors = colors)
+                val cornerRadius =  (extraSmall.topStart.toPx(rect.size,density) + small.topStart.toPx(rect.size,density)) / 2f
+                drawRoundRect(
+                    brush = gradient,
+                    size = rect.size,
+                    topLeft = rect.topLeft,
+                    cornerRadius = CornerRadius(cornerRadius)
+                )
+            }
+    )
 }

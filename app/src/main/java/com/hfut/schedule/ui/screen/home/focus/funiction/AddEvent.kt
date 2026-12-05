@@ -536,9 +536,12 @@ private fun SharedTransitionScope.ButtonUI(
     boundsTransform: BoundsTransform
 ) {
     if (isVisible) {
+        val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
+        val paddingBottomValue = innerPaddings.calculateBottomPadding() - if(enableNewBottomBar) 0.dp else navigationBarHeightPadding
+
         FloatingActionButton(
             modifier = Modifier
-                .padding(bottom = innerPaddings.calculateBottomPadding() - navigationBarHeightPadding)
+                .padding(bottom = paddingBottomValue)
                 .padding(horizontal = APP_HORIZONTAL_DP, vertical = APP_HORIZONTAL_DP)
                 .sharedBounds(
                     boundsTransform = boundsTransform,
