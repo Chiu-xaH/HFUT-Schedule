@@ -7,7 +7,6 @@ import { Screens } from './sections/Screens'
 import { Download } from './sections/Download'
 import { Faq } from './sections/Faq'
 import { Footer } from './sections/Footer'
-import './components/Button.css'
 
 function App() {
   useReveal()

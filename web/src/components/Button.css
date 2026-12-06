@@ -5,6 +5,9 @@
   gap: 9px;
   border: 0;
   border-radius: 999px;
+  /* 基础尺寸，供未显式加 btn-sm / btn-lg 的按钮兜底 */
+  padding: 12px 20px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
