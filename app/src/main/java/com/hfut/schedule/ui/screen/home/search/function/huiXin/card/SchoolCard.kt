@@ -34,6 +34,7 @@ import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.status.EmptyIcon
 import com.hfut.schedule.ui.nav.destination.SchoolCardDestination
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.search.QuickButtonForSearchScreen
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.sharednav.common.helper.NoneRoundShape
@@ -210,7 +211,7 @@ fun HuiXinPayQuickButton() {
     QuickButtonForSearchScreen(
         onClick = {
             scope.launch {
-                val url = Constant.HUI_XIN_URL + "plat/pay" + "?synjones-auth=" + prefs.getString("auth","")
+                val url = Constant.HUI_XIN_URL + "plat/pay" + "?synjones-auth=" + getHuiXinAuth()
                 Starter.startWebUrlInner(context, url,"付款码",icon = R.drawable.barcode)
             }
         }

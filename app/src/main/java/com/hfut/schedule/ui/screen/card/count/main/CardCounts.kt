@@ -45,9 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinMonthBill
 import com.xah.common.logic.state.NetworkUiState
-
 import com.hfut.schedule.logic.util.parse.roundOffString
-import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.hfut.schedule.ui.component.text.BottomSheetTopBar
@@ -57,6 +55,7 @@ import com.hfut.schedule.ui.component.container.SmallCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.logic.util.sys.showToast
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.card.count.drawLineChart
 import com.hfut.schedule.ui.screen.home.focus.funiction.parseTimeItem
 import com.xah.common.ui.style.padding.InnerPaddingHeight
@@ -87,11 +86,11 @@ fun MonthBillUI(vm : NetWorkViewModel, innerPadding : PaddingValues) {
     var month  by remember { mutableIntStateOf(DateTimeManager.Date_MM.toInt()) }
     var year by remember { mutableStateOf(DateTimeManager.Date_yyyy) }
     val uiState by vm.huiXinMonthBillResult.state.collectAsState()
-    val refreshNetwork: suspend () -> Unit = {
-        val auth = SharedPrefs.prefs.getString("auth",EMPTY_STRING)
+    val refreshNetwork: suspend () -> Unit = m@ {
+        val auth = getHuiXinAuth() ?: return@m
         val input = "$year-" + parseTimeItem(month)
         vm.huiXinMonthBillResult.clear()
-        vm.getMonthBills("bearer $auth", input)
+        vm.getMonthBills(auth, input)
     }
 
     LaunchedEffect(Unit,month,year) {
@@ -233,7 +232,7 @@ fun MonthBillUI(vm : NetWorkViewModel, innerPadding : PaddingValues) {
                 Row {
                     FloatingActionButton(
                         onClick = {
-                            if(month.toInt() > 1)
+                            if(month > 1)
                                 month--
                             else showToast("请切换年份")
                         },

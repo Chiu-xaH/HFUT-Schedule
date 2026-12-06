@@ -29,6 +29,7 @@ import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.component.network.onListenStateHolder
 import com.hfut.schedule.logic.util.sys.showToast
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.xah.common.logic.util.EMPTY_STRING
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -87,10 +88,9 @@ private suspend fun getRangeData(vm: NetWorkViewModel, state: DateRangePickerSta
 
     val startDateString = DateTimeManager.simpleFormatter_YYYY_MM_DD.format(startDate)
     val endDateString = DateTimeManager.simpleFormatter_YYYY_MM_DD.format(endDate)
-
-    val auth = prefs.getString("auth", EMPTY_STRING)
+    val auth = getHuiXinAuth() ?: return@withContext
     vm.huiXinRangeResult.clear()
-    vm.searchDate("bearer $auth", startDateString, endDateString)
+    vm.searchDate(auth, startDateString, endDateString)
     // 主线程监听 StateFlow
     onListenStateHolder(vm.huiXinRangeResult) { data ->
         showToast("共支出 $data 元")

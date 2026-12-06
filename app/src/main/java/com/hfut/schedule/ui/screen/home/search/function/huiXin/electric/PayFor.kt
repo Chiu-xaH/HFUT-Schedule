@@ -43,6 +43,7 @@ import com.hfut.schedule.ui.component.dialog.LittleDialog
 import com.hfut.schedule.ui.component.status.StatusIcon
  
 import com.hfut.schedule.logic.util.sys.showToast
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.cube.sub.CirclePoint
 import com.hfut.schedule.ui.screen.home.cube.sub.KeyBoard
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getHuiXinPsk
@@ -50,6 +51,7 @@ import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.logic.util.isNullOrEmptyOrBlank
 import com.xah.common.ui.util.text
 import dev.chrisbanes.haze.HazeState
 import kotlin.collections.iterator
@@ -182,13 +184,16 @@ fun PayFor(vm : NetWorkViewModel, payNumber : Float, tipInfo : String, json : St
 @SuppressLint("CoroutineCreationDuringComposition")
 @Composable
 private fun PayStatusUI(vm : NetWorkViewModel, payNumber : Float, json: String, type : HuiXinFeeType) {
-    val auth = remember { "Bearer " + SharedPrefs.prefs.getString("auth","") }
+    val auth = remember { getHuiXinAuth() }
     val uiState by vm.payResultData.state.collectAsState()
 
     LaunchedEffect(Unit) {
         vm.orderIdData.clear()
         vm.uuIdData.clear()
         vm.payResultData.clear()
+        if(auth == null) {
+            return@LaunchedEffect
+        }
         // 开始
         vm.payStep1(auth,json, payNumber,type)
         val orderId = (vm.orderIdData.state.value as? NetworkUiState.Success)?.data ?: return@LaunchedEffect

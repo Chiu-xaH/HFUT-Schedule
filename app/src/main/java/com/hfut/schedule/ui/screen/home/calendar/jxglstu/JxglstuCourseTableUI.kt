@@ -44,6 +44,7 @@ import com.hfut.schedule.ui.nav.destination.CourseDetailApiDestination
 import com.hfut.schedule.ui.nav.destination.ExamDestination
 import com.hfut.schedule.ui.nav.window.TimeTablePreviewWindow
 import com.hfut.schedule.ui.nav.window.TimeTableSquareWindow
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.calendar.common.DraggableWeekButton
 import com.hfut.schedule.ui.screen.home.calendar.common.TimeTableWeekSwap
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
@@ -53,7 +54,6 @@ import com.hfut.schedule.ui.screen.home.getJxglstuCookie
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getHuiXinPsk
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.safelySetDate
-import com.hfut.schedule.ui.util.state.GlobalEventHolder
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.Backdrop
@@ -257,8 +257,8 @@ fun JxglstuCourseTableUI(
                    // 慧新易校
                    launch huiXin@ {
                        //检测慧新易校可用性
-                       val auth = prefs.getString("auth", "")
-                       if(auth.isNullOrEmpty()) {
+                       val auth = getHuiXinAuth()
+                       if(auth == null) {
                            loginHuiXIn(cookies, vm)
                        } else {
                            vm.checkHuiXinLogin(auth)

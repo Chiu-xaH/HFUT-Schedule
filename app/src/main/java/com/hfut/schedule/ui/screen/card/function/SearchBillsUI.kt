@@ -3,7 +3,6 @@ package com.hfut.schedule.ui.screen.card.function
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -14,7 +13,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,32 +24,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
-import com.xah.common.logic.state.NetworkUiState
-import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
 import com.hfut.schedule.ui.component.button.containerBackDrop
-import com.xah.common.ui.style.APP_HORIZONTAL_DP
-
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.icon.BillsIcons
 import com.hfut.schedule.ui.component.input.CustomTextField
-import com.xah.common.ui.style.align.CenterScreen
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
-import com.hfut.schedule.ui.component.status.EmptyIcon
-import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.component.screen.pager.PaddingForPageControllerButton
 import com.hfut.schedule.ui.component.screen.pager.PageController
+import com.hfut.schedule.ui.component.status.EmptyIcon
 import com.hfut.schedule.ui.component.status.PrepareSearchIcon
 import com.hfut.schedule.ui.screen.card.bill.main.BillsInfo
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.card.bill.main.processTranamt
-import com.hfut.schedule.ui.screen.home.search.function.other.life.LifeBarItems
 import com.hfut.schedule.ui.style.color.textFiledAllTransplant
-import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.style.special.backDropSource
@@ -60,12 +49,13 @@ import com.hfut.schedule.ui.style.special.topBarBlur
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.xah.common.logic.model.HuiXinBillRecord
+import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.remove
-import com.xah.common.ui.style.align.RowHorizontal
+import com.xah.common.ui.style.APP_HORIZONTAL_DP
+import com.xah.common.ui.style.align.CenterScreen
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
-import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 
@@ -81,10 +71,10 @@ fun SearchBillsUI(vm : NetWorkViewModel) {
     var startUse by remember { mutableStateOf(false) }
 
     val uiState by vm.huiXinSearchBillsResult.state.collectAsState()
-    val refreshNetwork: suspend () -> Unit = {
-        val auth = prefs.getString("auth",EMPTY_STRING)
+    val refreshNetwork: suspend () -> Unit = m@ {
+        val auth = getHuiXinAuth() ?: return@m
         vm.huiXinSearchBillsResult.clear()
-        vm.searchBills("bearer $auth",input,currentPage)
+        vm.searchBills(auth,input,currentPage)
     }
 
     LaunchedEffect(Unit) {

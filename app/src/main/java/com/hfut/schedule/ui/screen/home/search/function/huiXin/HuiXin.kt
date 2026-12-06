@@ -11,10 +11,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.hfut.schedule.R
-import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.ui.component.container.TransplantListItem
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.card.HuiXinPayQuickButton
 
 
@@ -51,7 +51,7 @@ fun HuiXin() {
 }
 
 fun getHuiXinURL(): String {
-    val auth = SharedPrefs.prefs.getString("auth","")
+    val auth = getHuiXinAuth()
     val urlHuixin = Constant.HUI_XIN_URL + "plat" + "?synjones-auth=" + auth
     return urlHuixin
 }

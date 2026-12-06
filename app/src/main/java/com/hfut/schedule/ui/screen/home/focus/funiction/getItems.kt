@@ -6,8 +6,8 @@ import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinCardRespon
 import com.hfut.schedule.logic.model.dto.HuiXinCardInfoDto
 import com.hfut.schedule.logic.util.parse.roundOffString
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
-import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.network.core.GsonInstance
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.LogUtil
@@ -19,8 +19,8 @@ import kotlinx.coroutines.withContext
 
 //使用指尖工大接口获取一卡通余额
 suspend fun initCardNetwork(vm : NetWorkViewModel) = withContext(Dispatchers.IO) {
-    val auth = prefs.getString("auth","")
-    async { vm.getHuiXinCardInfo("bearer $auth") }.await()
+    val auth = getHuiXinAuth() ?: return@withContext
+    async { vm.getHuiXinCardInfo(auth) }.await()
     launch {
         Handler(Looper.getMainLooper()).post {
             vm.huiXinCardInfoResponse.observeForever { result ->

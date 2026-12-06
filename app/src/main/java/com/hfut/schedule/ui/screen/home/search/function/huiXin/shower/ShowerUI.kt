@@ -72,6 +72,7 @@ import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.nav.destination.GuaGuaDestination
 import com.hfut.schedule.ui.nav.destination.GuaGuaLoginDestination
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.electric.PayFor
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
@@ -79,6 +80,7 @@ import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.logic.util.isNullOrEmptyOrBlank
 import com.xah.navigation.controller.NavigationController
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
@@ -90,7 +92,7 @@ import org.json.JSONObject
 import java.math.BigDecimal
 
 private fun getUrl(page : Int,) : String {
-    val auth = prefs.getString("auth","")
+    val auth = getHuiXinAuth()
     return Constant.HUI_XIN_URL + "charge-app/?name=pays&appsourse=ydfwpt&id=${ if(page == XUANCHENG_TAB)HuiXinFeeType.SHOWER_XUANCHENG.code else HuiXinFeeType.SHOWER_HEFEI.code}&name=pays&paymentUrl=${Constant.HUI_XIN_URL}plat&token=" + auth
 }
 fun getInGuaGua(vm: NetWorkViewModel,navController: NavigationController,onResult : (Boolean) -> Unit) {
@@ -136,7 +138,7 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
             CampusRegion.HEFEI -> HEFEI_TAB
         }
     )
-    val auth = prefs.getString("auth","")
+    val auth = remember { getHuiXinAuth() }
 
     val savedPhoneNumber = prefs.getString("PhoneNumber",EMPTY_STRING)
     var phoneNumber by remember { mutableStateOf(savedPhoneNumber ?: EMPTY_STRING) }
@@ -272,7 +274,12 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                 }
                                 saveString("PhoneNumber",phoneNumber )
                             }.await()
-                            async { vm.getFee("bearer $auth", HuiXinFeeType.SHOWER_XUANCHENG, phoneNumber = phoneNumber) }.await()
+                            async {
+                                if(auth == null) {
+                                    return@async
+                                }
+                                vm.getFee(auth, HuiXinFeeType.SHOWER_XUANCHENG, phoneNumber = phoneNumber)
+                            }.await()
                             async {
                                 Handler(Looper.getMainLooper()).post{
                                     vm.showerData.observeForever { result ->

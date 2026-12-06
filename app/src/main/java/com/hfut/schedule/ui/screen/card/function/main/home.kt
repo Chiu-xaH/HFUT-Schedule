@@ -69,6 +69,7 @@ import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.nav.destination.SearchBillsDestination
 import com.hfut.schedule.ui.screen.card.bill.TodayBills
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.card.function.CardLimit
 import com.hfut.schedule.ui.screen.card.function.SelecctDateRange
 import com.hfut.schedule.ui.screen.home.calendar.jxglstu.loginHuiXin
@@ -173,7 +174,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
     var nows by remember { mutableStateOf(cardValue?.now ?: prefs.getString("card_now","00")) }
     var settles by remember { mutableStateOf(cardValue?.settle ?: prefs.getString("card_settle","00")) }
 
-    val auth = remember { prefs.getString("auth","") }
+    val auth = remember { getHuiXinAuth() }
     val payUrl = remember(auth) { Constant.HUI_XIN_URL + "plat/pay" + "?synjones-auth=" + auth }
     val urlHuiXin = remember(auth)  { Constant.HUI_XIN_URL + "plat" + "?synjones-auth=" + auth }
 
@@ -244,7 +245,9 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
                         }
                     }
                 )
-                Spacer(Modifier.height(APP_HORIZONTAL_DP).navigationBarsPadding())
+                Spacer(Modifier
+                    .height(APP_HORIZONTAL_DP)
+                    .navigationBarsPadding())
             }
         }
     }
@@ -368,7 +371,9 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
                         shape = MaterialTheme.shapes.medium,
                         colors = CardDefaults.cardColors(largeCardColor(MaterialTheme.colorScheme.surfaceContainer))
                     ) {
-                        Column(modifier = Modifier.coverBlur(loading).scale(scale.value)
+                        Column(modifier = Modifier
+                            .coverBlur(loading)
+                            .scale(scale.value)
                             ) {
                             TransplantListItem(
                                 headlineContent = { Text(text = "校园一卡通") },
@@ -394,7 +399,10 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
                                             if (text != null) {
                                                 //余额不足//未登录//正常
                                                 if (text != "00" && text!!.toDouble() < 10) {
-                                                    Starter.startAppUrl(context,Constant.ALIPAY_CARD_URL)
+                                                    Starter.startAppUrl(
+                                                        context,
+                                                        Constant.ALIPAY_CARD_URL
+                                                    )
                                                 } else if (text == "00") {
                                                     refreshLogin(context)
                                                 } else {

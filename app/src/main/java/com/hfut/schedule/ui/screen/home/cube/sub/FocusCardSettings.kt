@@ -73,6 +73,7 @@ import com.hfut.schedule.ui.model.choice.GradeAutoCheckMode
 import com.hfut.schedule.ui.nav.destination.GradeDestination
 import com.hfut.schedule.ui.nav.destination.LifeDestination
 import com.hfut.schedule.ui.nav.destination.NewsApiDestination
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.calendar.multi.CourseType
 import com.hfut.schedule.ui.screen.home.focus.funiction.TodayUI
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.card.SchoolCardItem
@@ -393,8 +394,8 @@ fun FocusCard(
 
 
 suspend fun getWebInfoFromHuiXin(vm: NetWorkViewModel) = withContext(Dispatchers.IO) {
-    val auth = prefs.getString("auth","")
-    async { vm.getFee("bearer $auth",HuiXinFeeType.NET_XUANCHENG) }.await()
+    val auth = getHuiXinAuth() ?: return@withContext
+    async { vm.getFee(auth,HuiXinFeeType.NET_XUANCHENG) }.await()
     async {
         Handler(Looper.getMainLooper()).post{
             vm.infoValue.observeForever { result ->
@@ -408,7 +409,7 @@ suspend fun getWebInfoFromHuiXin(vm: NetWorkViewModel) = withContext(Dispatchers
 
 suspend fun getElectricFromHuiXin(vm : NetWorkViewModel) = withContext(Dispatchers.IO) {
     val useHefei = DataStoreManager.useHefeiElectric.first()
-    val auth = prefs.getString("auth","")
+    val auth = getHuiXinAuth() ?: return@withContext
     if(useHefei) {
         val bean = DataStoreManager.getHefeiElectric()
         if(bean == null) {
@@ -418,7 +419,7 @@ suspend fun getElectricFromHuiXin(vm : NetWorkViewModel) = withContext(Dispatche
             saveString("memoryEle","0.0")
             return@withContext
         }
-        async { vm.getFee("bearer $auth", HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE, room = bean.roomNumber, building = bean.buildingNumber) }.await()
+        async { vm.getFee(auth, HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE, room = bean.roomNumber, building = bean.buildingNumber) }.await()
         async {
             Handler(Looper.getMainLooper()).post{
                 vm.hefeiElectric.observeForever { result ->
@@ -442,7 +443,7 @@ suspend fun getElectricFromHuiXin(vm : NetWorkViewModel) = withContext(Dispatche
         val EndNumber = prefs.getString("EndNumber", EMPTY_STRING)
 
         val input = "300$BuildingsNumber$RoomNumber$EndNumber"
-        async { vm.getFee("bearer $auth", HuiXinFeeType.ELECTRIC_XUANCHENG, room = input) }.await()
+        async { vm.getFee(auth, HuiXinFeeType.ELECTRIC_XUANCHENG, room = input) }.await()
         async {
             Handler(Looper.getMainLooper()).post{
                 vm.electricData.observeForever { result ->

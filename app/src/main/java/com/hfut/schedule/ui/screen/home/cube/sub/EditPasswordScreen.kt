@@ -42,6 +42,7 @@ import com.hfut.schedule.ui.component.icon.LoadingIcon
 import com.hfut.schedule.ui.component.input.CustomTextField
 import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getHuiXinPsk
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getSchoolNetPsk
@@ -122,7 +123,7 @@ fun EditHuixXinPasswordScreen(innerPadding : PaddingValues) {
                 }
             }
 
-            val auth = remember { prefs.getString("auth","") }
+            val auth = remember { getHuiXinAuth() }
 
             val click = {
                 if(useEditedPwd) {

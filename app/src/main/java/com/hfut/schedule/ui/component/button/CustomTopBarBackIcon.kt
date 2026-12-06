@@ -61,7 +61,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBarNavigationIcon(
-    tint : Color = MaterialTheme.colorScheme.primary
+    tint : Color = MaterialTheme.colorScheme.primary,
+    extra : (() -> Unit)? = null
 ) {
     val activity = LocalActivity.current
     val navController = LocalNavController.current
@@ -217,6 +218,7 @@ fun TopBarNavigationIcon(
             .combinedClickable(
                 enabled = true,
                 onClick = {
+                    extra?.let { it() }
                     if(canPop) {
                         navController.pop()
                     } else {
@@ -279,12 +281,14 @@ fun TopBarNavigationIcon(
 @Composable
 fun LiquidTopBarNavigateIcon(
     backdrop: Backdrop,
+    extra : (() -> Unit)? = null
 ) {
     val activity = LocalActivity.current
     val navController = LocalNavController.current
     val canPop = navController.canPop()
     LiquidButton (
         onClick = {
+            extra?.let { it() }
             if(canPop) {
                 navController.pop()
             } else {
@@ -313,12 +317,14 @@ fun LiquidTopBarNavigateIcon(
 fun TopBarNavigationIconForControlCenter(
     modifier : Modifier = Modifier,
     tint : Color = MaterialTheme.colorScheme.surface,
+    extra : (() -> Unit)? = null
 ) {
     val navController = LocalNavController.current
 
     IconButton (
         modifier = modifier.padding(start = APP_HORIZONTAL_DP-8.dp),
         onClick = {
+            extra?.let { it() }
             navController.pop()
         },
         colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor =  MaterialTheme.colorScheme.surface.copy(.75f))

@@ -28,6 +28,7 @@ import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.hfut.schedule.ui.component.network.onListenStateHolder
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
@@ -39,7 +40,7 @@ import kotlinx.coroutines.withContext
 
 private suspend fun click(vm : NetWorkViewModel, limit : String, amt : String) = withContext(
     Dispatchers.IO) {
-    val auth = SharedPrefs.prefs.getString("auth","")
+    val auth = getHuiXinAuth()
     val cardAccount = SharedPrefs.prefs.getString("card_account","")
     val json = JsonObject()
     val limits = "${limit}00".toInt()

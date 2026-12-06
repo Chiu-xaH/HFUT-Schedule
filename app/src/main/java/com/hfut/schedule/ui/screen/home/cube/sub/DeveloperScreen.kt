@@ -45,6 +45,7 @@ import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.hfut.schedule.ui.component.input.CustomTextField
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.getStorageJxglstuCookie
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
@@ -86,7 +87,7 @@ fun DeveloperScreen(vm : NetWorkViewModel,innerPadding : PaddingValues) {
         value = prefs.getString("bearer",EMPTY_STRING)
     }
     val cookieHuiXin by produceState<String?>(initialValue = null,key1 = showEditDialog) {
-        value = prefs.getString("auth",EMPTY_STRING)
+        value = getHuiXinAuth()
     }
     val cookieCAS by produceState<String?>(initialValue = null,key1 = showEditDialog) {
         value = GlobalUiStateHolder.casCookies

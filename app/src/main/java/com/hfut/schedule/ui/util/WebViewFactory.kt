@@ -80,6 +80,7 @@ import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.model.choice.ColorMode
 import com.hfut.schedule.ui.nav.destination.AiDestination
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.materialkolor.ktx.darken
 import com.xah.common.logic.util.EMPTY_STRING
@@ -687,7 +688,7 @@ fun WebView.setInitial(
     var finalUrl = url
     var finalCookies = cookies
     if(url.startsWith(Constant.HUI_XIN_URL + "plat/pay?synjones-auth=") && finalCookies == "FORM_SHORTCUT") {
-        finalUrl += prefs.getString("auth","")
+        finalUrl += getHuiXinAuth() ?: EMPTY_STRING
         // 消费后清空
         finalCookies = null
     }

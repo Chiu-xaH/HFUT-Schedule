@@ -40,9 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinMonthBill
 import com.xah.common.logic.state.NetworkUiState
-
 import com.hfut.schedule.logic.util.parse.roundOffString
-import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
@@ -55,6 +53,7 @@ import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.screen.card.bill.TodayCount
 import com.hfut.schedule.ui.screen.card.bill.main.BillsInfo
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.hfut.schedule.ui.theme.greenColor
@@ -129,13 +128,13 @@ private fun TodayBillScreen(vm: NetWorkViewModel,innerPadding: PaddingValues) {
 private fun MonthBillNewScreen(vm : NetWorkViewModel,innerPadding: PaddingValues) {
     val uiState by vm.cardPredictedResponse.state.collectAsState()
 
-    var refreshNetwork : suspend () -> Unit = rN@ {
+    val refreshNetwork : suspend () -> Unit = rN@ {
         if(uiState is NetworkUiState.Success) {
             return@rN
         }
-        val auth = prefs.getString("auth","")
+        val auth = getHuiXinAuth() ?: return@rN
         vm.cardPredictedResponse.clear()
-        vm.getCardPredicted("bearer $auth")
+        vm.getCardPredicted(auth)
     }
     LaunchedEffect(Unit) {
         refreshNetwork()
@@ -193,13 +192,13 @@ private fun MonthBillNewScreen(vm : NetWorkViewModel,innerPadding: PaddingValues
 private fun YearBillNewScreen(vm : NetWorkViewModel,innerPadding: PaddingValues) {
     val uiState by vm.cardPredictedResponse.state.collectAsState()
 
-    var refreshNetwork : suspend () -> Unit = rN@ {
+    val refreshNetwork : suspend () -> Unit = rN@ {
         if(uiState is NetworkUiState.Success) {
             return@rN
         }
-        val auth = prefs.getString("auth","")
+        val auth = getHuiXinAuth() ?: return@rN
         vm.cardPredictedResponse.clear()
-        vm.getCardPredicted("bearer $auth")
+        vm.getCardPredicted(auth)
     }
     LaunchedEffect(Unit) {
         refreshNetwork()
@@ -255,13 +254,13 @@ private fun YearBillNewScreen(vm : NetWorkViewModel,innerPadding: PaddingValues)
 @Composable
 private fun PredictedScreen(vm: NetWorkViewModel,innerPadding: PaddingValues,pagerState : PagerState) {
     val uiState by vm.cardPredictedResponse.state.collectAsState()
-    var refreshNetwork : suspend () -> Unit = rN@ {
+    val refreshNetwork : suspend () -> Unit = rN@ {
         if(uiState is NetworkUiState.Success) {
             return@rN
         }
-        val auth = prefs.getString("auth","")
+        val auth = getHuiXinAuth() ?: return@rN
         vm.cardPredictedResponse.clear()
-        vm.getCardPredicted("bearer $auth")
+        vm.getCardPredicted(auth)
     }
     LaunchedEffect(Unit) {
         refreshNetwork()

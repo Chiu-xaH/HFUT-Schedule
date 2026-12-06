@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
+import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.ClipBoardHelper
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
@@ -53,6 +54,7 @@ import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.model.HuiXinBillRecord
 import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.logic.util.isNullOrEmptyOrBlank
 import com.xah.common.logic.util.remove
 import com.xah.common.ui.component.text.BottomTip
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
@@ -65,13 +67,13 @@ import java.math.BigDecimal
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterialApi::class)
 @Composable
 fun BillScreen(vm : NetWorkViewModel, innerPaddings : PaddingValues, hazeState : HazeState,sorted : Boolean) {
-    val auth = prefs.getString("auth",EMPTY_STRING)
     var page by remember { mutableIntStateOf(1) }
     val uiState by vm.huiXinBillResult.state.collectAsState()
     val refreshNetwork : suspend () -> Unit = refreshNetwork@ {
+        val auth = getHuiXinAuth() ?: return@refreshNetwork
         // 有缓存
         vm.huiXinBillResult.clear()
-        vm.getCardBill("bearer $auth",page)
+        vm.getCardBill(auth,page)
     }
     val refreshing = uiState is NetworkUiState.Loading
     val scope = rememberCoroutineScope()
@@ -238,4 +240,12 @@ fun processTranamt(bills : HuiXinBillRecord) : String {
     pay = if (bills.resume.contains("充值") || bills.resume.contains("补助")) "+$pay"
     else "-$pay"
     return pay
+}
+
+fun getHuiXinAuth() : String? {
+    val auth = prefs.getString("auth", EMPTY_STRING)
+    if(auth.isNullOrEmptyOrBlank()) {
+        return null
+    }
+    return "bearer $auth"
 }

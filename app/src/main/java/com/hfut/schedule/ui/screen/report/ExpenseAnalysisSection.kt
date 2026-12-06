@@ -1,13 +1,12 @@
 package com.hfut.schedule.ui.screen.report
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.ui.Alignment
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,27 +14,26 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.xah.common.logic.state.NetworkUiState
 import com.hfut.schedule.logic.util.parse.SemesterParser
-
 import com.hfut.schedule.logic.util.parse.roundOffString
-import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
-import com.xah.common.logic.util.LogUtil
-import com.xah.common.ui.component.status.LoadingUI
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
-import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.logic.state.NetworkUiState
+import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.remove
 import com.xah.common.ui.component.chart.BarChart
 import com.xah.common.ui.component.chart.LineChart
 import com.xah.common.ui.component.chart.PieChart
 import com.xah.common.ui.component.chart.PieChartData
+import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -68,15 +66,15 @@ fun ExpenseAnalysisSection(vm: NetWorkViewModel, semester: Int, periodLabel: Str
     val predictedState by vm.cardPredictedResponse.state.collectAsState()
 
     LaunchedEffect(Unit) {
-        val auth = prefs.getString("auth", EMPTY_STRING).orEmpty()
+        val auth = getHuiXinAuth().orEmpty()
         if (auth.isNotEmpty()) {
             if (billState !is NetworkUiState.Success) {
                 vm.huiXinBillResult.clear()
-                vm.getCardBill("bearer $auth", 1, 500)
+                vm.getCardBill(auth, 1, 500)
             }
             if (predictedState !is NetworkUiState.Success) {
                 vm.cardPredictedResponse.clear()
-                vm.getCardPredicted("bearer $auth")
+                vm.getCardPredicted(auth)
             }
         }
     }

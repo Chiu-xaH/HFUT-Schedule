@@ -33,6 +33,7 @@ import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.xah.common.ui.component.status.LoadingUI
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
@@ -50,7 +51,7 @@ fun LifeReportSection(vm: NetWorkViewModel, semester: Int, allSemesters: List<In
     val huiXinSchoolNetState by vm.huiXinSchoolNetInfoResp.state.collectAsState()
     val schoolNetUsageState by vm.schoolNetSemesterUsageResp.state.collectAsState()
     val communityToken = prefs.getString("TOKEN", EMPTY_STRING).orEmpty()
-    val huiXinAuth = prefs.getString("auth", EMPTY_STRING).orEmpty()
+    val huiXinAuth = remember { getHuiXinAuth().orEmpty() }
 
     val termInfo = remember(semester) { SemesterParser.parseSemester(semester) }
     val isXuanCheng = remember { getCampusRegion() == CampusRegion.XUANCHENG }
@@ -60,7 +61,7 @@ fun LifeReportSection(vm: NetWorkViewModel, semester: Int, allSemesters: List<In
             if (huiXinAuth.isEmpty()) {
                 vm.huiXinSchoolNetInfoResp.clear()
             } else {
-                vm.getHuiXinSchoolNetInfo("bearer $huiXinAuth")
+                vm.getHuiXinSchoolNetInfo(huiXinAuth)
             }
         } catch (e: Exception) {
             LogUtil.error(e)

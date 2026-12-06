@@ -93,6 +93,7 @@ import com.hfut.schedule.ui.component.icon.LoadingIcon
 import com.hfut.schedule.ui.component.screen.pager.CustomTabRow
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
@@ -110,7 +111,7 @@ private const val XUANCHENG_TAB = 1
 
 
 private fun getUrl(page : Int) : String {
-    val auth = prefs.getString("auth","")
+    val auth = getHuiXinAuth()
     return  Constant.HUI_XIN_URL +
             "charge-app/?name=pays&appsourse=ydfwpt&id=${
                 if(page == XUANCHENG_TAB)
@@ -132,7 +133,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
             CampusRegion.HEFEI -> HEFEI_TAB
         }
     )
-    val auth = prefs.getString("auth","")
+    val auth = remember { getHuiXinAuth() }
 
     val SavedBuildNumber = prefs.getString("BuildNumber", "0") ?: "0"
     var BuildingsNumber by remember { mutableStateOf(SavedBuildNumber) }
@@ -335,7 +336,12 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
             }
             show = false
             async { reEmptyLiveDta(vm.hefeiElectric) }.await()
-            async { vm.getFee("bearer $auth", HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE, room = data.roomNumber, building = data.buildingNumber) }.await()
+            async {
+                if(auth == null) {
+                    return@async
+                }
+                vm.getFee(auth, HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE, room = data.roomNumber, building = data.buildingNumber)
+            }.await()
             async {
                 Handler(Looper.getMainLooper()).post{
                     vm.hefeiElectric.observeForever { result ->
@@ -386,7 +392,12 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                         SharedPrefs.saveString("RoomNumber", RoomNumber)
                                         SharedPrefs.saveString("RoomText","${BuildingsNumber}号楼${RoomNumber}寝室${region}" )
                                     }.await()
-                                    async { vm.getFee("bearer $auth", HuiXinFeeType.ELECTRIC_XUANCHENG, room = input) }.await()
+                                    async {
+                                        if(auth == null) {
+                                            return@async
+                                        }
+                                        vm.getFee(auth, HuiXinFeeType.ELECTRIC_XUANCHENG, room = input)
+                                    }.await()
                                     async {
                                         Handler(Looper.getMainLooper()).post{
                                             vm.electricData.observeForever { result ->
@@ -748,18 +759,18 @@ fun ElectricHefei(
         if(buildingResponse is NetworkUiState.Success) {
             return@m
         }
-        val auth = prefs.getString("auth","")
+        val auth = getHuiXinAuth()
         auth?.let {
             vm.hefeiBuildingsResp.clear()
-            vm.getHefeiBuildings("bearer $it")
+            vm.getHefeiBuildings(auth)
         }
     }
     val roomResponse by vm.hefeiRoomsResp.state.collectAsState()
     val getRooms : suspend(String) -> Unit =  m@ { building : String ->
-        val auth = prefs.getString("auth","")
+        val auth = getHuiXinAuth()
         auth?.let {
             vm.hefeiRoomsResp.clear()
-            vm.getHefeiRooms("bearer $it",building)
+            vm.getHefeiRooms(auth,building)
         }
     }
     LaunchedEffect(Unit) {

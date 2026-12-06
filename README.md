@@ -68,10 +68,10 @@ Android 8.0 (SDK26+) 及以上，接入互联网
 ### [架构介绍](/docs/Arch.md)
 待完善，目前有数据源图
 
-### [DeepLink](docs/DeepLink.md)
+### [DeepLink](docs/api/DeepLink.md)
 如有需要跳转其他场景的需求，可发 issue
 
-### [Aidl](docs/Aidl.md)
+### [Aidl](docs/api/Aidl.md)
 暂时停更，如有接入需求，可发 issue 使其重启
 
 ### [校内 Api 收集](docs/HfutApi.md)

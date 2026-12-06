@@ -87,6 +87,7 @@ import com.hfut.schedule.ui.component.screen.pager.PageController
 import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.nav.destination.TermReportDestination
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.style.special.backDropSource
@@ -478,7 +479,7 @@ fun TermReportScreen(vm: NetWorkViewModel) {
         prefs.getString("TOKEN", EMPTY_STRING).orEmpty()
     }
     val huiXinAuth = remember(preparationAttempt) {
-        prefs.getString("auth", EMPTY_STRING).orEmpty()
+        getHuiXinAuth().orEmpty()
     }
     val libraryToken = remember(preparationAttempt) {
         prefs.getString(SharedPrefs.LIBRARY_TOKEN, EMPTY_STRING).orEmpty()

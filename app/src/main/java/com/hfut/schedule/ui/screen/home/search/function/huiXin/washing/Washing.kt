@@ -41,6 +41,7 @@ import com.hfut.schedule.ui.component.screen.pager.CustomTabRow
 import com.hfut.schedule.ui.component.status.EmptyIcon
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.nav.destination.HaiLeWashingDestination
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.search.QuickButtonForSearchScreen
 
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
@@ -115,7 +116,7 @@ fun WashingUI() {
             CampusRegion.HEFEI -> HEFEI_TAB
         }
     )
-    val auth = prefs.getString("auth","")
+    val auth = remember { getHuiXinAuth() }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val navController = LocalNavController.current

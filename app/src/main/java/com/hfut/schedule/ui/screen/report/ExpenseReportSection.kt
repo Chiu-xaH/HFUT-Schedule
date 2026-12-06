@@ -1,25 +1,19 @@
 package com.hfut.schedule.ui.screen.report
 
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import com.xah.common.logic.state.NetworkUiState
-
 import com.hfut.schedule.logic.util.parse.roundOffString
-import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
-import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
+import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
-import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.logic.state.NetworkUiState
 
 @Composable
 fun ExpenseReportSection(vm: NetWorkViewModel, semester: Int) {
@@ -27,10 +21,10 @@ fun ExpenseReportSection(vm: NetWorkViewModel, semester: Int) {
 
     val refreshNetwork: suspend () -> Unit = rN@ {
         if (uiState is NetworkUiState.Success) return@rN
-        val auth = prefs.getString("auth", EMPTY_STRING)
+        val auth = getHuiXinAuth()
         if (auth.isNullOrEmpty()) return@rN
         vm.cardPredictedResponse.clear()
-        vm.getCardPredicted("bearer $auth")
+        vm.getCardPredicted(auth)
     }
 
     LaunchedEffect(Unit) { refreshNetwork() }
