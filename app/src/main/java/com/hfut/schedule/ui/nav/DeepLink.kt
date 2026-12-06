@@ -24,6 +24,7 @@ import com.hfut.schedule.ui.nav.destination.GradeDestination
 import com.hfut.schedule.ui.nav.destination.HaiLeWashingDestination
 import com.hfut.schedule.ui.nav.destination.HolidayDestination
 import com.hfut.schedule.ui.nav.destination.HomeDestination
+import com.hfut.schedule.ui.nav.destination.HuiXinAuthRequestDestination
 import com.hfut.schedule.ui.nav.destination.LibraryBorrowedDestination
 import com.hfut.schedule.ui.nav.destination.LibraryDestination
 import com.hfut.schedule.ui.nav.destination.LifeDestination
@@ -143,6 +144,7 @@ val deepLinks = listOf(
     /* TODO:ClassmatesDestination缺一前序条件后面补全
     createDeepLinkByKey(ClassmatesDestination),
      */
+    createDeepLinkByKey(HuiXinAuthRequestDestination),
 
     // 无参链接 -> 有参Dest
     DeepLink(AverageGradeDestination.KEY) { AverageGradeDestination(true) },

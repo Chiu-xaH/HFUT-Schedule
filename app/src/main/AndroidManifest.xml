@@ -258,6 +258,14 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!--通用身份查询-->
+        <provider
+            android:name=".provider.IpcProvider"
+            android:authorities="com.hfut.schedule.ipc"
+            android:enabled="true"
+            android:exported="true">
+        </provider>
+
         <receiver
             android:name=".receiver.UpdateReceiver"
             android:exported="false" /> <!-- 小组件 -->
