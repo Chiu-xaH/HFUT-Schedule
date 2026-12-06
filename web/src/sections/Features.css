@@ -1,0 +1,149 @@
+.features {
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(207, 226, 255, 0.5), transparent 70%),
+    var(--paper);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: clamp(24px, 2.6vw, 36px);
+  border-radius: var(--radius-l);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-xs);
+  transition: transform 0.55s var(--ease-spring), box-shadow 0.55s var(--ease-out);
+}
+
+/* 底部渐隐的装饰色块，让纯文字卡片不显单薄 */
+.feature-card::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  bottom: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  opacity: 0.55;
+  filter: blur(2px);
+  transition: transform 0.7s var(--ease-spring), opacity 0.5s;
+  pointer-events: none;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+  pointer-events: none;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-m);
+}
+
+.feature-card:hover::before {
+  opacity: 0.7;
+}
+
+.feature-card:hover::after {
+  transform: scale(1.18) translate(-6px, -6px);
+  opacity: 0.8;
+}
+
+.accent-sage {
+  --accent: var(--sage);
+  --accent-soft: var(--mint);
+}
+
+.accent-peach {
+  --accent: #b4581f;
+  --accent-soft: var(--peach);
+}
+
+.accent-sun {
+  --accent: #8a6200;
+  --accent-soft: var(--sun);
+}
+
+.accent-sky {
+  --accent: #2c5aa0;
+  --accent-soft: var(--sky);
+}
+
+.accent-lilac {
+  --accent: #5b45a8;
+  --accent-soft: var(--lilac);
+}
+
+.accent-rose {
+  --accent: #a33a5e;
+  --accent-soft: var(--rose);
+}
+
+.feature-card header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 2px;
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: transform 0.6s var(--ease-spring);
+}
+
+.feature-card:hover .feature-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.feature-card h3 {
+  font-size: clamp(19px, 1.6vw, 22px);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.feature-card p {
+  position: relative;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card p {
+    font-size: 14.5px;
+  }
+}

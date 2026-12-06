@@ -1,0 +1,111 @@
+.faq {
+  background: var(--paper);
+}
+
+.faq-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.faq-head {
+  position: sticky;
+  top: calc(var(--nav-h) + 32px);
+  margin-bottom: 0;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 0.4s var(--ease-out), background 0.4s;
+  overflow: hidden;
+}
+
+.faq-item.is-open {
+  background: var(--sage-soft);
+  box-shadow: 0 0 0 1px rgba(92, 127, 86, 0.18);
+}
+
+.faq-item h3 {
+  font-family: var(--font-sans);
+  font-size: inherit;
+  letter-spacing: normal;
+  font-weight: inherit;
+}
+
+.faq-item button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 22px 24px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.faq-toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  flex-shrink: 0;
+  transition: transform 0.45s var(--ease-spring), background 0.3s, color 0.3s;
+}
+
+.is-open .faq-toggle {
+  transform: rotate(180deg);
+  background: var(--sage);
+  color: #fff;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out);
+}
+
+.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel p {
+  overflow: hidden;
+  padding: 0 24px 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  opacity: 0;
+  transition: opacity 0.35s, padding 0.45s var(--ease-out);
+}
+
+.is-open .faq-panel p {
+  padding-bottom: 24px;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .faq-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-head {
+    position: static;
+  }
+}
