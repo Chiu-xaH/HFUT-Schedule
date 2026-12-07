@@ -395,7 +395,15 @@ fun FocusCard(
 
 suspend fun getWebInfoFromHuiXin(vm: NetWorkViewModel) = withContext(Dispatchers.IO) {
     val auth = getHuiXinAuth() ?: return@withContext
-    async { vm.getFee(auth,HuiXinFeeType.NET_XUANCHENG) }.await()
+    async {
+        vm.getFee(
+            auth,
+            when(getCampusRegion()) {
+                CampusRegion.HEFEI -> HuiXinFeeType.NET_HEFEI
+                CampusRegion.XUANCHENG -> HuiXinFeeType.NET_XUANCHENG
+            }
+        )
+    }.await()
     async {
         Handler(Looper.getMainLooper()).post{
             vm.infoValue.observeForever { result ->

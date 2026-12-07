@@ -201,7 +201,7 @@ suspend fun initNetworkRefresh(vm : NetWorkViewModel, ifSaved : Boolean) = withC
             vm.getUpdate()
         }
         // 更新聚焦卡片
-        if(showWeb && getCampusRegion() == CampusRegion.XUANCHENG)
+        if(showWeb)
             launch { getWebInfoFromHuiXin(vm) }
         if(showEle)
             launch { getElectricFromHuiXin(vm) }

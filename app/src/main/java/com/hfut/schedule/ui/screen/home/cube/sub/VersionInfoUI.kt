@@ -69,10 +69,11 @@ fun VersionInfo() {
     VersionInfoCard()
     // 适配iOS后版本号跳为5.0
     DividerTextExpandedWith(text = "新特性") {
-        UpdateItems("新增 为Android 12设备（主要为华为设备）适配新底栏的模糊效果")
+        UpdateItems("新增 为Android 12设备适配新底栏的模糊效果")
         UpdateItems("新增 在课程表双击添加日程时，点击相应的区域会自动填充其时间")
-        UpdateItems("新增 开放API，允许其他应用通过本应用登录慧新易校")
-        UpdateItems("优化 部分界面的显示")
+        UpdateItems("新增 开放API，允许其他应用通过本应用登录慧新易校")//
+        UpdateItems("修复 一卡通相关功能失效的问题")// 还差快速充值
+        UpdateItems("优化 部分界面的显示")//
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
 //        UpdateItems("新增 语言切换功能","位于 选项-偏好与配置-语言，支持中英文",to = To.Screen(SettingsConfigurationDestination))
 //        UpdateItems("新增 允许在课程表显示日历账户的日程")

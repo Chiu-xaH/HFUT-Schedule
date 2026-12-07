@@ -172,9 +172,12 @@ object HuiXinAuthRequestDestination : NavDestination() {
                     }
                     when(uiState) {
                         is NetworkUiState.Error -> {
+                            var loading by remember { mutableStateOf(false) }
+
                             LaunchedEffect(Unit) {
                                 showToast("无法检查登陆状态(${(uiState as NetworkUiState.Error).code})")
                             }
+
                             Button (
                                 onClick = {
                                     scope.launch {
@@ -190,6 +193,25 @@ object HuiXinAuthRequestDestination : NavDestination() {
                                 )
                             ) {
                                 Text("重试")
+                            }
+                            Spacer(Modifier.width(BUTTON_PADDING))
+                            Button(
+                                onClick = {
+                                    scope.launch {
+                                        loading = true
+                                        loginHuiXin(vm)
+                                        loading = false
+                                    }
+                                },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .weight(.5f)
+                            ) {
+                                if(loading) {
+                                    LoadingIcon()
+                                } else {
+                                    Text("刷新登录")
+                                }
                             }
                         }
                         is NetworkUiState.Success -> {

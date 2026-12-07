@@ -230,7 +230,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
                         Icon(painterResource(id = R.drawable.local_laundry_service), contentDescription = EMPTY_STRING)
                     },
                     modifier = Modifier.clickable {
-                        showToast("前往查询中心")
+                        showBottomSheet_Washing = true
                     }
                 )
 

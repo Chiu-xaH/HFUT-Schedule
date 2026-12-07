@@ -388,9 +388,9 @@ object HuiXinRepository : HuiXinRepositoryInf {
             HuiXinFeeType.NET_XUANCHENG -> "0"
             HuiXinFeeType.ELECTRIC_XUANCHENG -> null
             HuiXinFeeType.SHOWER_XUANCHENG -> "1"
-            HuiXinFeeType.SHOWER_HEFEI -> "未适配"
-            HuiXinFeeType.WASHING_HEFEI -> "未适配"
-            HuiXinFeeType.NET_HEFEI -> "未适配"
+            HuiXinFeeType.SHOWER_HEFEI -> "1"
+            HuiXinFeeType.WASHING_HEFEI -> "1"
+            HuiXinFeeType.NET_HEFEI -> "0"
             HuiXinFeeType.ELECTRIC_HEFEI_GRADUATE -> "1"
             HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE -> "1"
         }
@@ -399,9 +399,9 @@ object HuiXinRepository : HuiXinRepositoryInf {
             HuiXinFeeType.ELECTRIC_XUANCHENG -> room
             HuiXinFeeType.SHOWER_XUANCHENG -> null
             HuiXinFeeType.SHOWER_HEFEI -> null
-            HuiXinFeeType.WASHING_HEFEI -> "未适配"
-            HuiXinFeeType.NET_HEFEI -> "未适配"
-            HuiXinFeeType.ELECTRIC_HEFEI_GRADUATE -> "未适配"
+            HuiXinFeeType.WASHING_HEFEI -> null
+            HuiXinFeeType.NET_HEFEI -> null
+            HuiXinFeeType.ELECTRIC_HEFEI_GRADUATE -> room
             HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE -> room
         }
         val phoneNumbers = when(type) {
@@ -409,9 +409,9 @@ object HuiXinRepository : HuiXinRepositoryInf {
             HuiXinFeeType.ELECTRIC_XUANCHENG -> null
             HuiXinFeeType.SHOWER_XUANCHENG -> phoneNumber
             HuiXinFeeType.SHOWER_HEFEI -> phoneNumber
-            HuiXinFeeType.WASHING_HEFEI -> "未适配"
-            HuiXinFeeType.NET_HEFEI -> "未适配"
-            HuiXinFeeType.ELECTRIC_HEFEI_GRADUATE -> "未适配"
+            HuiXinFeeType.WASHING_HEFEI -> phoneNumber
+            HuiXinFeeType.NET_HEFEI -> null
+            HuiXinFeeType.ELECTRIC_HEFEI_GRADUATE -> null
             HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE -> null
         }
         val buildings = when(type) {
@@ -434,6 +434,7 @@ object HuiXinRepository : HuiXinRepositoryInf {
                 val responseBody = response.body()?.string()
                 when(type) {
                     HuiXinFeeType.NET_XUANCHENG -> netValue.value = responseBody
+                    HuiXinFeeType.NET_HEFEI -> netValue.value = responseBody
                     HuiXinFeeType.ELECTRIC_XUANCHENG ->  electricData.value = responseBody
                     HuiXinFeeType.SHOWER_XUANCHENG -> showerData.value = responseBody
                     HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE -> hefeiElectric.value = responseBody

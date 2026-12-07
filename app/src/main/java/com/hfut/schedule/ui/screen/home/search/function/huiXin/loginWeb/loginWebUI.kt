@@ -116,6 +116,7 @@ fun LoginWebScaUI(vm : NetWorkViewModel) {
 fun LoginWebUI(vm : NetWorkViewModel) {
     val auth = remember { getHuiXinAuth() }
     val zjgdUrl = remember { Constant.HUI_XIN_URL + "charge-app/?name=pays&appsourse=ydfwpt&id=${HuiXinFeeType.NET_XUANCHENG.code}&name=pays&paymentUrl=${Constant.HUI_XIN_URL}plat&token=" + auth }
+    val zjgdHfUrl = remember { Constant.HUI_XIN_URL + "charge-app/?name=pays&appsourse=ydfwpt&id=${HuiXinFeeType.NET_HEFEI.code}&name=pays&paymentUrl=${Constant.HUI_XIN_URL}plat&token=" + auth }
     val maxFlow by DataStoreManager.maxFlow.collectAsState(initial = MyApplication.DEFAULT_MAX_FREE_FLOW)
 
     // 支付用的变量
@@ -145,14 +146,7 @@ fun LoginWebUI(vm : NetWorkViewModel) {
 
     var loading by  remember { mutableStateOf(true)}
     var refresh by  remember { mutableStateOf(true)}
-
-
-    val titles = remember { listOf("合肥","宣城") }
-    val pagerState = rememberPagerState(pageCount = { titles.size }, initialPage =
-        when(getCampusRegion()) {
-            CampusRegion.XUANCHENG -> XUANCHENG_TAB
-            CampusRegion.HEFEI -> HEFEI_TAB
-    })
+    val campus = remember { getCampusRegion() }
 
     fun refreshFlow() {
         refresh = true
@@ -163,7 +157,13 @@ fun LoginWebUI(vm : NetWorkViewModel) {
                 if(auth == null) {
                     return@async
                 }
-                vm.getFee(auth, HuiXinFeeType.NET_XUANCHENG)
+                vm.getFee(
+                    auth,
+                    when(campus) {
+                        CampusRegion.HEFEI -> HuiXinFeeType.NET_HEFEI
+                        CampusRegion.XUANCHENG -> HuiXinFeeType.NET_XUANCHENG
+                    }
+                )
             }.await()
             async {
                 Handler(Looper.getMainLooper()).post {
@@ -319,7 +319,6 @@ fun LoginWebUI(vm : NetWorkViewModel) {
 
         }
     }
-    val campus = remember { getCampusRegion() }
     val loginUi = @Composable { campus : CampusRegion ->
         DividerTextExpandedWith("登录") {
             if(loadingLogin) {
@@ -382,53 +381,65 @@ fun LoginWebUI(vm : NetWorkViewModel) {
 //////////////////////////////布局区///////////////////////////////////
     Column() {
         HazeBottomSheetTopBar("校园网", isPaddingStatusBar = false) {
-            when(campus) {
-                CampusRegion.HEFEI -> {
-                    Row {
-                        FilledTonalIconButton(
-                            onClick = {
-                                refreshFlow()
-                            },
-                        ) {
-                            Icon(painterResource(R.drawable.rotate_right),null)
-                        }
-                        FilledTonalButton(
-                            onClick = {
-                                scope.launch {
-                                    showToast("暂未开发，出现一些问题需要调研")
-//                                    Starter.startWebUrlInner(context,url = "http://172.31.243.228/")
-                                }
-                            },
-                        ) {
-                            Text("管理平台")
-                        }
-                    }
+            Row {
+                FilledTonalIconButton(
+                    onClick = {
+                        refreshFlow()
+                    },
+                ) {
+                    Icon(painterResource(R.drawable.rotate_right),null)
                 }
-                CampusRegion.XUANCHENG -> {
-                    Row {
-                        FilledTonalIconButton(
-                            onClick = {
-                                refreshFlow()
-                            },
-                        ) {
-                            Icon(painterResource(R.drawable.rotate_right),null)
+                FilledTonalButton(
+                    onClick = {
+                        scope.launch {
+                            Starter.startWebUrlInner(
+                                context,
+                                url = when(campus) {
+                                    CampusRegion.HEFEI -> zjgdHfUrl
+                                    CampusRegion.XUANCHENG -> zjgdUrl
+                                },
+                                title = "慧新易校"
+                            )
                         }
-                        FilledTonalButton(
-                            onClick = {
-                                scope.launch {
-                                    Starter.startWebUrlInner(context,url = zjgdUrl, title = "慧新易校")
-                                }
-                            },
-                        ) {
-                            Text("官方充值")
-                        }
-                    }
+                    },
+                ) {
+                    Text("官方充值")
                 }
             }
         }
         when(campus) {
             CampusRegion.HEFEI -> {
                 Column {
+                    LoadingLargeCard(
+                        title = "已用 $str GiB",
+                        loading = loading,
+                        prepare = false,
+                        rightTop =  {
+                            Text(text = "$flow MiB")
+                        }
+                    ) {
+                        Row {
+                            TransplantListItem(
+                                headlineContent = { Text(text = "余额 ￥${fee}") },
+                                overlineContent = { Text("售价未知") },
+                                leadingContent = { Icon(painter = painterResource(id = R.drawable.paid), contentDescription = EMPTY_STRING)},
+                                modifier = Modifier.weight(.5f)
+                            )
+                            TransplantListItem(
+                                overlineContent = { Text(text = "免费额度未知") },
+                                headlineContent = { Text(text = "已用 $percent%", fontWeight = FontWeight.Bold)},
+                                leadingContent = { Icon(painterResource(R.drawable.percent), contentDescription = "Localized description",) },
+                                modifier = Modifier.weight(.5f)
+                            )
+                        }
+                        BottomButton(
+                            onClick = {
+                                showDialog2 = true
+                            },
+                            enable = loading == false,
+                            text = "快速充值"
+                        )
+                    }
                     loginUi(CampusRegion.HEFEI)
                     SchoolNetHistoryUsage(vm)
                     DividerTextExpandedWith(text = "使用说明") {
