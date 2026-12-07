@@ -128,6 +128,7 @@ import com.hfut.schedule.network.api.model.response.json.ai.AiChatChoice
 import com.hfut.schedule.network.api.model.response.json.ai.AiChatMsg
 import com.hfut.schedule.network.api.model.response.json.community.CommunityPlacesAppointment
 import com.hfut.schedule.network.api.model.response.json.community.CommunitySeatsAppointment
+import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinSecureCode
 import com.hfut.schedule.network.api.model.response.json.jxglstu.JxglstuSelectedCourseConfirmation
 import com.hfut.schedule.network.api.model.response.json.jxglstu.JxglstuSelectedCourseConfirmationType
 import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuCourseTimeResult
@@ -431,6 +432,10 @@ class NetWorkViewModel : ViewModel() {
     suspend fun checkSecondClassLogin(cookie : String) = OthersRepository.checkSecondClassLogin(cookie,checkSecondClassLoginResp)
     val huiXinLoginResp = UiStateHolder<String>()
     suspend fun huiXinSingleLogin(studentId : String,password: String) = HuiXinRepository.huiXinSingleLogin(studentId,password,huiXinLoginResp)
+    suspend fun huiXinSingleLoginV2(studentId : String,password: String) = HuiXinRepository.huiXinSingleLoginV2(studentId,password,huiXinLoginResp)
+
+    val huiXinSecureCodeResp = UiStateHolder<HuiXinSecureCode>()
+    suspend fun getHuiXinSecureCode() = HuiXinRepository.getSecureCode(huiXinSecureCodeResp)
 
     val cardPredictedResponse = UiStateHolder<TotalResult>()
     suspend fun getCardPredicted(auth: String) = HuiXinRepository.getCardPredicted(auth,huiXinBillResult,cardPredictedResponse)

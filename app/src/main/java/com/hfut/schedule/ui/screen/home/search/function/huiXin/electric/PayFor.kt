@@ -234,3 +234,17 @@ suspend fun getPsk(key : String) : String? {
         null
     }
 }
+
+suspend fun getSecurePskForLogin(key : String) : String? {
+    var result = EMPTY_STRING
+    return try {
+        val psk = getHuiXinPsk()
+        psk?.forEach { item ->
+            result += key[item.toString().toInt()]
+        }
+        result
+    } catch (e : Exception) {
+        LogUtil.error(e)
+        null
+    }
+}

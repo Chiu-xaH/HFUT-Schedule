@@ -23,6 +23,21 @@ interface HuiXinService {
         @Field("logintype") loginType : String = "sno",
         @Header("Authorization") auth : String = CryptoUtil.getHuiXinAuth(),
     ) : Call<ResponseBody>
+
+    @FormUrlEncoded
+    @POST("berserker-auth/oauth/token")
+    fun loginV2(
+        @Field("username") studentId : String,
+        @Field("password") password : String,
+        @Field("grant_type") type : String = "password",
+        @Field("logintype") loginType : String = "snoNew",
+        @Header("Authorization") auth : String = CryptoUtil.getHuiXinAuth(),
+    ) : Call<ResponseBody>
+
+    @GET("berserker-secure/keyboard")
+    fun getSecureCode(
+        @Query("order") orderId : String = "0"
+    ) : Call<ResponseBody>
     //
     @GET("berserker-app/ykt/tsm/getCampusCards")
     fun checkLogin(@Header("synjones-auth") auth : String ) : Call<ResponseBody>

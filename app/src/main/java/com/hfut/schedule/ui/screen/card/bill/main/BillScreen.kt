@@ -247,5 +247,5 @@ fun getHuiXinAuth() : String? {
     if(auth.isNullOrEmptyOrBlank()) {
         return null
     }
-    return "bearer $auth"
+    return "$auth"
 }

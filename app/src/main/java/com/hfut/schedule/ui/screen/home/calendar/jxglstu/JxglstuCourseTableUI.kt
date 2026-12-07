@@ -38,6 +38,7 @@ import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.LIBRARY_TOKEN
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.showToast
+import com.hfut.schedule.network.api.util.CryptoUtil
 import com.hfut.schedule.network.core.StatusCode
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
 import com.hfut.schedule.ui.nav.destination.CourseDetailApiDestination
@@ -51,6 +52,8 @@ import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.allToTimeTableData
 import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTable
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
+import com.hfut.schedule.ui.screen.home.search.function.huiXin.electric.getPsk
+import com.hfut.schedule.ui.screen.home.search.function.huiXin.electric.getSecurePskForLogin
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getHuiXinPsk
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.safelySetDate
@@ -89,13 +92,33 @@ fun <T>clearUnit(list : List<SnapshotStateList<T>>) {
     }
 }
 
-suspend fun loginHuiXin(vm: NetWorkViewModel) {
+suspend fun loginHuiXin(vm: NetWorkViewModel) = loginHuiXinV2(vm)
+
+private suspend fun loginHuiXinV1(vm: NetWorkViewModel) {
     val username = getPersonInfo().getStudentIdFinally() ?: return
     val password = getHuiXinPsk() ?: return
     vm.huiXinLoginResp.clear()
     vm.huiXinSingleLogin(username,password)
 }
 
+private suspend fun loginHuiXinV2(vm: NetWorkViewModel) {
+    val username = getPersonInfo().getStudentIdFinally() ?: return
+    vm.huiXinSecureCodeResp.clear()
+    vm.getHuiXinSecureCode()
+    val secureCode = (vm.huiXinSecureCodeResp.state.value as? NetworkUiState.Success)?.data ?: run {
+        showToast("获取SecureCode失败")
+        return
+    }
+    val passwordKey = secureCode.numberKeyboard
+    val uuid = secureCode.uuid
+    // 密码映射
+    val pwd = getSecurePskForLogin(passwordKey) ?: run {
+        showToast("获取getPsk失败")
+        return
+    }
+    vm.huiXinLoginResp.clear()
+    vm.huiXinSingleLoginV2(username, "${pwd}$1$${uuid}")
+}
 
 private suspend fun loginCommunity(cookies: String, vm: NetWorkViewModel) {
     val result = vm.gotoCommunity(cookies)

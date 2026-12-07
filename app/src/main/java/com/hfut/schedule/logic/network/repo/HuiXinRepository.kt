@@ -30,6 +30,8 @@ import com.consumption.forecast.getConsumptionResult
 import com.xah.common.logic.model.HuiXinBill
 import com.xah.common.logic.model.HuiXinBillResponse
 import com.consumption.forecast.model.result.TotalResult
+import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinSecureCode
+import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinSecureCodeResponse
 import com.hfut.schedule.network.api.repo.HuiXinRepositoryInf
 import com.xah.common.logic.util.LogUtil
 import kotlinx.coroutines.Dispatchers
@@ -108,6 +110,29 @@ object HuiXinRepository : HuiXinRepositoryInf {
         token
     } catch (e : Exception) {
         showToast("一卡通登陆失败 ${e.message}")
+        throw  e
+    }
+
+    suspend fun huiXinSingleLoginV2(studentId : String, password: String, holder : UiStateHolder<String>) {
+        launchRequestState(
+            holder = holder,
+            request = { huiXin.loginV2(studentId = studentId, password = password) },
+            transformSuccess = { _, json -> parseHuiXinLogin(json) }
+        )
+    }
+
+    suspend fun getSecureCode(holder : UiStateHolder<HuiXinSecureCode>) {
+        launchRequestState(
+            holder = holder,
+            request = { huiXin.getSecureCode() },
+            transformSuccess = { _, json -> parseSecureCode(json) }
+        )
+    }
+
+    @JvmStatic
+    private fun parseSecureCode(json : String) : HuiXinSecureCode = try {
+        GsonInstance.fromJson(json, HuiXinSecureCodeResponse::class.java).data
+    } catch (e : Exception) {
         throw  e
     }
 
@@ -365,6 +390,8 @@ object HuiXinRepository : HuiXinRepositoryInf {
             HuiXinFeeType.SHOWER_XUANCHENG -> "1"
             HuiXinFeeType.SHOWER_HEFEI -> "未适配"
             HuiXinFeeType.WASHING_HEFEI -> "未适配"
+            HuiXinFeeType.NET_HEFEI -> "未适配"
+            HuiXinFeeType.ELECTRIC_HEFEI_GRADUATE -> "1"
             HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE -> "1"
         }
         val rooms = when(type) {
@@ -373,6 +400,8 @@ object HuiXinRepository : HuiXinRepositoryInf {
             HuiXinFeeType.SHOWER_XUANCHENG -> null
             HuiXinFeeType.SHOWER_HEFEI -> null
             HuiXinFeeType.WASHING_HEFEI -> "未适配"
+            HuiXinFeeType.NET_HEFEI -> "未适配"
+            HuiXinFeeType.ELECTRIC_HEFEI_GRADUATE -> "未适配"
             HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE -> room
         }
         val phoneNumbers = when(type) {
@@ -381,6 +410,8 @@ object HuiXinRepository : HuiXinRepositoryInf {
             HuiXinFeeType.SHOWER_XUANCHENG -> phoneNumber
             HuiXinFeeType.SHOWER_HEFEI -> phoneNumber
             HuiXinFeeType.WASHING_HEFEI -> "未适配"
+            HuiXinFeeType.NET_HEFEI -> "未适配"
+            HuiXinFeeType.ELECTRIC_HEFEI_GRADUATE -> "未适配"
             HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE -> null
         }
         val buildings = when(type) {
