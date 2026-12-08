@@ -50,6 +50,7 @@ import com.xah.shader.state.ShaderState
 import com.hfut.schedule.ui.style.shader.GlassStyle
 import com.hfut.schedule.ui.style.shader.glassLayer
 import com.hfut.schedule.ui.style.shader.largeStyle
+import com.sharednav.common.modifier.mask
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.container.util.LocalSharedRegistrySafely
@@ -97,6 +98,27 @@ fun enableEffect() : Boolean {
     }
     return true
     // fixme:转场时保证动画流畅，必须关闭Haze库的特效（即使画面不动，只要它还留存，就特别吃性能）
+}
+
+@OptIn(ExperimentalHazeMaterialsApi::class)
+@Composable
+fun Modifier.bottomBarV2Blur(
+    hazeState: HazeState,
+    color : Color = MaterialTheme.colorScheme.surface
+) : Modifier {
+    return if(canLayerBlur() && enableEffect()) {
+        this.hazeEffect(
+            state = hazeState,
+            style = HazeStyle(
+                tint = HazeTint(color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(.3f)),
+                backgroundColor = color,
+                blurRadius = 4.dp,
+                noiseFactor = 0f
+            )
+        )
+    } else {
+        this
+    }
 }
 
 @OptIn(ExperimentalHazeMaterialsApi::class)
@@ -299,13 +321,22 @@ private fun Modifier.blurStyle(
     tint : Color = MaterialTheme.colorScheme.surface,
     alpha : Float = .3f,
     enabled : Boolean = true
+) : Modifier = this.blurStyle(hazeState, MyApplication.BLUR_RADIUS.dp*radius,tint,alpha,enabled)
+
+@Composable
+private fun Modifier.blurStyle(
+    hazeState: HazeState,
+    blurDp : Dp,
+    tint : Color = MaterialTheme.colorScheme.surface,
+    alpha : Float = .3f,
+    enabled : Boolean = true
 ) : Modifier {
     val blur by DataStoreManager.enableHazeBlur.collectAsState(initial = true)
     return if(blur&& enabled) {
         this.hazeEffect(state = hazeState, style = HazeStyle(
             tint = HazeTint(color =  tint.copy(alpha)),
             backgroundColor = tint,
-            blurRadius = MyApplication.BLUR_RADIUS.dp*radius,
+            blurRadius = blurDp,
             noiseFactor = 0f
         ))
     } else {

@@ -16,6 +16,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,26 +33,32 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.hfut.schedule.logic.util.other.AppVersion
+import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.ui.component.button.CalendarSquareBackDropSource
 import com.hfut.schedule.ui.component.button.calendarSquareBackDrop
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.style.CalendarStyle
+import com.hfut.schedule.ui.style.special.bottomBarV2Blur
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.kyant.backdrop.Backdrop
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
+import dev.chrisbanes.haze.HazeState
 import java.time.LocalDate
 
 @Composable
 fun ScheduleTopDate(
     showAll: Boolean,
     today : LocalDate,
-    backdrop: Backdrop
+    backdrop: Backdrop,
+    hazeState: HazeState
 ) {
     val mondayOfCurrentWeek = today.minusDays(today.dayOfWeek.value - 1L)
     val todayDate = DateTimeManager.Date_yyyy_MM_dd
     val style = remember(showAll) { CalendarStyle(showAll) }
     val size = style.rowCount
+    val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
 
     Column(modifier = Modifier.background(Color.Transparent)) {
         Spacer(modifier = Modifier.height(CARD_NORMAL_DP*0))

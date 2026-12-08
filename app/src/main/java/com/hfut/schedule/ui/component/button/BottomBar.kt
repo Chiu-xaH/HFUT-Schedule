@@ -38,6 +38,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.hfut.schedule.application.MyApplication
+import com.hfut.schedule.logic.util.other.AppVersion
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.cardNormalColor
@@ -48,6 +49,8 @@ import com.hfut.schedule.ui.model.NavigationBarItemDataDynamic
 import com.hfut.schedule.ui.style.navigationBarSupplementPadding
 import com.hfut.schedule.ui.style.shader.largeStyle
 import com.hfut.schedule.ui.style.special.bottomBarBlur
+import com.hfut.schedule.ui.style.special.bottomBarV2Blur
+import com.hfut.schedule.ui.style.special.containerBlur
 import com.hfut.schedule.ui.style.special.layerGlass
 import com.hfut.schedule.ui.style.special.newBottomBarBlur
 import com.hfut.schedule.ui.util.isThemeDark
@@ -247,6 +250,7 @@ fun HazeBottomBarV2(
     val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
     if (enableNewBottomBar){
         val paddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = true)
+        val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
         val shape = remember { CircleShape }
         Box(
             modifier = Modifier.bottomBarV2Mask()
@@ -264,6 +268,13 @@ fun HazeBottomBarV2(
                 contentColor = MaterialTheme.colorScheme.onSurface,
                 hazeModifier = Modifier
                     .bottomBarBackDrop(backdrop, color ,shape)
+                    .let {
+                        if(enableLiquidGlass) {
+                            it
+                        } else {
+                            it.bottomBarV2Blur(hazeState, color)
+                        }
+                    }
                     .let {
                         if (enabled) {
                             it

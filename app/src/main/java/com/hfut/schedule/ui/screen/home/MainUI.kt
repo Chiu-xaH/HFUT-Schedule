@@ -189,6 +189,7 @@ import com.hfut.schedule.ui.style.navigationBarSupplementPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.bottomBarBlur
+import com.hfut.schedule.ui.style.special.bottomBarV2Blur
 import com.hfut.schedule.ui.style.special.enableEffect
 import com.hfut.schedule.ui.style.special.newBottomBarBlur
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
@@ -228,6 +229,7 @@ import com.xah.navigation.anim.effect.RollTransitionEffect
 import com.xah.navigation.anim.effect.SlideTransitionEffect
 import com.xah.navigation.model.action.LaunchMode
 import com.xah.navigation.util.LocalNavController
+import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import kotlinx.coroutines.Dispatchers
@@ -379,6 +381,7 @@ fun MainScreen(
     val customBackground by DataStoreManager.customBackground.collectAsState(initial = EMPTY_STRING)
     val useCustomBackground = customBackground != EMPTY_STRING
     val inCustomBackgroundCalendar = targetPage == CALENDAR && useCustomBackground
+    val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
     val context = LocalContext.current
     var zhiJianStudentId by rememberSaveable { mutableStateOf(getPersonInfo().getStudentIdFinally() ?: EMPTY_STRING) }
     // 捏合手势
@@ -787,11 +790,11 @@ fun MainScreen(
                                 },
                             )
                             if(swapUI == CourseType.ZHI_JIAN.code) {
-                                ZhiJianSearchBar(backdrop,true,zhiJianStudentId,showAll) {
+                                ZhiJianSearchBar(backdrop,hazeState,true,zhiJianStudentId,showAll) {
                                     zhiJianStudentId = it
                                 }
                             }
-                            ScheduleTopDate(showAll, today,backdrop)
+                            ScheduleTopDate(showAll, today,backdrop,hazeState)
                         } else {
                             TopAppBar(
                                 colors = topBarTransplantColor(),
@@ -865,7 +868,7 @@ fun MainScreen(
                                 },
                             )
                             if(swapUI == CourseType.ZHI_JIAN.code) {
-                                ZhiJianSearchBar(backdrop,false,zhiJianStudentId,showAll) {
+                                ZhiJianSearchBar(backdrop,hazeState,false,zhiJianStudentId,showAll) {
                                     zhiJianStudentId = it
                                 }
                             }
@@ -963,13 +966,12 @@ fun MainScreen(
                 val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
                 val color = if(targetPage == SETTINGS) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surface
                 if (enableNewBottomBar){
-                    val useBackground = useCustomBackground && targetPage == CALENDAR
                     val paddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = true)
                     val shape = remember { CircleShape }
                     Box(
                         modifier = Modifier
                             .let {
-                                if (useBackground) {
+                                if (inCustomBackgroundCalendar) {
                                     it
                                 } else {
                                     it.bottomBarV2Mask()
@@ -977,7 +979,7 @@ fun MainScreen(
                             }
                     ) {
                         val customBackgroundAlpha by DataStoreManager.customCalendarSquareAlpha.collectAsState(initial = MyApplication.CALENDAR_SQUARE_ALPHA)
-                        val finalColor = if(useBackground) {
+                        val finalColor = if(inCustomBackgroundCalendar) {
                             MaterialTheme.colorScheme.onSurface
                         } else {
                             MaterialTheme.colorScheme.primary
@@ -987,20 +989,28 @@ fun MainScreen(
                             enabled = isEnabled,
                             hazeState = null,
                             hapticsEnabled = false,
-                            trackColor = if(useBackground) MaterialTheme.colorScheme.surfaceContainer.copy(customBackgroundAlpha) else MaterialTheme.colorScheme.surfaceContainerLow.copy(.75f),
+                            trackColor = if(inCustomBackgroundCalendar) MaterialTheme.colorScheme.surfaceContainer.copy(customBackgroundAlpha) else MaterialTheme.colorScheme.surfaceContainerLow.copy(.75f),
                             aimAssist = true,
                             elevation = 0.dp,
                             itemHorizontalPadding = 0.dp,
-                            indicatorBlur = if(useBackground) 0.dp else 2.dp,
+                            indicatorBlur = if(inCustomBackgroundCalendar) 0.dp else 2.dp,
                             indicatorColor = finalColor,
                             contentColor = MaterialTheme.colorScheme.onSurface,
-                            selectedContentColor = if(useBackground) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+                            selectedContentColor = if(inCustomBackgroundCalendar) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
                             hazeModifier = Modifier
                                 .let {
-                                    if(useBackground) {
+                                    if(inCustomBackgroundCalendar) {
                                         it.calendarSquareBackDrop(backdrop,CalendarSquareBackDropSource.BOTTOM, shape = shape)
                                     } else {
-                                        it.bottomBarBackDrop(backdrop,color ,shape)
+                                        it
+                                            .bottomBarBackDrop(backdrop,color ,shape)
+                                            .let { sub ->
+                                                if(enableLiquidGlass) {
+                                                    sub
+                                                } else {
+                                                    sub.bottomBarV2Blur(hazeState, color)
+                                                }
+                                            }
                                     }
                                 }
                                 .let {
@@ -1052,7 +1062,7 @@ fun MainScreen(
                         }
                     }
                 } else {
-                    if(useCustomBackground && targetPage == CALENDAR) {
+                    if(inCustomBackgroundCalendar) {
                         // TDOO
                         SpecialBottomBar(backdrop,items,navController,isEnabled)
                     } else {
@@ -1478,6 +1488,7 @@ fun SearchEditScreen() {
 @Composable
 private fun ZhiJianSearchBar(
     backdrop: Backdrop,
+    hazeState: HazeState,
     useBg : Boolean,
     input : String,
     showAll : Boolean,
