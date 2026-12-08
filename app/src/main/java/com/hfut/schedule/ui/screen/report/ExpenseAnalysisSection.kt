@@ -89,7 +89,7 @@ fun ExpenseAnalysisSection(vm: NetWorkViewModel, semester: Int, periodLabel: Str
                     if (dateRange == null || semester == 0) allRecords
                     else allRecords.filter {
                         try {
-                            val ym = it.effectdateStr.substring(0, 7)
+                            val ym = it.jndatetimeStr.substring(0, 7)
                             ym in dateRange.startYearMonth..dateRange.endYearMonth
                         } catch (e: Exception) {
                             LogUtil.error(e)
@@ -110,10 +110,10 @@ fun ExpenseAnalysisSection(vm: NetWorkViewModel, semester: Int, periodLabel: Str
                 val totalAmount = remember(records) { records.sumOf { (it.tranamt ?: 0) / 100.0 } }
                 val avgPerTransaction = remember(records) { if (records.isEmpty()) 0.0 else totalAmount / records.size }
                 
-                val activeDays = remember(records) { records.map { it.effectdateStr.substringBefore(" ") }.distinct().size }
+                val activeDays = remember(records) { records.map { it.jndatetimeStr.substringBefore(" ") }.distinct().size }
                 val dailyAvg = remember(totalAmount, activeDays) { if (activeDays > 0) totalAmount / activeDays else 0.0 }
                 
-                val activeMonths = remember(records) { records.map { it.effectdateStr.substringBeforeLast("-") }.distinct().size }
+                val activeMonths = remember(records) { records.map { it.jndatetimeStr.substringBeforeLast("-") }.distinct().size }
                 val monthlyAvg = remember(totalAmount, activeMonths) { if (activeMonths > 0) totalAmount / activeMonths else 0.0 }
 
                 val sorted = remember(records) { records.sortedBy { it.jndatetimeStr } }
@@ -121,8 +121,8 @@ fun ExpenseAnalysisSection(vm: NetWorkViewModel, semester: Int, periodLabel: Str
                 val latest = sorted.last()
                 val days = remember(sorted) {
                     try {
-                        val f = LocalDate.parse(earliest.effectdateStr.substringBefore(" "))
-                        val l = LocalDate.parse(latest.effectdateStr.substringBefore(" "))
+                        val f = LocalDate.parse(earliest.jndatetimeStr.substringBefore(" "))
+                        val l = LocalDate.parse(latest.jndatetimeStr.substringBefore(" "))
                         ChronoUnit.DAYS.between(f, l).toInt()
                     } catch (e: Exception) {
                         LogUtil.error(e)
@@ -139,7 +139,7 @@ fun ExpenseAnalysisSection(vm: NetWorkViewModel, semester: Int, periodLabel: Str
                     val dayMap = mutableMapOf<Int, Double>()
                     for (record in records) {
                         try {
-                            val date = LocalDate.parse(record.effectdateStr.substringBefore(" "))
+                            val date = LocalDate.parse(record.jndatetimeStr.substringBefore(" "))
                             val dayOfWeek = date.dayOfWeek.value // 1=Monday, 7=Sunday
                             dayMap[dayOfWeek] = (dayMap[dayOfWeek] ?: 0.0) + ((record.tranamt ?: 0) / 100.0)
                         } catch (e: Exception) {
@@ -155,7 +155,7 @@ fun ExpenseAnalysisSection(vm: NetWorkViewModel, semester: Int, periodLabel: Str
                     val monthMap = mutableMapOf<Int, Double>()
                     for (record in records) {
                         try {
-                            val date = LocalDate.parse(record.effectdateStr.substringBefore(" "))
+                            val date = LocalDate.parse(record.jndatetimeStr.substringBefore(" "))
                             val month = date.monthValue
                             monthMap[month] = (monthMap[month] ?: 0.0) + ((record.tranamt ?: 0) / 100.0)
                         } catch (e: Exception) {
@@ -237,7 +237,7 @@ fun ExpenseAnalysisSection(vm: NetWorkViewModel, semester: Int, periodLabel: Str
                     try {
                         records.mapNotNull { record ->
                             val time = record.jndatetimeStr.substringAfter(" ").substringBeforeLast(":")
-                            val date = record.effectdateStr.substringBefore(" ")
+                            val date = record.jndatetimeStr.substringBefore(" ")
                             if (time.isNotEmpty() && date.isNotEmpty()) Triple(record, date, time) else null
                         }.let { triples ->
                             val earliest = triples.minByOrNull { it.third }
@@ -324,7 +324,7 @@ fun ExpenseAnalysisSection(vm: NetWorkViewModel, semester: Int, periodLabel: Str
                     try {
                         val sortedByDate = records.mapNotNull {
                             val timeStr = it.jndatetimeStr.substringAfter(" ")
-                            val dateStr = it.effectdateStr.substringBefore(" ")
+                            val dateStr = it.jndatetimeStr.substringBefore(" ")
                             if (timeStr.isNotEmpty() && dateStr.isNotEmpty()) {
                                 val date = LocalDate.parse(dateStr)
                                 val hour = timeStr.substringBefore(":").toDoubleOrNull() ?: return@mapNotNull null

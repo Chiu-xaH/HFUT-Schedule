@@ -17,5 +17,5 @@ data class HuiXinBillRecord(
     val turnoverType : String,
     val orderId : String,
     val jndatetimeStr : String,
-    val effectdateStr : String
+    val effectdateStr : String?
 )

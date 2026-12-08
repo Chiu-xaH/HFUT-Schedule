@@ -61,6 +61,7 @@ import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.nav.destination.SettingsBackupDestination
 import com.hfut.schedule.ui.nav.destination.SettingsCalendarDestination
+import com.hfut.schedule.ui.nav.destination.SettingsDeepLinkDestination
 import com.hfut.schedule.ui.nav.destination.SettingsFocusCardDestination
 import com.hfut.schedule.ui.nav.destination.SettingsFocusWidgetDestination
 import com.hfut.schedule.ui.nav.destination.SettingsLabDestination
@@ -399,6 +400,50 @@ fun ConfigurationSettingsScreen(innerPaddings: PaddingValues, ) {
                 }
                 PaddingHorizontalDivider()
                 SharedContainer(
+                    key = SettingsDeepLinkDestination.key,
+                    shape = NoneRoundShape,
+                    containerColor = MaterialTheme.colorScheme.surface
+                ) {
+                    TransplantListItem(
+                        color = MaterialTheme.colorScheme.surface,
+                        headlineContent = { Text(text = SettingsDeepLinkDestination.title.asString()) },
+                        supportingContent = {
+                            Text(text = "向第三方App与Web提供跳转能力")
+                        },
+                        leadingContent = { Icon(
+                            painterResource(SettingsDeepLinkDestination.icon),
+                            contentDescription = "Localized description"
+                        ) },
+                        modifier = Modifier.clickable {
+                            navTopController.push(SettingsDeepLinkDestination)
+                        }
+                    )
+                }
+                /*
+                PaddingHorizontalDivider()
+                SharedContainer(
+                    key = SettingsDeepLinkDestination.key,
+                    shape = NoneRoundShape,
+                    containerColor = MaterialTheme.colorScheme.surface
+                ) {
+                    TransplantListItem(
+                        color = MaterialTheme.colorScheme.surface,
+                        headlineContent = { Text(text = SettingsDeepLinkDestination.title.asString()) },
+                        supportingContent = {
+                            Text(text = "向第三方App提供授权能力")
+                        },
+                        leadingContent = { Icon(
+                            painterResource(SettingsDeepLinkDestination.icon),
+                            contentDescription = "Localized description"
+                        ) },
+                        modifier = Modifier.clickable {
+                            navTopController.push(SettingsDeepLinkDestination)
+                        }
+                    )
+                }
+                 */
+                PaddingHorizontalDivider()
+                SharedContainer(
                     key = SettingsLabDestination.key,
                     shape = MaterialTheme.shapes.medium.copy(
                         topStart = NoneRoundShape.topStart,
@@ -422,32 +467,6 @@ fun ConfigurationSettingsScreen(innerPaddings: PaddingValues, ) {
                         }
                     )
                 }
-                /*
-                PaddingHorizontalDivider()
-                SharedContainer(
-                    key = SettingsDeepLinkDestination.key,
-                    shape = MaterialTheme.shapes.medium.copy(
-                        topStart = CornerSize(0.dp),
-                        topEnd = CornerSize(0.dp),
-                    ),
-                    containerColor = MaterialTheme.colorScheme.surface
-                ) {
-                    TransplantListItem(
-                        color = MaterialTheme.colorScheme.surface,
-                        headlineContent = { Text(text = SettingsDeepLinkDestination.title.asString()) },
-                        supportingContent = {
-                            Text(text = "向外界应用与网页提供跳转能力")
-                        },
-                        leadingContent = { Icon(
-                            painterResource(SettingsDeepLinkDestination.icon),
-                            contentDescription = "Localized description"
-                        ) },
-                        modifier = Modifier.clickable {
-                            navTopController.push(SettingsDeepLinkDestination)
-                        }
-                    )
-                }
-                 */
                 /*
                 PaddingHorizontalDivider()
                 SharedContainer(

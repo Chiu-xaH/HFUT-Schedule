@@ -66,7 +66,7 @@ import java.math.BigDecimal
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterialApi::class)
 @Composable
-fun BillScreen(vm : NetWorkViewModel, innerPaddings : PaddingValues, hazeState : HazeState,sorted : Boolean) {
+fun BillScreen(vm : NetWorkViewModel, innerPaddings : PaddingValues, hazeState : HazeState) {
     var page by remember { mutableIntStateOf(1) }
     val uiState by vm.huiXinBillResult.state.collectAsState()
     val refreshNetwork : suspend () -> Unit = refreshNetwork@ {
@@ -105,11 +105,11 @@ fun BillScreen(vm : NetWorkViewModel, innerPaddings : PaddingValues, hazeState :
     CommonNetworkScreen(uiState, onReload = refreshNetwork) {
         val data = (uiState as NetworkUiState.Success).data
         val list = data.records.sortedByDescending {
-            if(sorted) {
+//            if(sorted) {
                 it.jndatetimeStr
-            } else {
-                it.effectdateStr
-            }
+//            } else {
+//                it.effectdateStr
+//            }
         }
         val listState = rememberLazyListState()
 
@@ -125,19 +125,20 @@ fun BillScreen(vm : NetWorkViewModel, innerPaddings : PaddingValues, hazeState :
 
                     val paidTime =bills.jndatetimeStr
                     val finalTime = bills.effectdateStr
-                    val finalDate = finalTime.substringBefore(" ")
+                    val finalDate = finalTime?.substringBefore(" ")
                     val paidDate = paidTime.substringBefore(" ")
-                    val delay = finalDate != paidDate
+                    val delay = finalDate != null && finalDate != paidDate
                     Box(modifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null)) {
                         CardListItem(
                             headlineContent = { Text(text = name) },
                             supportingContent = { Text(text = processTranamt(bills)) },
-                            overlineContent = { Text(text = (if(sorted) paidTime else finalTime )  + (if(delay) " (延迟入账)" else EMPTY_STRING)) },
+                            overlineContent = { Text(text = paidTime  + (if(delay) " (延迟入账)" else EMPTY_STRING)) },
                             leadingContent = { BillsIcons(name) },
-                            color =
-                                if(DateTimeManager.Date_yyyy_MM_dd == paidDate || DateTimeManager.Date_yyyy_MM_dd == finalDate)
-                                    MaterialTheme.colorScheme.secondaryContainer
-                                else null,
+                            trailingContent = if(DateTimeManager.Date_yyyy_MM_dd == paidDate || DateTimeManager.Date_yyyy_MM_dd == finalDate) {
+                                { Text("今天") }
+                            } else {
+                                null
+                            },
                             modifier = Modifier.clickable {
                                 infoNum = bills
                                 showBottomSheet = true
@@ -190,7 +191,7 @@ fun BillsInfo( bills :  HuiXinBillRecord) {
                 overlineContent = { Text(text = "类型 ${Text( bills.turnoverType)}")}
             )
             TransplantListItem(
-                headlineContent = { Text( "交易 "+ bills.jndatetimeStr+ "\n入账 " + bills.effectdateStr ) },
+                headlineContent = { Text( "交易 "+ bills.jndatetimeStr+ (bills.effectdateStr?.let { "\n入账 $it" } ?: EMPTY_STRING)) },
                 leadingContent = {
                     Icon(
                         painterResource(id = R.drawable.schedule),

@@ -167,7 +167,7 @@ fun SearchBillsUI(vm : NetWorkViewModel) {
                                 CardListItem(
                                     headlineContent = { Text(text = name) },
                                     supportingContent = { Text(text = processTranamt(item)) },
-                                    overlineContent = { Text(text = "交易 " + item.jndatetimeStr + "\n入账 " + item.effectdateStr) },
+                                    overlineContent = { Text(text = "交易 " + item.jndatetimeStr + (item.effectdateStr?.let { "\n入账 $it" } ?: EMPTY_STRING)) },
                                     leadingContent = { BillsIcons(name) },
                                     modifier = Modifier.clickable {
                                         infoNum = item

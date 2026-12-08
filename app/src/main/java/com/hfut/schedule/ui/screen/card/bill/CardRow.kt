@@ -41,6 +41,7 @@ import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.model.HuiXinBillRecord
 import com.xah.common.logic.state.NetworkUiState
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.remove
 import com.xah.common.ui.component.text.ScrollText
 import dev.chrisbanes.haze.HazeState
@@ -135,14 +136,14 @@ fun TodayCount(item : HuiXinBillRecord,onClick : () -> Unit) = with(item) {
     val name = resume.remove("有限公司")
 
     val time = effectdateStr
-    val getTime = time.substringBefore(" ")
+    val getTime = time?.substringBefore(" ")
     val finalTime = jndatetimeStr.substringBefore(" ")
 
     if(DateTimeManager.Date_yyyy_MM_dd == getTime || DateTimeManager.Date_yyyy_MM_dd == finalTime) {
         CardListItem(
             headlineContent = { Text(text = name) },
             supportingContent = { Text(text = processTranamt(item)) },
-            overlineContent = { Text(text = "交易 $jndatetimeStr\n入账 $effectdateStr") },
+            overlineContent = { Text(text = "交易 $jndatetimeStr" + (effectdateStr?.let { "\n入账 $it" } ?: EMPTY_STRING)) },
             leadingContent = { BillsIcons(name) },
             modifier = Modifier.clickable {
                 onClick()

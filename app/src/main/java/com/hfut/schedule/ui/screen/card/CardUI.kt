@@ -149,6 +149,7 @@ fun CardUI(vm : NetWorkViewModel) {
                                 ) {
                                     Icon(painterResource(R.drawable.search),null)
                                 }
+                                /*
                                 Spacer(Modifier.width(BUTTON_PADDING))
                                 LiquidButton(
                                     onClick = {
@@ -158,6 +159,7 @@ fun CardUI(vm : NetWorkViewModel) {
                                 ) {
                                     Text(if(sorted)"按交易时间" else "按入账时间")
                                 }
+                                 */
                             }
                         }
                     }
@@ -190,7 +192,7 @@ fun CardUI(vm : NetWorkViewModel) {
             }
             nav2Composable(CardBarItems.BILLS.name) {
                 Scaffold {
-                    BillScreen(vm,innerPadding, hazeState,sorted)
+                    BillScreen(vm,innerPadding, hazeState)
                 }
             }
             nav2Composable(CardBarItems.COUNT.name) {
