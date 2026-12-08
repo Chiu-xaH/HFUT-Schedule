@@ -1,6 +1,7 @@
 package com.hfut.schedule.ui.nav.destination
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.hfut.schedule.R
@@ -9,18 +10,27 @@ import com.hfut.schedule.ui.screen.home.focus.funiction.AddEventScreen
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
 import com.hfut.schedule.ui.screen.home.focus.funiction.AddEventScreenOld
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
+import com.xah.common.logic.util.LogUtil
 import com.xah.navigation.util.LocalNavDependencies
 import com.xah.common.ui.model.text.UiText
 import com.xah.common.ui.util.res
 import com.xah.common.ui.util.text
 
+/**
+ * 新建&编辑日程 后期应该分离，要不然字段混合在一起太乱了
+ * @param id 传入id则编辑日程，不传入则新建日程
+ * @param startDateTime 起始时间日期：Pair(YYYY-MM-DD,HH:MM)，当id为null才生效
+ * @param copyMode 进入日程克隆模式，当id不为null才生效
+ * @param isSupabase 如果是新建云端日程，则为true
+ */
 data class AddEventDestination(
     val id : Int? = null,
     val origin : String? = null,
-    val enableCopy : Boolean = false,
+    val startDateTime : Pair<String?, String?>? = null,
+    val copyMode : Boolean = false,
     val isSupabase : Boolean = false
 ) : NavDestination() {
-    override val key: String = "${KEY}_${origin}_${id}_${isSupabase}_${enableCopy}"
+    override val key: String = "${KEY}_${origin}_${id}_${isSupabase}_${copyMode}"
     override val title: UiText = text(
         if(id == null) "添加日程" else "修改日程"
     )
@@ -44,9 +54,9 @@ data class AddEventDestination(
         }
         val enableNewAddEvent by DataStoreManager.enableNewAddEvent.collectAsState(initial = false)
         if(enableNewAddEvent) {
-            AddEventScreen(vm,eventId,enableCopy,isSupabase)
+            AddEventScreen(vm,eventId,startDateTime,copyMode,isSupabase)
         } else {
-            AddEventScreenOld(vm,eventId,enableCopy,isSupabase)
+            AddEventScreenOld(vm,eventId,startDateTime,copyMode,isSupabase)
         }
     }
 }

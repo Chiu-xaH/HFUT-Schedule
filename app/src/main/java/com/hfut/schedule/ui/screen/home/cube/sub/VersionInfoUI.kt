@@ -70,7 +70,7 @@ fun VersionInfo() {
     // 适配iOS后版本号跳为5.0
     DividerTextExpandedWith(text = "新特性") {
         UpdateItems("新增 为Android 12设备适配课程表和新底栏的模糊效果")// 还差课程表、containerBackDrop
-        UpdateItems("新增 在课程表双击添加日程时，点击相应的区域会自动填充其时间")
+        UpdateItems("新增 在课程表双击添加日程时，点击相应的区域会自动填充其时间")//
         UpdateItems("新增 开放API，允许其他应用通过本应用登录慧新易校")//
         UpdateItems("修复 一卡通相关功能失效的问题")// 还差快速充值
         UpdateItems("优化 部分界面的显示")//

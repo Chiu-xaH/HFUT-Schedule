@@ -213,8 +213,12 @@ fun UniAppCoursesScreen(
             onLongTapBlankRegion = {
                 floatingController.push(TimeTablePreviewWindow(items,currentWeek.toInt()))
             },
-            onDoubleTapBlankRegion = {
-                navController.push(AddEventDestination())
+            onDoubleTapBlankRegion = { bean ->
+                navController.push(
+                    AddEventDestination(
+                        startDateTime = Pair(bean.columnIndexToDate(today), bean.time)
+                    )
+                )
             }
         ) { list ->
             // 只有一节课

@@ -170,6 +170,7 @@ import java.util.UUID
 fun AddEventScreenOld(
     vm : NetWorkViewModel,
     eventId : Int = -1,
+    startDateTime : Pair<String?, String?>? = null,
     enableCopy : Boolean = false,
     isSupabase : Boolean = false
 ) {
@@ -300,7 +301,7 @@ fun AddEventScreenOld(
                         LiquidButton(
                             onClick = {
                                 navController.push(
-                                    AddEventDestination(eventId, enableCopy = true),
+                                    AddEventDestination(eventId, copyMode = true),
                                     launchMode = LaunchMode.Replace(),
                                 )
                             },
@@ -340,7 +341,7 @@ fun AddEventScreenOld(
                     }
                 }
                 true -> {
-                    AddEventUIOld(vm,isSupabase,eventId,enableCopy,innerPadding) {
+                    AddEventUIOld(vm,isSupabase,eventId,enableCopy,startDateTime,innerPadding) {
                         navController.pop()
                     }
                 }
@@ -369,6 +370,7 @@ private fun AddEventUIOld(
     isSupabase : Boolean,
     eventId: Int = -1,
     enableCopy : Boolean = false,
+    startDateTime : Pair<String?, String?>? = null,
     innerPadding : PaddingValues,
     showChange: (Boolean) -> Unit
 ) {
@@ -387,8 +389,8 @@ private fun AddEventUIOld(
     var description by remember { mutableStateOf(EMPTY_STRING) }
     var remark by remember { mutableStateOf(EMPTY_STRING) }
 
-    var time by remember { mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING)) }
-    var date by remember { mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING)) }
+    var time by remember { mutableStateOf(Pair(startDateTime?.second ?: EMPTY_STRING,startDateTime?.second ?: EMPTY_STRING)) }
+    var date by remember { mutableStateOf(Pair(startDateTime?.first ?: EMPTY_STRING,startDateTime?.first ?: EMPTY_STRING)) }
     val timeParts = remember { mutableStateListOf(TimePartOld()) }
 
     LaunchedEffect(editedData) {

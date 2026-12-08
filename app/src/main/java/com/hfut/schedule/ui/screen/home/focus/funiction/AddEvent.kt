@@ -262,6 +262,7 @@ fun AddEventFloatButton(
 fun AddEventScreen(
     vm : NetWorkViewModel,
     eventId : Int = -1,
+    startDateTime : Pair<String?, String?>? = null,
     enableCopy : Boolean = false,
     isSupabase : Boolean = false
 ) {
@@ -458,7 +459,7 @@ fun AddEventScreen(
                         LiquidButton(
                             onClick = {
                                 navController.push(
-                                    AddEventDestination(eventId, enableCopy = true),
+                                    AddEventDestination(eventId, copyMode = true),
                                     launchMode = LaunchMode.Replace(),
                                 )
                             },
@@ -499,7 +500,7 @@ fun AddEventScreen(
                 }
                 true -> {
                     AddEventUI(
-                        vm,isSupabase,eventId,enableCopy,innerPadding,
+                        vm,isSupabase,eventId,enableCopy,startDateTime,innerPadding,
                         onSearchedIds = {
                             searchedIds = it
                         }
@@ -730,6 +731,7 @@ private fun AddEventUI(
     isSupabase : Boolean,
     eventId: Int = -1,
     enableCopy : Boolean = false,
+    startDateTime : Pair<String?, String?>? = null,
     innerPadding : PaddingValues,
     onSearchedIds: (List<Int>) -> Unit = {},
     showChange: (Boolean) -> Unit,
@@ -780,6 +782,16 @@ private fun AddEventUI(
             bean.description = it.description ?: EMPTY_STRING
             timeParts.add(bean)
         }
+    }
+
+    // startDateTime填入
+    LaunchedEffect(startDateTime) {
+        if(timeParts.isEmpty()) {
+            return@LaunchedEffect
+        }
+        val head = timeParts[0]
+        head.date = Pair(startDateTime?.first ?: EMPTY_STRING,startDateTime?.first ?: EMPTY_STRING)
+        head.time = Pair(startDateTime?.second ?: EMPTY_STRING,startDateTime?.second ?: EMPTY_STRING)
     }
 
     var showSupabaseDialog by remember { mutableStateOf(false) }

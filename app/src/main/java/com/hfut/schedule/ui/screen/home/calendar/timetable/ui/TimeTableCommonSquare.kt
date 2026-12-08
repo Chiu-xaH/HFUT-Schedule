@@ -3,7 +3,6 @@ package com.hfut.schedule.ui.screen.home.calendar.timetable.ui
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -16,12 +15,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
@@ -32,6 +27,8 @@ import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.DEFAULT_END_TIM
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.DEFAULT_START_TIME
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.MOON_REST_END_TIME
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.MOON_REST_START_TIME
+import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableBlankTap
+import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableBlankTapFactory
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableItem
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.drawCurrentTimeLine
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.drawLineTimeTable
@@ -95,9 +92,9 @@ fun TimetableCommonSquare(
     ),
     zipTimeFactor : Float = 0.1f,
     todayColumnIndex : Int? = null,
-    onDoubleTapBlankRegion : ((Offset) -> Unit)? = null,
-    onLongTapBlankRegion : ((Offset) -> Unit)? = null,
-    onTapBlankRegion : ((Offset) -> Unit)? = null,
+    onDoubleTapBlankRegion : ((TimeTableBlankTap) -> Unit)? = null,
+    onLongTapBlankRegion : ((TimeTableBlankTap) -> Unit)? = null,
+    onTapBlankRegion : ((TimeTableBlankTap) -> Unit)? = null,
     content : @Composable (List<TimeTableItem>) -> Unit
 ) {
     // 动画化 showAll 的切换
@@ -120,6 +117,19 @@ fun TimetableCommonSquare(
         val yEnd = timeToY(endTime, hourPx, startTime, zipTime, zipTimeFactor)
         val columnWidthPx = totalWidthPx / columnCount
         val paddingPx = with(density) { everyPadding.toPx() }
+
+        val blankTapFactory by rememberUpdatedState(
+            TimeTableBlankTapFactory(
+                startTime = startTime,
+                endTime = endTime,
+                hourPx = hourPx,
+                columnWidthPx = columnWidthPx,
+                columnCount = columnCount,
+                zipTime = zipTime,
+                zipTimeFactor = zipTimeFactor,
+            )
+        )
+
         Column {
             Spacer(Modifier.height(CARD_NORMAL_DP*2))
             InnerPaddingHeight(innerPadding,true)
@@ -137,9 +147,21 @@ fun TimetableCommonSquare(
                     }
                     .pointerInput(Unit) {
                         detectTapGestures(
-                            onDoubleTap = onDoubleTapBlankRegion,
-                            onLongPress = onLongTapBlankRegion,
-                            onTap = onTapBlankRegion
+                            onDoubleTap = { offset ->
+                                onDoubleTapBlankRegion?.invoke(
+                                    blankTapFactory.create(offset)
+                                )
+                            },
+                            onLongPress = { offset ->
+                                onLongTapBlankRegion?.invoke(
+                                    blankTapFactory.create(offset)
+                                )
+                            },
+                            onTap = { offset ->
+                                onTapBlankRegion?.invoke(
+                                    blankTapFactory.create(offset)
+                                )
+                            }
                         )
                     }
             ) {

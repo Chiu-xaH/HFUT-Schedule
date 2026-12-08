@@ -212,9 +212,13 @@ fun CommunityCourseTableUI(
             onLongTapBlankRegion = {
                 floatingController.push(TimeTablePreviewWindow(items,currentWeek.toInt()))
             },
-            onDoubleTapBlankRegion = {
+            onDoubleTapBlankRegion = { bean ->
                 if(!isFriend) {
-                    navController.push(AddEventDestination())
+                    navController.push(
+                        AddEventDestination(
+                            startDateTime = Pair(bean.columnIndexToDate(today), bean.time)
+                        )
+                    )
                 }
             }
         ) { list ->

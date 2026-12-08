@@ -35,6 +35,7 @@ import com.hfut.schedule.ui.nav.window.TimeTableSquareWindow
 import com.hfut.schedule.ui.screen.home.calendar.jxglstu.CourseDetailOrigin
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.DEFAULT_END_TIME
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.DEFAULT_START_TIME
+import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableBlankTap
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableItem
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.parseTimeToFloat
@@ -63,9 +64,9 @@ fun TimeTable(
     squareModifier : Modifier = Modifier,
     scaleFactor : Float = 1f,
     shaderState : Backdrop? = null,
-    onTapBlankRegion : ((Offset) -> Unit)? = null,
-    onLongTapBlankRegion : ((Offset) -> Unit)? = null,
-    onDoubleTapBlankRegion : ((Offset) -> Unit)? = null,
+    onTapBlankRegion : ((TimeTableBlankTap) -> Unit)? = null,
+    onLongTapBlankRegion : ((TimeTableBlankTap) -> Unit)? = null,
+    onDoubleTapBlankRegion : ((TimeTableBlankTap) -> Unit)? = null,
     onSquareClick : ((List<TimeTableItem>) -> Unit)?,
 ) {
     val floatingController = LocalFloatingController.current
