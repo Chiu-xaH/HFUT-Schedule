@@ -76,7 +76,7 @@ object HuiXinAuthByHfutScheduleHelper {
         return try {
             // 存在应用且版本号大于280
             val info = context.packageManager.getPackageInfo(PKG, 0) ?: return false
-            var versionCode = info.longVersionCode
+            var versionCode = info.versionCode
             if(versionCode >= 1000) {
                 versionCode /= 10
             }

@@ -121,7 +121,7 @@ object HuiXinAuthRequestDestination : NavDestination() {
         val neverLogin = remember(auth) { auth == null }
 
         val refreshNetwork = suspend {
-            auth?.let {
+            getHuiXinAuth()?.let {
                 vm.huiXinCheckLoginResp.clear()
                 vm.checkHuiXinLogin(it)
             }
@@ -200,6 +200,7 @@ object HuiXinAuthRequestDestination : NavDestination() {
                                     scope.launch {
                                         loading = true
                                         loginHuiXin(vm)
+                                        refreshNetwork()
                                         loading = false
                                     }
                                 },

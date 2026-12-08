@@ -68,7 +68,6 @@ object AppVersion {
 
     val isDebug = BuildConfig.DEBUG
 
-    val CAN_HAZE_BLUR_BAR = sdkInt >= 31
     val CAN_MOTION_BLUR = sdkInt >= 31
 
     // 华为、安卓12 单独对渐变模糊适配

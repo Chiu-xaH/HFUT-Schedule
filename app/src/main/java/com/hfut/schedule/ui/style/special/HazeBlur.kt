@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -37,11 +36,10 @@ import androidx.compose.ui.unit.dp
 import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.other.AppVersion
-import com.hfut.schedule.logic.util.other.AppVersion.CAN_HAZE_BLUR_BAR
+import com.hfut.schedule.logic.util.other.AppVersion.CAN_MOTION_BLUR
 import com.hfut.schedule.logic.util.other.AppVersion.HAZE_BLUR_FOR_S
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.hfut.schedule.ui.component.container.largeCardColor
-import com.hfut.schedule.ui.nav.destination.ControlCenterDestination
 import com.hfut.schedule.ui.style.corner.bottomSheetRound
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.kyant.backdrop.backdrops.LayerBackdrop
@@ -50,9 +48,6 @@ import com.xah.shader.state.ShaderState
 import com.hfut.schedule.ui.style.shader.GlassStyle
 import com.hfut.schedule.ui.style.shader.glassLayer
 import com.hfut.schedule.ui.style.shader.largeStyle
-import com.sharednav.common.modifier.mask
-import com.xah.common.logic.util.LogUtil
-import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.container.util.LocalSharedRegistrySafely
 import com.xah.floating.util.LocalFloatingControllerSafely
 import com.xah.navigation.util.LocalNavControllerSafely
@@ -123,7 +118,7 @@ fun Modifier.bottomBarV2Blur(
 
 @OptIn(ExperimentalHazeMaterialsApi::class)
 @Composable
-fun Modifier.containerBlur(hazeState: HazeState, color : Color) : Modifier = blurStyle(hazeState,1.5f,color,.5f, enabled = CAN_HAZE_BLUR_BAR)
+fun Modifier.containerBlur(hazeState: HazeState, color : Color) : Modifier = blurStyle(hazeState,1.5f,color,.5f, enabled = CAN_MOTION_BLUR)
 @Composable
 fun Modifier.bottomBarBlur(
     hazeState : HazeState,
@@ -215,7 +210,7 @@ fun Modifier.newBottomBarBlur(
 @Composable
 fun canLayerBlur(): Boolean {
     val blur by DataStoreManager.enableHazeBlur.collectAsState(initial = true)
-    return enableEffect() && blur && CAN_HAZE_BLUR_BAR
+    return enableEffect() && blur && CAN_MOTION_BLUR
 }
 
 @Composable
