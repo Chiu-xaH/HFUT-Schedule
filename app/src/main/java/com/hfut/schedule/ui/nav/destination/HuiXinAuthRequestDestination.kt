@@ -233,7 +233,7 @@ object HuiXinAuthRequestDestination : NavDestination() {
                                         contentColor = MaterialTheme.colorScheme.onErrorContainer
                                     )
                                 ) {
-                                    Text("拒绝")
+                                    Text("取消")
                                 }
                                 Spacer(Modifier.width(BUTTON_PADDING))
                                 Button(

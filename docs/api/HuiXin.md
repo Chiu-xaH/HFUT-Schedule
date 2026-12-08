@@ -40,8 +40,8 @@ class HuiXinAuthByHfutScheduleResultReceiver : BroadcastReceiver() {
                 // 发送过来的token一定是可用的，聚在工大已经做了校验，只有还在生效的token才会发送，不发送null或失效的token
                 ...
             }
-            HuiXinAuthByHfutScheduleHelper.ResponseCode.DENY.code -> {
-                // 用户拒绝了授权
+            HuiXinAuthByHfutScheduleHelper.ResponseCode.CANCEL.code -> {
+                // 用户取消了授权
             }
             HuiXinAuthByHfutScheduleHelper.ResponseCode.ERROR.code -> {
                 // 中间链路出错
@@ -57,7 +57,7 @@ object HuiXinAuthByHfutScheduleHelper {
     private const val PKG = "com.hfut.schedule"
     
     enum class ResponseCode(val code : Int) {
-        DENY(0),ALLOW(1),ERROR(-1)
+        ALLOW(1),CANCEL(0),ERROR(-1)
     }
 
     /**

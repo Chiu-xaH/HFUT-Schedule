@@ -16,7 +16,7 @@ object HuiXinAuthRequestHandler {
 
     enum class ResponseCode(val code : Int) {
         ALLOW(1),
-        DENY(0),
+        CANCEL(0),
         ERROR(-1)
     }
 
@@ -47,7 +47,7 @@ object HuiXinAuthRequestHandler {
         HuiXinAuthRequestHandler.request = null
         val result = if (!allowed) {
             Bundle().apply {
-                putInt("code", ResponseCode.DENY.code)
+                putInt("code", ResponseCode.CANCEL.code)
             }
         } else {
             Bundle().apply {
