@@ -39,6 +39,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -135,6 +136,8 @@ fun WebNavigationScreen(
     val hazeState = rememberHazeBlur()
     var showBottomSheet_Add by remember { mutableStateOf(false) }
 
+    var refresh by remember { mutableStateOf(1) }
+
     if(showBottomSheet_Add) {
         val scope = rememberCoroutineScope()
         var inputName by remember { mutableStateOf(EMPTY_STRING) }
@@ -186,6 +189,7 @@ fun WebNavigationScreen(
                                         type = WebURLType.ADDED
                                     ).toEntity())
                                     showToast("添加完成")
+                                    refresh++
                                     showBottomSheet_Add = false
                                 }
                             },
@@ -350,7 +354,9 @@ fun WebNavigationScreen(
 //                WebItem()
 //            }
             DividerTextExpandedWith(text = "收藏夹") {
-                StorageWeb(hazeState)
+                key(refresh) {
+                    StorageWeb(hazeState)
+                }
             }
             LabUI()
             PaddingForPageControllerButton()
