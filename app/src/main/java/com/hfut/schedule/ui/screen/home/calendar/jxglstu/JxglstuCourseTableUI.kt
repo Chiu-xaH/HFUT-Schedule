@@ -95,13 +95,6 @@ fun <T>clearUnit(list : List<SnapshotStateList<T>>) {
 
 suspend fun loginHuiXin(vm: NetWorkViewModel) = loginHuiXinV2(vm)
 
-private suspend fun loginHuiXinV1(vm: NetWorkViewModel) {
-    val username = getPersonInfo().getStudentIdFinally() ?: return
-    val password = getHuiXinPsk() ?: return
-    vm.huiXinLoginResp.clear()
-    vm.huiXinSingleLogin(username,password)
-}
-
 private suspend fun loginHuiXinV2(vm: NetWorkViewModel) {
     val username = getPersonInfo().getStudentIdFinally() ?: return
     vm.huiXinSecureCodeResp.clear()

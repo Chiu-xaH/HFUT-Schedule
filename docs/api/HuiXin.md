@@ -2,7 +2,9 @@
 
 其他应用通过本接口向聚在工大申请慧新易校的登录凭证(Bearer Token)。
 
-## [演示](../../src/img/huixin_api.mp4)
+## 演示
+
+![img](../../src/img/huixin_api.jpg)
 
 ## 接入
 

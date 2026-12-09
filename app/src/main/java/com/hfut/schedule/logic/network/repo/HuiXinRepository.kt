@@ -96,13 +96,6 @@ object HuiXinRepository : HuiXinRepositoryInf {
         }
     } catch (e : Exception) { throw  e }
 
-    override suspend fun huiXinSingleLogin(studentId : String, password: String, holder : UiStateHolder<String>) {
-        launchRequestState(
-            holder = holder,
-            request = { huiXin.login(studentId = studentId, password = password) },
-            transformSuccess = { _, json -> parseHuiXinLogin(json) }
-        )
-    }
     private fun parseHuiXinLogin(json : String) : String = try {
         val token = GsonInstance.fromJson(json, HuiXinLoginResponse::class.java).token
         SharedPrefs.saveString("auth", token)
@@ -113,7 +106,7 @@ object HuiXinRepository : HuiXinRepositoryInf {
         throw  e
     }
 
-    suspend fun huiXinSingleLoginV2(studentId : String, password: String, holder : UiStateHolder<String>) {
+    override suspend fun huiXinSingleLoginV2(studentId : String, password: String, holder : UiStateHolder<String>) {
         launchRequestState(
             holder = holder,
             request = { huiXin.loginV2(studentId = studentId, password = password) },

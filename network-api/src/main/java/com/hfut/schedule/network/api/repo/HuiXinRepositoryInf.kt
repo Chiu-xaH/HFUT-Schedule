@@ -20,7 +20,7 @@ interface HuiXinRepositoryInf {
     fun getHuiXinCardInfo(auth : String,huiXinCardInfoResponse : MutableLiveData<String?>)
      */
     suspend fun checkHuiXinLogin(auth : String,holder : UiStateHolder<Boolean>)
-    suspend fun huiXinSingleLogin(studentId : String,password: String,holder : UiStateHolder<String>)
+    suspend fun huiXinSingleLoginV2(studentId : String, password: String, holder : UiStateHolder<String>)
     suspend fun payStep1(auth: String, json: String, pay : Float, type: HuiXinFeeType, holder : UiStateHolder<String>)
     suspend fun payStep2(auth: String, orderId : String, type : HuiXinFeeType, holder : UiStateHolder<Map<String, String>>)
     suspend fun payStep3(auth: String, orderId : String, password : String, uuid : String, type: HuiXinFeeType, holder : UiStateHolder<String>)

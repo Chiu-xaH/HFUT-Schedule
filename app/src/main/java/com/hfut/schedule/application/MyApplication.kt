@@ -134,6 +134,7 @@ class MyApplication : Application() {
                 "Junpgle" to 81464408,
                 "G-E-E-D" to 131581653,
                 "KYLeonis" to 79181578,
+                "LY-Xiang" to 74460076
             )
         }
         // App名称
