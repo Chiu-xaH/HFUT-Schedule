@@ -4,9 +4,9 @@ enum class HuiXinFeeType(
     val code : Int,
     val payTypeId : Int
 ) {
-    NET_XUANCHENG(code = 417, payTypeId = 1),
-    ELECTRIC_XUANCHENG(code = 414, payTypeId = 101),
-    SHOWER_XUANCHENG(code = 445, payTypeId = 101),
+    NET_XUANCHENG(code = 417, payTypeId = 65),
+    ELECTRIC_XUANCHENG(code = 414, payTypeId = 65),
+    SHOWER_XUANCHENG(code = 445, payTypeId = 65),
     NET_HEFEI(code = 413, payTypeId = -1),// PAYTYPEID待定
     SHOWER_HEFEI(code = 410, payTypeId = -1) ,// PAYTYPEID待定
     WASHING_HEFEI(code = 416, payTypeId = -1), // PAYTYPEID待定
