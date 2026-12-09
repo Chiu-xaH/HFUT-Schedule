@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -192,6 +193,7 @@ fun CommunityCourseTableUI(
             )
         }
     ) {
+        val todayRef by rememberUpdatedState(today)
         TimeTablePreviewWindow.Listener(weekSwap)
         TimeTable(
             items,
@@ -216,7 +218,7 @@ fun CommunityCourseTableUI(
                 if(!isFriend) {
                     navController.push(
                         AddEventDestination(
-                            startDateTime = Pair(bean.columnIndexToDate(today), bean.time)
+                            startDateTime = Pair(bean.columnIndexToDate(todayRef), bean.time)
                         )
                     )
                 }

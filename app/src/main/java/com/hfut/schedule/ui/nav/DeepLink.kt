@@ -216,9 +216,15 @@ val deepLinks = listOf(
     },
     DeepLink(AiDestination.KEY) { uri ->
         val keyword = uri.getQueryParameter("keyword")
-        val immediatelyRequest = uri.getQueryParameter("immediately").toBooleanStrictly() ?: return@DeepLink ExceptionDestination(
-            Exception("immediately 字段解析失败，要求Boolean值")
-        )
+        val immediatelyRequest = uri.getQueryParameter("immediately").toBooleanStrictly() ?: run {
+            if(keyword == null) {
+                false
+            } else {
+                return@DeepLink ExceptionDestination(
+                    Exception("immediately 字段解析失败，要求Boolean值")
+                )
+            }
+        }
         AiDestination(keyword,immediatelyRequest)
     },
     DeepLink(CourseDetailApiDestination.KEY) { uri ->

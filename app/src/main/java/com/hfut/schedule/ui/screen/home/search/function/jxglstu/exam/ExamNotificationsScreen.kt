@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.helper.getCampusRegion
+import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.network.api.model.response.html.news.AcademicNewsXuanChengType
@@ -115,6 +116,7 @@ fun ExamNotificationsScreen(
                         TotalNewsScreen(vm, NewsApiDestination.Keyword.EXAM_SCHEDULE_HEFEI,innerPadding)
                     }
                     XUANCHENG -> {
+                        val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
                         var page by remember { mutableIntStateOf(1) }
                         val uiState by vm.academicXCResp.state.collectAsState()
                         val refreshNetwork: suspend () -> Unit = {
@@ -173,8 +175,6 @@ fun ExamNotificationsScreen(
                                     page,
                                     onNextPage = { page = it },
                                     onPreviousPage = { page = it },
-                                    paddingSafely = true,
-                                    modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
                                 )
                             }
                         }
