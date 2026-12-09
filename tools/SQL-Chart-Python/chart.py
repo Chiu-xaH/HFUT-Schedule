@@ -37,6 +37,71 @@ def merge_small_categories(series, threshold=0.01, show_subitems=True):
     return grouped
 
 
+COLUMNS = [
+    "date_time",
+    "user_name",
+    "device_name",
+    "app_version_name",
+    "system_version",
+    "student_id",
+    "campus",
+    "department",
+    "app_version_code",
+]
+
+
+def load_user_app_usage(file_path):
+    """读取 Supabase / PostgreSQL 导出的 TSV 数据（\\N 表示 NULL）。"""
+    rows = []
+
+    with open(file_path, "r", encoding="utf-8") as file:
+        for line in file:
+            line = line.rstrip("\r\n")
+
+            if not line.strip():
+                continue
+
+            # 如果文件中混入 COPY / \.，跳过
+            if line.strip().upper().startswith("COPY "):
+                continue
+
+            if line.strip() == r"\.":
+                continue
+
+            parts = line.split("\t")
+
+            # 兼容文件末尾可能存在的 "\"
+            if len(parts) > 9 and parts[-1].strip() == "\\":
+                parts = parts[:-1]
+
+            if len(parts) != 9:
+                print(f"警告：跳过异常数据，字段数={len(parts)}：{line}")
+                continue
+
+            parts = [None if x == r"\N" else x for x in parts]
+
+            rows.append(parts)
+
+    if not rows:
+        raise ValueError("没有读取到任何 user_app_usage 数据")
+
+    df = pd.DataFrame(rows, columns=COLUMNS)
+
+    # 保持原 SQLite 表的类型语义
+    df["system_version"] = pd.to_numeric(
+        df["system_version"], errors="coerce"
+    ).astype("Int64")
+
+    df["app_version_code"] = pd.to_numeric(
+        df["app_version_code"], errors="coerce"
+    ).astype("Int64")
+
+    # student_id 必须保持字符串，避免前导 0 被转换
+    df["student_id"] = df["student_id"].astype("string")
+
+    return df
+
+
 def get_last_time() :
     query = "SELECT * FROM user_app_usage"  # 替换为你的表名
     df = pd.read_sql_query(query, conn)
@@ -210,19 +275,21 @@ if(__name__ == "__main__"):
     # 设置全局字体为支持中文的字体（根据系统设置不同）
     matplotlib.rcParams['font.sans-serif'] = ['SimHei']  # 黑体，适用于 Windows
     matplotlib.rcParams['axes.unicode_minus'] = False    # 负号正常显示
-    c_sql_file = "create.sql"
-    with open(c_sql_file, 'r', encoding='utf-8') as file:
-        create_sql_script = file.read()
-    # 读取 .sql 文件内容
-    sql_file = "user_app_usage_rows.sql"
-    with open(sql_file, 'r', encoding='utf-8') as file:
-        sql_script = file.read()
+    # 注意：user_app_usage_rows.sql 实际是 TSV 导出（制表符分隔，\N 表示 NULL），
+    # 并不是 SQL 脚本，所以不能交给 executescript 执行。
+    data_file = "user_app_usage_rows.sql"
+    df = load_user_app_usage(data_file)
+    print(f"读取到数据：{len(df)} 条")
 
-    # 创建内存数据库并执行 SQL 脚本
+    # 创建内存数据库并写入数据
     conn = sqlite3.connect(":memory:")
-    cursor = conn.cursor()
-    cursor.executescript(create_sql_script)
-    cursor.executescript(sql_script)
+    df.to_sql(
+        "user_app_usage",
+        conn,
+        index=False,
+        if_exists="replace",
+        chunksize=20000,
+    )
 
     build_user_visit_chart()
     build_user_pie_chart()
