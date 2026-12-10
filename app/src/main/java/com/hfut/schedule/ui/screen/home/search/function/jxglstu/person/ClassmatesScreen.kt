@@ -81,6 +81,7 @@ fun ClassmatesScreen(
                         onClick = {
                             nameSort = !nameSort
                         },
+                        hazeState = hazeState,
                         backdrop = backdrop
                     ) {
                         Text(

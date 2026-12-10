@@ -45,6 +45,8 @@ import com.xah.container.component.base.SharedContent
 import com.xah.container.model.ContentStrategy
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.floating.util.LocalFloatingController
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.rememberHazeState
 
 data class ClassroomSquareWindow(
     val bean : UniAppEmptyClassroomLesson,
@@ -172,6 +174,7 @@ data class ClassroomSquareWindow(
                                 floatingController.pop()
                             },
                             backdrop = rememberLayerBackdrop(),
+                            hazeState = rememberHazeState(),
                             isCircle = true
                         ) {
                             Icon(painterResource(R.drawable.close),null)

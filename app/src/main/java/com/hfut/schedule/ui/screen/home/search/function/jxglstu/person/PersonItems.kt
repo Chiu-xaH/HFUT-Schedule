@@ -144,6 +144,7 @@ fun PersonScreen(
                         },
                         modifier = Modifier.padding(end = BUTTON_END_PADDING),
                         isCircle = true,
+                        hazeState = hazeState,
                         backdrop = backdrop
                     ) {
                         Icon(painterResource(R.drawable.rotate_right),null)

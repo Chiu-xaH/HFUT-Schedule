@@ -63,6 +63,7 @@ import com.sharednav.common.helper.NoneRoundShape
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.util.LocalNavController
 import com.xah.navigation.util.windowToDestination
+import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -257,6 +258,7 @@ data class TimeTableSquareWindow(
                                 floatingController.pop()
                             },
                             backdrop = rememberLayerBackdrop(),
+                            hazeState = rememberHazeState(),
                             isCircle = true
                         ) {
                             Icon(painterResource(R.drawable.close),null)

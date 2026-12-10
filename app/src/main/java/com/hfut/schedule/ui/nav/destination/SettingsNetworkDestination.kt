@@ -68,6 +68,7 @@ object SettingsNetworkDestination : NavDestination() {
                             },
                             isCircle = true,
                             backdrop = backdrop,
+                            hazeState = hazeState,
                             modifier = Modifier.padding(end = BUTTON_END_PADDING)
                         ) {
                             Icon(

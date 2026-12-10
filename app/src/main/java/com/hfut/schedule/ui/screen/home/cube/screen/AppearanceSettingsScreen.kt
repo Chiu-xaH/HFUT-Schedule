@@ -125,6 +125,7 @@ import com.hfut.schedule.ui.nav.effect.CONTROL_CENTER_ALPHA
 import com.hfut.schedule.ui.style.shader.scaleMirror
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.enableEffect
+import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.theme.Theme
 import com.hfut.schedule.ui.util.ICON_DEFAULT_SIZE
 import com.hfut.schedule.ui.util.extractColor
@@ -153,6 +154,8 @@ import com.xah.container.util.shader.pixelExtension
 import com.xah.navigation.controller.NavigationController
 import com.xah.navigation.model.anim.EffectLevel
 import com.xah.navigation.util.LocalNavController
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -527,6 +530,7 @@ fun SharedAppearanceSettingsScreen(
 
                     Box {
                         val backdrop = rememberLayerBackdrop()
+                        val hazeState = rememberHazeBlur()
                         wallpaper?.let {
                             Image(
                                 bitmap = it.asImageBitmap(),
@@ -534,6 +538,7 @@ fun SharedAppearanceSettingsScreen(
                                 modifier = Modifier
                                     .matchParentSize()
                                     .backDropSource(backdrop)
+                                    .hazeSource(hazeState)
                                     .mask(MaterialTheme.colorScheme.surface.copy(.75f)),
                                 contentScale = ContentScale.Crop
                             )
@@ -545,8 +550,9 @@ fun SharedAppearanceSettingsScreen(
                                 Text("选择图片或以壁纸取色")
                             },
                             trailingContent = {
-                                LiquidButton (
+                                LiquidButton(
                                     backdrop = backdrop,
+                                    hazeState = hazeState,
                                     isCircle = true,
                                     onClick = {
                                         activity?.let { PermissionSet.checkAndRequestStoragePermission(it) }
@@ -1186,6 +1192,7 @@ fun CalendarUISettings(
         ) {
             Box {
                 val backdrop = rememberLayerBackdrop()
+                val hazeState = rememberHazeBlur()
                 wallpaper?.let {
                     Image(
                         bitmap = it.asImageBitmap(),
@@ -1193,6 +1200,7 @@ fun CalendarUISettings(
                         modifier = Modifier
                             .matchParentSize()
                             .backDropSource(backdrop)
+                            .hazeSource(hazeState)
                             .mask(MaterialTheme.colorScheme.surface.copy(customSquareAlpha))
                             .blur(1.5.dp)
                         ,
@@ -1217,6 +1225,7 @@ fun CalendarUISettings(
                         if(useCustomBackground) {
                             LiquidButton(
                                 backdrop = backdrop,
+                                hazeState = hazeState,
                                 isCircle = true,
                                 onClick = {
                                     scope.launch {
@@ -1229,6 +1238,7 @@ fun CalendarUISettings(
                         } else {
                             LiquidButton(
                                 backdrop = backdrop,
+                                hazeState = hazeState,
                                 isCircle = true,
                                 onClick = {
                                     scope.launch {

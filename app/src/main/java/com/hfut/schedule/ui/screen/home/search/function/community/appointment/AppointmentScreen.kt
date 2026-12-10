@@ -172,6 +172,7 @@ fun AppointmentScreen(
                                     },
                                     isCircle = true,
                                     backdrop = backdrop,
+                                    hazeState = hazeState,
                                     modifier = Modifier.padding(end = BUTTON_PADDING)
                                 ) {
                                     Icon(
@@ -197,6 +198,7 @@ fun AppointmentScreen(
 //                                        showSelectDateDialog = true
                                     },
                                     backdrop = backdrop,
+                                    hazeState = hazeState,
                                     modifier = Modifier.padding(end = BUTTON_END_PADDING)
                                 ) {
                                     Text(date)

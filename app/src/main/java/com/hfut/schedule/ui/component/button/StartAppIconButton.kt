@@ -22,19 +22,21 @@ import androidx.compose.ui.unit.dp
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.kyant.backdrop.Backdrop
-
+import dev.chrisbanes.haze.HazeState
 
 
 @Composable
 fun StartAppIconButton(
     backdrop: Backdrop,
+    hazeState : HazeState,
     app : Starter.AppPackages,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    LiquidButton  (
+    LiquidButton(
         isCircle = true,
         backdrop = backdrop,
+        hazeState = hazeState,
         onClick = { Starter.startAppLaunch(app,context) },
         modifier = modifier,
         innerPadding = 6.5.dp

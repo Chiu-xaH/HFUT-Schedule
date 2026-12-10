@@ -110,6 +110,7 @@ fun HolidayScreen(
                         key = dest.key,
                         modifier = Modifier.padding(end = BUTTON_END_PADDING),
                         backdrop = backdrop,
+                        hazeState = hazeState,
                         onClick = {
                             navController.push(dest)
                         },

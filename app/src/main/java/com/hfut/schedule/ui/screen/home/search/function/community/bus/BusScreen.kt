@@ -155,6 +155,7 @@ fun BusScreen(
                                 }
                             },
                             backdrop = backdrop,
+                            hazeState = hazeState,
                             isCircle = true,
                             modifier = Modifier.padding(end = BUTTON_END_PADDING)
                         ) {
@@ -170,7 +171,7 @@ fun BusScreen(
                 ) {
                     TextField(
                         modifier = Modifier
-                            .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                            .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium)
                             .weight(.5f),
                         value = startInput,
                         onValueChange = {
@@ -184,7 +185,7 @@ fun BusScreen(
                     Spacer(modifier = Modifier.width(8.dp))
                     TextField(
                         modifier = Modifier
-                            .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                            .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium)
                             .weight(.5f),
                         value = endInput,
                         onValueChange = {
@@ -470,6 +471,7 @@ fun BusScreenV2(
                                             showSelectDateDialog = true
                                         },
                                         isCircle = false,
+                                        hazeState = hazeState,
                                         backdrop = backdrop
                                     ) {
                                         Text(date)
@@ -500,6 +502,7 @@ fun BusScreenV2(
                                             }
                                         },
                                         backdrop = backdrop,
+                                        hazeState = hazeState,
                                         isCircle = true,
                                     ) {
                                         Icon(painterResource(R.drawable.net),null)
@@ -530,7 +533,7 @@ fun BusScreenV2(
                         Surface(
                             modifier = Modifier
                                 .height(56.dp)
-                                .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                                .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium)
                                 .clickable {
                                     floatingController.push(startWindow)
                                 },
@@ -578,6 +581,7 @@ fun BusScreenV2(
                             endInput = temp
                         },
                         backdrop = backdrop,
+                        hazeState = hazeState,
                         isCircle = true
                     ) {
                         Icon(
@@ -601,7 +605,7 @@ fun BusScreenV2(
                         Surface(
                             modifier = Modifier
                                 .height(56.dp)
-                                .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                                .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium)
                                 .clickable {
                                     floatingController.push(endWindow)
                                 },

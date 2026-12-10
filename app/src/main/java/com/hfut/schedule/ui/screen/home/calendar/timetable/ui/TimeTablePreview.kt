@@ -50,6 +50,7 @@ import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.ColumnVertical
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.floating.util.LocalFloatingController
+import dev.chrisbanes.haze.rememberHazeState
 import kotlin.math.roundToInt
 
 private val padding = 4.dp
@@ -130,6 +131,7 @@ fun TimeTablePreview(
                     controller.pop()
                 },
                 backdrop = rememberLayerBackdrop(),
+                hazeState = rememberHazeState(),
                 isCircle = true
             ) {
                 Icon(painterResource(R.drawable.close),null)

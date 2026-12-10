@@ -119,6 +119,7 @@ fun WebVpnScreen(
                                 }
                             },
                             backdrop = backdrop,
+                            hazeState = hazeState,
                             modifier = Modifier.padding(end = BUTTON_END_PADDING)
                         ) {
                             Text("${if(webVpn) "已" else "未"}登录WebVpn")

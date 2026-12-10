@@ -172,6 +172,7 @@ fun TransferScreen(
                         LiquidButton(
                             shape = NoneRoundShape,
                             backdrop = backDrop,
+                            hazeState = hazeState,
                             onClick = {
                                 navController.push(dest)
                             },
@@ -367,6 +368,7 @@ fun TransferDetailScreen(
                                 onClick = {
                                     showBottomSheet_apply = true
                                 },
+                                hazeState = hazeState,
                                 backdrop = backDrop
                             ) {
                                 Text("我的申请")
@@ -378,6 +380,7 @@ fun TransferDetailScreen(
                             LiquidButtonWithSharedContainer(
                                 window.key,
                                 backdrop = backDrop,
+                                hazeState = hazeState,
                                 onClick = {
                                     floatingController.push(window)
                                 },
@@ -397,7 +400,7 @@ fun TransferDetailScreen(
                         modifier = Modifier
                             .weight(1f)
                             .padding(horizontal = APP_HORIZONTAL_DP)
-                            .containerBackDrop(backDrop, MaterialTheme.shapes.medium)
+                            .containerBackDrop(backDrop,hazeState, MaterialTheme.shapes.medium)
                         ,
                         value = input,
                         onValueChange = {

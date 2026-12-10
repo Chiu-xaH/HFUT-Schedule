@@ -7,7 +7,6 @@ import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -33,7 +32,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
@@ -50,11 +48,13 @@ import androidx.compose.ui.util.fastCoerceAtMost
 import androidx.compose.ui.util.fastCoerceIn
 import androidx.compose.ui.util.lerp
 import com.hfut.schedule.application.MyApplication
+import com.hfut.schedule.logic.util.other.AppVersion
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
-import com.hfut.schedule.ui.style.shader.largeStyle
+import com.hfut.schedule.ui.style.special.canLayerBlur
 import com.hfut.schedule.ui.style.special.enableEffect
-import com.hfut.schedule.ui.style.special.layerGlass
+import com.hfut.schedule.ui.style.special.hazeBlur
+import com.hfut.schedule.ui.style.special.progressiveBarBlur
 import com.hfut.schedule.ui.util.isThemeDark
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -67,7 +67,7 @@ import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.safeDiv
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.container.component.base.SharedContainer
-import com.xah.shader.state.ShaderState
+import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -98,6 +98,7 @@ val BUTTON_HEIGHT = 42.dp
 fun LiquidButton(
     onClick: () -> Unit,
     backdrop: Backdrop,
+    hazeState: HazeState,
     modifier: Modifier = Modifier,
     enabled : Boolean = true,
     isCircle : Boolean = false,
@@ -126,7 +127,8 @@ fun LiquidButton(
         }
     }
     val isTransiting = enableEffect()
-    val blur by DataStoreManager.enableHazeBlur.collectAsState(initial = true)
+    val blur = canLayerBlur()
+    val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
 
     Row(
         modifier
@@ -139,7 +141,7 @@ fun LiquidButton(
                 effects =  {
                     vibrancy()
                     if(blur) {
-                        blur(1.5f.dp.toPx())
+                        blur(1.5.dp.toPx())
                     }
                     lens(12f.dp.toPx(), 24.dp.toPx())
                 },
@@ -218,6 +220,17 @@ fun LiquidButton(
                 }
             )
             .let {
+                if(enableLiquidGlass) {
+                    it
+                } else {
+                    it.hazeBlur(
+                        hazeState = hazeState,
+                        tintColor = surfaceColor,
+                        blurDp = progressiveBarBlur
+                    )
+                }
+            }
+            .let {
                 if (enabled) {
                     it.clickable(
                         interactionSource = null,
@@ -292,12 +305,14 @@ fun LiquidButton(
 @Composable
 fun Modifier.containerBackDrop(
     backdrop: Backdrop,
+    hazeState: HazeState,
     shape: Shape,
     enabled : Boolean = true,
     surfaceColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(if(enabled).3f else .7f),
 ) : Modifier {
-    val blur by DataStoreManager.enableHazeBlur.collectAsState(initial = true)
+    val blur = canLayerBlur()
     val isTransiting = enableEffect()
+    val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
 
     return this.drawBackdrop(
         highlight = {
@@ -308,7 +323,7 @@ fun Modifier.containerBackDrop(
         effects = {
             vibrancy()
             if(blur) {
-                blur(4f.dp.toPx())
+                blur(4.dp.toPx())
             }
             lens(15.dp.toPx(), 24.dp.toPx())
         },
@@ -317,37 +332,25 @@ fun Modifier.containerBackDrop(
             drawRect(surfaceColor)
         }
     )
-}
-
-
-@Composable
-fun Modifier.containerBackDrop(
-    backdrop: ShaderState,
-    shape: Shape,
-    surfaceColor: Color = MaterialTheme.colorScheme.surfaceVariant.copy(.7f),
-) : Modifier {
-    val isTransiting = enableEffect()
-
-    return this
-        .clip(shape)
         .let {
-            if(isTransiting) {
-                it.layerGlass(
-                    backdrop,
-                    style = largeStyle.copy(
-                        overlayColor = surfaceColor
-                    ),
-                )
-            } else {
+            if(enableLiquidGlass) {
                 it
+            } else {
+                it.hazeBlur(
+                    hazeState = hazeState,
+                    tintColor = surfaceColor,
+                    blurDp = progressiveBarBlur
+                )
             }
         }
 }
+
 
 @Composable
 fun LiquidButton(
     onClick: () -> Unit,
     backdrop: Backdrop,
+    hazeState: HazeState,
     modifier: Modifier = Modifier,
     enabled : Boolean = true,
     isCircle : Boolean = false,
@@ -410,7 +413,7 @@ fun Modifier.bottomBarBackDrop(
     color : Color = MaterialTheme.colorScheme.surface,
     shape : RoundedCornerShape = CircleShape,
 ) : Modifier {
-    val blur by DataStoreManager.enableHazeBlur.collectAsState(initial = true)
+    val blur = canLayerBlur()
     val finalColor = MaterialTheme.colorScheme.surfaceContainerLow.copy(.5f)
 //   .275f
     val isTransiting = enableEffect()
@@ -452,7 +455,8 @@ fun Modifier.calendarSquareBackDrop(
 //    val customBackgroundBlur by DataStoreManager.customCalendarSquareBlur.collectAsState(initial = MyApplication.CALENDAR_SQUARE_BLUR)
     val color = overlayColor.copy(customBackgroundAlpha)
     val isTransiting = enableEffect()
-    val blur by DataStoreManager.enableHazeBlur.collectAsState(initial = true)
+    val blur = canLayerBlur()
+    val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
 
     return this.drawBackdrop(
         highlight = {
@@ -488,12 +492,26 @@ fun Modifier.calendarSquareBackDrop(
             drawRect(color)
         }
     )
+            /*
+        .let {
+            if(enableLiquidGlass) {
+                it
+            } else {
+                it.hazeBlur(
+                    hazeState = hazeState,
+                    tintColor = color,
+                    blurDp = 4.dp
+                )
+            }
+        }
+             */
 }
 
 @Composable
 fun LiquidButtonWithSharedContainer(
     key: String?,
     backdrop: Backdrop,
+    hazeState: HazeState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -513,6 +531,7 @@ fun LiquidButtonWithSharedContainer(
                 isCircle = isCircle,
                 shape = NoneRoundShape,
                 backdrop = backdrop,
+                hazeState = hazeState,
                 enabled = enabled,
             ) {
                 content()
@@ -522,6 +541,7 @@ fun LiquidButtonWithSharedContainer(
                 onClick = onClick,
                 isCircle = isCircle,
                 backdrop = backdrop,
+                hazeState = hazeState,
                 enabled = enabled,
             ) {
                 content()

@@ -59,6 +59,7 @@ import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.screen.home.getWxAuth
 import com.hfut.schedule.ui.screen.home.search.function.my.webLab.isValidWebUrl
 import com.hfut.schedule.ui.style.special.backDropSource
+import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.xah.common.logic.util.EMPTY_STRING
@@ -67,6 +68,7 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.navigation.util.LocalNavController
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.isEmptyOrBlank
+import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class)
@@ -94,6 +96,7 @@ fun ScanScreen(
         }
     }
     val backdrop = rememberLayerBackdrop()
+    val hazeState = rememberHazeBlur()
     LaunchedEffect(resultText) {
         if(resultText.isEmpty()) {
             return@LaunchedEffect
@@ -269,7 +272,7 @@ fun ScanScreen(
                 colors = topBarTransplantColor(),
                 title = { },
                 navigationIcon = {
-                    LiquidTopBarNavigateIcon(backdrop)
+                    LiquidTopBarNavigateIcon(backdrop, hazeState)
                 },
                 actions = {
                     Row(modifier = Modifier.padding(end = BUTTON_END_PADDING)) {
@@ -278,6 +281,7 @@ fun ScanScreen(
                                 pickMultipleMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                             },
                             backdrop = backdrop,
+                            hazeState = hazeState,
                             isCircle = true
                         ) {
                             Icon(painterResource(R.drawable.image),null)
@@ -293,6 +297,7 @@ fun ScanScreen(
         Box(
             modifier = Modifier
                 .backDropSource(backdrop)
+                .hazeSource(hazeState)
                 .fillMaxSize()
         ) {
             ScanQrCode(modifier = Modifier.fillMaxSize()) { result ->

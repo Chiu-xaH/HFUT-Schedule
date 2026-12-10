@@ -338,6 +338,7 @@ fun SearchScreen(
 fun SearchFuncs(
     input: String,
     backdrop : Backdrop,
+    hazeState : HazeState,
     onShow : (Boolean) -> Unit,
     onInputChanged: (String) -> Unit
 ) {
@@ -351,7 +352,7 @@ fun SearchFuncs(
 
         TextField(
             modifier = Modifier
-                .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                .containerBackDrop(backdrop, hazeState ,MaterialTheme.shapes.medium)
                 .weight(1f),
             value = input,
             onValueChange = onInputChanged,

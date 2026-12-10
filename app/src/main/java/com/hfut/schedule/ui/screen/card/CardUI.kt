@@ -145,6 +145,7 @@ fun CardUI(vm : NetWorkViewModel) {
                                         navTopController.push(SearchBillsDestination, effect = RollTransitionEffect())
                                     },
                                     backdrop = backdrop,
+                                    hazeState = hazeState,
                                     isCircle = true,
                                 ) {
                                     Icon(painterResource(R.drawable.search),null)

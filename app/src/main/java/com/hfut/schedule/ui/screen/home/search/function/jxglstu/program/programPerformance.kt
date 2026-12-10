@@ -410,9 +410,10 @@ fun ProgramCompetitionDetailScreen(
                                     modifier = Modifier.padding(end = BUTTON_END_PADDING),
                                     containerColor = MaterialTheme.colorScheme.surfaceVariant
                                 ) {
-                                    LiquidButton (
+                                    LiquidButton(
                                         shape = NoneRoundShape,
                                         backdrop = backDrop,
+                                        hazeState = hazeState,
                                         isCircle = true,
                                         onClick = {
                                             controller.push(window)
@@ -437,7 +438,7 @@ fun ProgramCompetitionDetailScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .padding(horizontal = APP_HORIZONTAL_DP)
-                                .containerBackDrop(backDrop, MaterialTheme.shapes.medium)
+                                .containerBackDrop(backDrop,hazeState, MaterialTheme.shapes.medium)
                             ,
                             value = input,
                             onValueChange = {

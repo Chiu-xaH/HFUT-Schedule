@@ -932,6 +932,7 @@ fun TermReportScreen(vm: NetWorkViewModel) {
                                 showExportSheet = true
                             },
                             backdrop = backdrop,
+                            hazeState = hazeState,
                             isCircle = true,
                             modifier = Modifier.padding(end = BUTTON_END_PADDING)
                         ) {

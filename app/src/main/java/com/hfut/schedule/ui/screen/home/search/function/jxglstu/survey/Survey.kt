@@ -59,6 +59,7 @@ import com.xah.navigation.util.LocalNavController
 import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
+import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.Dispatchers
@@ -116,7 +117,7 @@ fun SurveyScreen(
                     },
                     actions = {
                         Box(modifier = Modifier.padding(end = BUTTON_END_PADDING)) {
-                            SurveyAllButton(vm,backDrop) {
+                            SurveyAllButton(vm,backDrop,hazeState) {
                                 refresh = !refresh
                             }
                         }
@@ -153,6 +154,7 @@ fun SurveyScreen(
 private fun SurveyAllButton(
     vm: NetWorkViewModel,
     backDrop : Backdrop,
+    hazeState : HazeState,
     refresh : suspend () -> Unit
 ) {
     val surveyListData by vm.surveyListData.state.collectAsState()
@@ -173,16 +175,17 @@ private fun SurveyAllButton(
     var loading by remember { mutableStateOf(false) }
     Row {
         if(loading) {
-            LiquidButton (
+            LiquidButton(
                 onClick = {},
                 backdrop = backDrop,
+                hazeState = hazeState,
                 enabled = false
             ) {
                 Text("$currentTeacherTask $currentNumTask/$totalNum")
             }
             Spacer(Modifier.width(BUTTON_PADDING))
         }
-        LiquidButton (
+        LiquidButton(
             onClick = {
                 // 未评教的教师们
                 scope.launch(Dispatchers.IO) {
@@ -231,6 +234,7 @@ private fun SurveyAllButton(
             },
             isCircle = loading,
             backdrop = backDrop,
+            hazeState = hazeState,
             enabled = surveyListData is NetworkUiState.Success && !loading
         ) {
             if(loading) {

@@ -337,6 +337,7 @@ fun TimeTableScreen(
                             }
                         },
                         backdrop = backdrop,
+                        hazeState = hazeState,
                         modifier = Modifier.padding(end = BUTTON_END_PADDING)
                     ) {
                         Text("校历")

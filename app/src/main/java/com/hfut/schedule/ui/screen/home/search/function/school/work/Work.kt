@@ -154,6 +154,7 @@ fun WorkScreen(
                             }
                             LiquidButton(
                                 backdrop = backDrop,
+                                hazeState = hazeState,
                                 onClick = {
                                     scope.launch {
                                         Starter.startWebUrlInner(
@@ -172,6 +173,7 @@ fun WorkScreen(
                             LiquidButton(
                                 isCircle = true,
                                 backdrop = backDrop,
+                                hazeState = hazeState,
                                 onClick = {
                                     scope.launch {
                                         Starter.startWebUrlInner(context, Constant.WORK_SYSTEM_URL + "Login.aspx","就业系统（学生端）")
@@ -183,6 +185,7 @@ fun WorkScreen(
                             Spacer(Modifier.width(BUTTON_PADDING))
                             LiquidButton(
                                 backdrop = backDrop,
+                                hazeState = hazeState,
                                 onClick = {
                                     campus = when(campus) {
                                         CampusRegion.HEFEI -> CampusRegion.XUANCHENG
@@ -204,7 +207,7 @@ fun WorkScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = APP_HORIZONTAL_DP)
-                        .containerBackDrop(backDrop, MaterialTheme.shapes.medium),
+                        .containerBackDrop(backDrop, hazeState,MaterialTheme.shapes.medium),
                     trailingIcon = { IconButton(
                         onClick = { scope.launch { refreshNetwork(1,pagerState.currentPage) } }
                     ) { Icon(painterResource(R.drawable.search),null) } },

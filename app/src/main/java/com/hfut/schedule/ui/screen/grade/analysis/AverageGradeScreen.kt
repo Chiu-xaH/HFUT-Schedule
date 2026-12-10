@@ -105,6 +105,7 @@ fun AverageGradeScreen(
                                 roundCount--
                             },
                             backdrop = backDrop,
+                            hazeState = hazeState,
                             isCircle = true,
                         ) {
                             Icon(painterResource(R.drawable.keyboard_arrow_left),null)
@@ -115,6 +116,7 @@ fun AverageGradeScreen(
                                 roundCount = 2
                             },
                             backdrop = backDrop,
+                            hazeState = hazeState,
                             isCircle = false,
                         ) {
                             Text("${roundCount}位小数")
@@ -126,6 +128,7 @@ fun AverageGradeScreen(
                                 roundCount++
                             },
                             backdrop = backDrop,
+                            hazeState = hazeState,
                             isCircle = true,
                         ) {
                             Icon(painterResource(R.drawable.keyboard_arrow_right),null)

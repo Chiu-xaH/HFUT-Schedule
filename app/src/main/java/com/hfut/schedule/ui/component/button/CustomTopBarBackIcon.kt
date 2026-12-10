@@ -56,6 +56,7 @@ import com.kyant.backdrop.Backdrop
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.navigation.model.action.LaunchMode
 import com.xah.navigation.util.LocalNavController
+import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -281,12 +282,13 @@ fun TopBarNavigationIcon(
 @Composable
 fun LiquidTopBarNavigateIcon(
     backdrop: Backdrop,
+    hazeState: HazeState,
     extra : (() -> Unit)? = null
 ) {
     val activity = LocalActivity.current
     val navController = LocalNavController.current
     val canPop = navController.canPop()
-    LiquidButton (
+    LiquidButton(
         onClick = {
             extra?.let { it() }
             if(canPop) {
@@ -296,6 +298,7 @@ fun LiquidTopBarNavigateIcon(
             }
         },
         backdrop = backdrop,
+        hazeState = hazeState,
         isCircle = true,
         modifier = Modifier.padding(start = BUTTON_END_PADDING, end = 9.dp)
     ) {

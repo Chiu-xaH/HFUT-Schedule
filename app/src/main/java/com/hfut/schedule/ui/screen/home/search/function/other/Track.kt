@@ -180,6 +180,7 @@ fun TrackScreen(
                             Row {
                                 LiquidButton(
                                     backdrop = backdrop,
+                                    hazeState = hazeState,
                                     isCircle = false,
                                     modifier = Modifier.padding(end = BUTTON_PADDING),
                                     onClick = {
@@ -195,6 +196,7 @@ fun TrackScreen(
                                         displayCompactly = !displayCompactly
                                     } ,
                                     backdrop = backdrop,
+                                    hazeState = hazeState,
                                     isCircle = true,
                                     modifier = Modifier.padding(end = BUTTON_END_PADDING),
                                 ) {

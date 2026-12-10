@@ -69,7 +69,8 @@ fun VersionInfo() {
     VersionInfoCard()
     // 适配iOS后版本号跳为5.0
     DividerTextExpandedWith(text = "新特性") {
-        UpdateItems("新增 为Android 12设备适配课程表和其他若干组件的模糊效果")// 还差课程表、containerBackDrop
+        // 关闭着色器 容器共享以填充方式 使用自定义颜色 -> 复现颜色填充不一的问题
+        UpdateItems("新增 为Android 12设备适配若干组件的模糊效果")// 还差课程表
         UpdateItems("优化 部分界面的显示")//
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
 //        UpdateItems("新增 语言切换功能","位于 选项-偏好与配置-语言，支持中英文",to = To.Screen(SettingsConfigurationDestination))

@@ -124,10 +124,11 @@ fun StuTodayCampusScreen(
                     },
                     actions = {
                         Row(modifier = Modifier.padding(end = BUTTON_END_PADDING)) {
-                            StartAppIconButton(backDrop,Starter.AppPackages.TODAY_CAMPUS)
+                            StartAppIconButton(backDrop,hazeState,Starter.AppPackages.TODAY_CAMPUS)
                             Spacer(Modifier.width(BUTTON_PADDING))
                             LiquidButton(
                                 backdrop = backDrop,
+                                hazeState = hazeState,
                                 onClick = {
                                     Starter.startWebUrlOuter(context,Constant.STU_URL)
                                 },
@@ -140,7 +141,7 @@ fun StuTodayCampusScreen(
                 CustomTextField(
                     modifier = Modifier
                         .padding(horizontal = APP_HORIZONTAL_DP)
-                        .containerBackDrop(backDrop, MaterialTheme.shapes.medium),
+                        .containerBackDrop(backDrop, hazeState,MaterialTheme.shapes.medium),
                     colors = textFiledAllTransplant(),
                     input = input,
                     label = { Text("检索功能") },

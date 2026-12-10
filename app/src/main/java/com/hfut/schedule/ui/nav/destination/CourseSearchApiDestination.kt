@@ -101,6 +101,7 @@ data class CourseSearchApiDestination(
                                 },
                                 shape = NoneRoundShape,
                                 backdrop = rememberLayerBackdrop(),
+                                hazeState = hazeState,
                                 isCircle = true,
                                 enabled = enabled
                             ) {

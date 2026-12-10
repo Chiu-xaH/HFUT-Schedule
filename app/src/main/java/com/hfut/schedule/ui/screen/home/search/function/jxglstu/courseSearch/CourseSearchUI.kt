@@ -186,6 +186,7 @@ fun CourseSearchScreen(
                                     isCircle = true,
                                     enabled = enabled,
                                     backdrop = backdrop,
+                                    hazeState = hazeState,
                                 ) {
                                     Icon(
                                         painterResource(R.drawable.calendar),
@@ -207,6 +208,7 @@ fun CourseSearchScreen(
                                     shape = CircleShape,
                                     isCircle = false,
 //                                    enabled = uiState is NetworkUiState.Success && !canNotUse,
+                                    hazeState = hazeState,
                                     backdrop = backdrop
                                 ) {
                                     Text("显示搜索框")
@@ -230,7 +232,7 @@ fun CourseSearchScreen(
                             TextField(
                                 modifier = Modifier
                                     .padding(horizontal = 3.dp)
-                                    .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                                    .containerBackDrop(backdrop,hazeState, MaterialTheme.shapes.medium)
                                     .weight(.5f),
                                 value = courseId,
                                 onValueChange = {
@@ -244,7 +246,7 @@ fun CourseSearchScreen(
                             TextField(
                                 modifier = Modifier
                                     .padding(horizontal = 3.dp)
-                                    .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                                    .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium)
                                     .weight(.5f),
                                 value = courseName,
                                 onValueChange = {
@@ -269,7 +271,7 @@ fun CourseSearchScreen(
                             TextField(
                                 modifier = Modifier
                                     .padding(horizontal = 3.dp)
-                                    .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                                    .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium)
                                     .weight(.5f),
                                 value = className,
                                 onValueChange = {
@@ -303,7 +305,7 @@ fun CourseSearchScreen(
                                 color = Color.Transparent,
                                 modifier = Modifier
                                     .padding(horizontal = 3.dp)
-                                    .containerBackDrop(backdrop, MaterialTheme.shapes.medium, surfaceColor = MaterialTheme.colorScheme.secondaryContainer.copy(.75f))
+                                    .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium, surfaceColor = MaterialTheme.colorScheme.secondaryContainer.copy(.75f))
                                     .weight(.5f)
                                     .height(56.dp)
                                     .clickable {

@@ -128,7 +128,7 @@ fun FailRateScreen(
                         modifier = Modifier
                             .weight(1f)
                             .padding(horizontal = APP_HORIZONTAL_DP)
-                            .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                            .containerBackDrop(backdrop,hazeState, MaterialTheme.shapes.medium)
                         ,
                         value = input,
                         onValueChange = {

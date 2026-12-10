@@ -52,7 +52,6 @@ import com.xah.container.util.LocalSharedRegistrySafely
 import com.xah.floating.util.LocalFloatingControllerSafely
 import com.xah.navigation.util.LocalNavControllerSafely
 import com.xah.navigation.util.LocalNavStackEntry
-import com.xah.shader.state.shaderSource
 import dev.chrisbanes.haze.HazeEffectScope
 import dev.chrisbanes.haze.HazeProgressive
 import dev.chrisbanes.haze.HazeState
@@ -62,16 +61,13 @@ import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.rememberHazeState
 
-
 @Composable
 fun rememberHazeBlur(): HazeState {
     val blur by DataStoreManager.enableHazeBlur.collectAsState(initial = true)
     return rememberHazeState(blurEnabled = blur)
 }
 
-
-private val progressiveBarBlur = 8.75.dp
-//    MyApplication.BLUR_RADIUS.dp * 1.2f
+val progressiveBarBlur = 8.75.dp
 
 @Composable
 fun enableEffect() : Boolean {
@@ -95,30 +91,50 @@ fun enableEffect() : Boolean {
     // fixme:转场时保证动画流畅，必须关闭Haze库的特效（即使画面不动，只要它还留存，就特别吃性能）
 }
 
+
+
 @OptIn(ExperimentalHazeMaterialsApi::class)
 @Composable
 fun Modifier.bottomBarV2Blur(
     hazeState: HazeState,
     color : Color = MaterialTheme.colorScheme.surface
+) : Modifier = hazeBlur(
+    hazeState,
+    color,
+    MaterialTheme.colorScheme.surfaceContainerHighest.copy(.3f),
+    4.dp
+)
+
+/**
+ * 之前的函数太乱了，用这个
+ * @param backgroundColor 背景颜色 必须传入非透明纯色
+ * @param tintColor 蒙层颜色 必须带透明度
+ */
+@OptIn(ExperimentalHazeMaterialsApi::class)
+@Composable
+fun Modifier.hazeBlur(
+    hazeState: HazeState,
+    backgroundColor : Color = MaterialTheme.colorScheme.surface,
+    tintColor: Color = Color.Transparent,
+    blurDp: Dp,
 ) : Modifier {
-    return if(canLayerBlur() && enableEffect()) {
-        this.hazeEffect(
+    if(tintColor.alpha == 1f) {
+        return this.background(tintColor)
+    }
+    if(canLayerBlur() && enableEffect()) {
+        return this.hazeEffect(
             state = hazeState,
             style = HazeStyle(
-                tint = HazeTint(color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(.3f)),
-                backgroundColor = color,
-                blurRadius = 4.dp,
+                tint = HazeTint(color = tintColor),
+                backgroundColor = backgroundColor,
+                blurRadius = blurDp,
                 noiseFactor = 0f
             )
         )
-    } else {
-        this
     }
+    return this
 }
 
-@OptIn(ExperimentalHazeMaterialsApi::class)
-@Composable
-fun Modifier.containerBlur(hazeState: HazeState, color : Color) : Modifier = blurStyle(hazeState,1.5f,color,.5f, enabled = CAN_MOTION_BLUR)
 @Composable
 fun Modifier.bottomBarBlur(
     hazeState : HazeState,
@@ -152,46 +168,6 @@ fun Modifier.bottomBarBlur(
                     )
                 )
             )
-    } else {
-        return this.background(
-            Brush.verticalGradient(
-                colorStops = arrayOf(
-                    0.0f to color.copy(alpha = 0f),
-                    0.25f to color.copy(alpha = 0.65f),
-                    0.50f to color.copy(alpha = 0.80f),
-                    0.75f to color.copy(alpha = 0.95f),
-                    1.0f to color.copy(alpha = 0.95f),
-                )
-            )
-        )
-    }
-}
-
-@Composable
-fun Modifier.newBottomBarBlur(
-    hazeState : HazeState,
-    color : Color = MaterialTheme.colorScheme.surface,
-) : Modifier {
-    return if(
-        canLayerBlur()
-        && !HAZE_BLUR_FOR_S
-    ) {
-        this.hazeEffect(
-            state = hazeState,
-            style = HazeStyle(
-                tint = null,
-//                tint = HazeTint(color = color.copy(0.4f)),
-                backgroundColor = color,
-                blurRadius = 5.dp,
-                noiseFactor = 0f
-            ),
-            block = fun HazeEffectScope.() {
-                progressive = HazeProgressive.verticalGradient(
-                    startIntensity = 0f,
-                    endIntensity = 1f,
-                )
-            }
-        )
     } else {
         return this.background(
             Brush.verticalGradient(
@@ -260,19 +236,6 @@ fun Modifier.topBarBlur(
     }
 }
 
-
-@Composable
-fun Modifier.backDropSource(
-    backdrop : ShaderState
-): Modifier {
-    val enableEffect = enableEffect()
-    val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
-    return if(enableLiquidGlass && enableEffect) {
-        this.shaderSource(backdrop)
-    } else {
-        this
-    }
-}
 @Composable
 fun Modifier.backDropSource(
     backdrop : LayerBackdrop
@@ -286,10 +249,8 @@ fun Modifier.backDropSource(
     }
 }
 
-
-
 @Composable
-fun Modifier.normalTopBarBlur(
+fun Modifier.normalTopAndBottomBarBlur(
     hazeState: HazeState,
     backgroundColor : Color = MaterialTheme.colorScheme.surface,
     color : Color = Color.Transparent
@@ -310,41 +271,11 @@ fun Modifier.normalTopBarBlur(
 }
 
 @Composable
-private fun Modifier.blurStyle(
-    hazeState: HazeState,
-    radius : Float = 1f,
-    tint : Color = MaterialTheme.colorScheme.surface,
-    alpha : Float = .3f,
-    enabled : Boolean = true
-) : Modifier = this.blurStyle(hazeState, MyApplication.BLUR_RADIUS.dp*radius,tint,alpha,enabled)
-
-@Composable
-private fun Modifier.blurStyle(
-    hazeState: HazeState,
-    blurDp : Dp,
-    tint : Color = MaterialTheme.colorScheme.surface,
-    alpha : Float = .3f,
-    enabled : Boolean = true
-) : Modifier {
-    val blur by DataStoreManager.enableHazeBlur.collectAsState(initial = true)
-    return if(blur&& enabled) {
-        this.hazeEffect(state = hazeState, style = HazeStyle(
-            tint = HazeTint(color =  tint.copy(alpha)),
-            backgroundColor = tint,
-            blurRadius = blurDp,
-            noiseFactor = 0f
-        ))
-    } else {
-        this.background(tint.copy(.8f))
-    }
-}
-
-@Composable
-fun Modifier.dialogBlur(hazeState: HazeState) : Modifier = blurStyle(hazeState,2.5f, MaterialTheme.colorScheme.surface,0f,)
-
-@Composable
-fun Modifier.bottomSheetBlur(hazeState: HazeState) : Modifier = blurStyle(hazeState, 3f, MaterialTheme.colorScheme.surface,.3f,)
-
+fun Modifier.dialogBlur(hazeState: HazeState) : Modifier = hazeBlur(
+    hazeState,
+    tintColor = MaterialTheme.colorScheme.surface.copy(.75f),
+    blurDp = 20.dp
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -418,35 +349,5 @@ fun Modifier.coverBlur(
             } else it
         }
 }
-
-fun Modifier.calendarSquareGlass(
-    state : ShaderState,
-    color : Color,
-) : Modifier = this.layerGlass(
-    state,
-    style = GlassStyle(
-        blur = 3.5.dp ,
-        border = 30f,
-        dispersion = 0f,
-        distortFactor = 0f,
-        stretchFactor = 0.4f,
-        overlayColor = color
-    )
-)
-
-fun Modifier.layerGlass(
-    state: ShaderState,
-    style: GlassStyle = largeStyle,
-) : Modifier = composed {
-    val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
-    val enableEffect = enableEffect()
-    this.glassLayer(
-        state,
-        style = style,
-        enabled = enableEffect && enableLiquidGlass
-    )
-}
-
-
 
 

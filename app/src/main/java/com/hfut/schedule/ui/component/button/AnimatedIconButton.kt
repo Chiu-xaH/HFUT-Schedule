@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.hfut.schedule.R
 import com.kyant.backdrop.Backdrop
+import dev.chrisbanes.haze.HazeState
 
 @Composable
 fun AnimatedExpandIconButton(
@@ -45,6 +46,7 @@ fun AnimatedExpandIconButton(
 @Composable
 fun AnimatedExpandLiquidIconButton(
     backdrop: Backdrop,
+    hazeState: HazeState,
     modifier: Modifier = Modifier,
     tint: Color = LocalContentColor.current,
     valueState: Boolean,
@@ -55,6 +57,7 @@ fun AnimatedExpandLiquidIconButton(
 
     LiquidButton(
         backdrop = backdrop,
+        hazeState = hazeState,
         onClick = onClick ?: {},
         enabled = onClick != null,
         modifier = modifier,

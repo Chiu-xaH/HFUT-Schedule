@@ -129,6 +129,7 @@ fun ProgramSearchScreen(
                                 showDevelopingToast()
                             },
                             isCircle = true,
+                            hazeState = hazeState,
                             backdrop = backdrop
                         ) {
                             Icon(painterResource(R.drawable.ios_share),null)
@@ -167,6 +168,7 @@ fun ProgramSearchScreen(
                                 // TODO json分享
                                 showDevelopingToast()
                             },
+                            hazeState = hazeState,
                             backdrop = backdrop
                         ) {
                             Text("从文件导入")
@@ -181,7 +183,7 @@ fun ProgramSearchScreen(
                         colors = textFiledAllTransplant(),
                         modifier = Modifier
                             .padding(horizontal = APP_HORIZONTAL_DP)
-                            .containerBackDrop(backdrop, MaterialTheme.shapes.medium)
+                            .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium)
                             .weight(1f)
                             ,
                         value = input,

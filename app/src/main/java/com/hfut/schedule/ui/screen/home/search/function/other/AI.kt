@@ -280,6 +280,7 @@ fun AiScreen(
                             },
                             isCircle = true,
                             backdrop = backdrop,
+                            hazeState = hazeState,
                             modifier = Modifier.padding(end = BUTTON_PADDING)
                         ) {
                             Icon(
@@ -294,6 +295,7 @@ fun AiScreen(
                             },
                             isCircle = true,
                             backdrop = backdrop,
+                            hazeState = hazeState,
                             modifier = Modifier.padding(end = BUTTON_PADDING)
                         ) {
                             Icon(
@@ -307,6 +309,7 @@ fun AiScreen(
                             },
                             isCircle = true,
                             backdrop = backdrop,
+                            hazeState = hazeState,
                             modifier = Modifier.padding(end = BUTTON_END_PADDING)
                         ) {
                             Icon(
@@ -333,7 +336,7 @@ fun AiScreen(
                         .navigationBarsPadding()
                         .padding(bottom = APP_HORIZONTAL_DP)
                         .padding(horizontal = APP_HORIZONTAL_DP)
-                        .containerBackDrop(backdrop, MaterialTheme.shapes.medium),
+                        .containerBackDrop(backdrop,hazeState, MaterialTheme.shapes.medium),
                     input = input,
                     singleLine = false,
                     leadingIcon = {

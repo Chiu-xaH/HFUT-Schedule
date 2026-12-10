@@ -128,6 +128,7 @@ fun GradeScreen(
                                     floatingController.push(GradeRemarkWindow)
                                 } ,
                                 isCircle = true,
+                                hazeState = hazeState,
                                 backdrop = backDrop
                             ) {
                                 Icon(painter = painterResource(id = R.drawable.info),null)
@@ -139,6 +140,7 @@ fun GradeScreen(
                                         displayCompactly = !displayCompactly
                                     } ,
                                     isCircle = true,
+                                    hazeState = hazeState,
                                     backdrop = backDrop
                                 ) {
                                     Icon(
@@ -159,7 +161,8 @@ fun GradeScreen(
                                         loading = false
                                     }
                                 } ,
-                                backdrop = backDrop
+                                backdrop = backDrop,
+                                hazeState = hazeState,
                             ) {
                                 Text("校务行")
                             }
@@ -176,7 +179,7 @@ fun GradeScreen(
                         modifier = Modifier
                             .padding(top = CARD_NORMAL_DP)
                             .padding(horizontal = APP_HORIZONTAL_DP)
-                            .containerBackDrop(backDrop, MaterialTheme.shapes.medium),
+                            .containerBackDrop(backDrop, hazeState,MaterialTheme.shapes.medium),
                         input = input,
                         label = { Text("搜索 课程名、代码") },
                         trailingIcon = {
@@ -238,7 +241,7 @@ fun GradeScreen(
                             Modifier
                                 .fillMaxWidth()
                                 .padding(APP_HORIZONTAL_DP)
-                                .containerBackDrop(backDrop,MaterialTheme.shapes.large),
+                                .containerBackDrop(backDrop,hazeState,MaterialTheme.shapes.large),
                         containerColor = Color.Transparent,
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     )

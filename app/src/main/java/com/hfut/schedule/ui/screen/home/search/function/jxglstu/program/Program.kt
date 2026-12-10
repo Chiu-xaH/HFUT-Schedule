@@ -228,9 +228,10 @@ fun ProgramScreen(
                             modifier = Modifier.padding(end = BUTTON_END_PADDING),
                             containerColor = MaterialTheme.colorScheme.surfaceVariant
                         ) {
-                            LiquidButton (
+                            LiquidButton(
                                 shape = NoneRoundShape,
                                 backdrop = backDrop,
+                                hazeState = hazeState,
                                 onClick = {
                                     navController.push(dest)
                                 },

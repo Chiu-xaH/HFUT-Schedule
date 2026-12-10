@@ -109,6 +109,7 @@ fun CourseSearchCalendarScreen(
                                 onClick = { showAll = !showAll },
                                 isCircle = true,
                                 backdrop = backdrop,
+                                hazeState = hazeState,
                                 modifier = Modifier.padding(end = BUTTON_END_PADDING)
                             ) {
                                 Icon(painter = painterResource(id = if (showAll) R.drawable.collapse_content else R.drawable.expand_content), contentDescription = EMPTY_STRING)

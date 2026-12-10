@@ -17,7 +17,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -39,16 +38,13 @@ import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableBlankT
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableItem
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.parseTimeToFloat
-import com.hfut.schedule.ui.style.special.calendarSquareGlass
 import com.kyant.backdrop.Backdrop
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.EMPTY_STRING
-import com.xah.shader.state.ShaderState
+import com.xah.common.logic.util.LogUtil
 import com.xah.container.component.base.sharedContainer
 import com.xah.container.model.ContainerFilledStrategy
 import com.xah.floating.util.LocalFloatingController
-
-import com.xah.common.logic.util.LogUtil
 import java.time.LocalDate
 
 const val timeTextFactor = 0.85

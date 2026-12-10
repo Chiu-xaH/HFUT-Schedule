@@ -38,8 +38,10 @@ import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.util.isThemeDark
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.hfut.schedule.ui.style.shader.scaleMirror
+import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.xah.common.ui.style.mask
 import com.xah.common.logic.util.LogUtil
+import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -80,6 +82,7 @@ fun SimpleVideo(
 
     if(mediaPlayer != null) {
         val backdrop = rememberLayerBackdrop()
+        val hazeState = rememberHazeBlur()
         var showButton by remember { mutableStateOf(false) }
         var isPlaying by remember { mutableStateOf(autoPlay) }
         val blur by animateDpAsState(
@@ -137,6 +140,7 @@ fun SimpleVideo(
                     },
 //                surfaceColor = MaterialTheme.colorScheme.surface.copy(.45f),
                     backdrop = backdrop,
+                    hazeState = hazeState,
                     isCircle = true,
                 ) {
                     Icon(painterResource(
@@ -180,6 +184,7 @@ fun SimpleVideo(
                         aspectRatio?.let { ratio -> m.aspectRatio(ratio) } ?: m
                     }
                     .backDropSource(backdrop)
+                    .hazeSource(hazeState)
                     // 深色模式压暗
                     .mask(
                         color = Color.Black,

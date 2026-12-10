@@ -51,9 +51,10 @@ fun VersionInfoScreen() {
                     TopBarNavigationIcon()
                 },
                 actions = {
-                    LiquidButton (
+                    LiquidButton(
                         onClick = { navController.push(UpdateHistoryDestination) },
                         modifier = Modifier.padding(end = BUTTON_END_PADDING),
+                        hazeState = hazeState,
                         backdrop = backDrop
                     ) {
                         Text("历史更新日志")

@@ -122,6 +122,7 @@ fun TeacherSearchScreen(
                     actions = {
                         LiquidButton(
                             backdrop = backDrop,
+                            hazeState = hazeState,
                             isCircle = true,
                             onClick = { scope.launch { refreshNetwork() } },
                             modifier = Modifier.padding(end = BUTTON_END_PADDING)
@@ -138,7 +139,7 @@ fun TeacherSearchScreen(
                 ) {
                     TextField(
                         modifier = Modifier
-                            .containerBackDrop(backDrop, MaterialTheme.shapes.medium)
+                            .containerBackDrop(backDrop, hazeState,MaterialTheme.shapes.medium)
                             .weight(.5f),
                         value = name,
                         onValueChange = {
@@ -152,7 +153,7 @@ fun TeacherSearchScreen(
                     Spacer(modifier = Modifier.width(8.dp))
                     TextField(
                         modifier = Modifier
-                            .containerBackDrop(backDrop, MaterialTheme.shapes.medium)
+                            .containerBackDrop(backDrop, hazeState,MaterialTheme.shapes.medium)
                             .weight(.5f),
                         value = direction,
                         onValueChange = {

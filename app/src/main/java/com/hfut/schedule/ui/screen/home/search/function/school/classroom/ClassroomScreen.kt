@@ -239,6 +239,7 @@ fun ClassroomScreen(
                                         showFilterBox = !showFilterBox
                                     },
                                     isCircle = true,
+                                    hazeState = hazeState,
                                     backdrop = backDrop
                                 ) {
                                     Icon(
@@ -254,6 +255,7 @@ fun ClassroomScreen(
                                         showSelectDateDialog = true
                                     },
                                     isCircle = false,
+                                    hazeState = hazeState,
                                     backdrop = backDrop
                                 ) {
                                     Text(date)
@@ -271,7 +273,7 @@ fun ClassroomScreen(
                     ) {
                         CustomCard(
                             color = Color.Transparent,
-                            modifier = Modifier.containerBackDrop(backDrop, MaterialTheme.shapes.medium, surfaceColor = MaterialTheme.colorScheme.primaryContainer.copy(.35f))
+                            modifier = Modifier.containerBackDrop(backDrop, hazeState,MaterialTheme.shapes.medium, surfaceColor = MaterialTheme.colorScheme.primaryContainer.copy(.35f))
                         ) {
                             // 校区选择 多个Chip
                             val campusList = Campus.entries
@@ -358,7 +360,7 @@ fun ClassroomScreen(
                         input = input,
                         modifier = Modifier
                             .padding(horizontal = APP_HORIZONTAL_DP)
-                            .containerBackDrop(backDrop, MaterialTheme.shapes.medium),
+                            .containerBackDrop(backDrop, hazeState,MaterialTheme.shapes.medium),
                         label = { Text("搜索教室") },
                         trailingIcon = {
                             IconButton(
@@ -956,6 +958,7 @@ fun ClassroomLessonsScreen(
                             valueState = showAll,
                             onClick = { showAll = !showAll },
                             modifier = Modifier.padding(end = BUTTON_END_PADDING),
+                            hazeState = hazeState,
                             backdrop = backdrop
                         )
                     }

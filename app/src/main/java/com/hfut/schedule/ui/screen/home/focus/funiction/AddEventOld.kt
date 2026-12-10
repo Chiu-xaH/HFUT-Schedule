@@ -278,6 +278,7 @@ fun AddEventScreenOld(
                                  */
                             },
                             isCircle = true,
+                            hazeState = hazeState,
                             backdrop = backDrop
                         ) {
                             BrushIcon(icon = R.drawable.wand_stars)
@@ -292,6 +293,7 @@ fun AddEventScreenOld(
                                     .padding(start = BUTTON_PADDING)
                                 ,
                                 isCircle = true,
+                                hazeState = hazeState,
                                 backdrop = backDrop
                             ) {
                                 Icon(painterResource(R.drawable.cloud),null)
@@ -306,6 +308,7 @@ fun AddEventScreenOld(
                                 )
                             },
                             isCircle = true,
+                            hazeState = hazeState,
                             backdrop = backDrop
                         ) {
                             Icon(painterResource(R.drawable.copy_all),null)
@@ -317,6 +320,7 @@ fun AddEventScreenOld(
                             },
                             modifier = Modifier.padding(end = BUTTON_END_PADDING),
                             isCircle = true,
+                            hazeState = hazeState,
                             backdrop = backDrop,
                         ) {
                             Icon(painterResource(R.drawable.delete),null, tint = MaterialTheme.colorScheme.error)

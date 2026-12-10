@@ -772,7 +772,7 @@ fun ClassmatesScreen(
                     modifier = Modifier
                         .padding(top = CARD_NORMAL_DP)
                         .padding(horizontal = APP_HORIZONTAL_DP)
-                        .containerBackDrop(backdrop, MaterialTheme.shapes.medium),
+                        .containerBackDrop(backdrop,hazeState, MaterialTheme.shapes.medium),
                     input = input,
                     leadingIcon = {
                         Icon(painterResource(R.drawable.search),null)

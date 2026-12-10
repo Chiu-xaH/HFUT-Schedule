@@ -119,7 +119,7 @@ fun SearchBillsUI(vm : NetWorkViewModel) {
                 CustomTextField(
                     modifier = Modifier
                         .padding(horizontal = APP_HORIZONTAL_DP)
-                        .containerBackDrop(backdrop, MaterialTheme.shapes.medium),
+                        .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium),
                     trailingIcon = {
                         IconButton(
                             onClick = {

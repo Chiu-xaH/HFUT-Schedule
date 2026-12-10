@@ -111,6 +111,7 @@ fun ExamScreen() {
                             LiquidButton(
                                 shape = NoneRoundShape,
                                 backdrop = backdrop,
+                                hazeState = hazeState,
                                 onClick = { navController.push(AllExamDestination) },
                             ) {
                                 Text("全校考试安排", maxLines = 1)

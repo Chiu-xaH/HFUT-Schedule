@@ -111,6 +111,7 @@ fun TotalCourseScreen(
                                 sortType = !sortType
                             },
                             backdrop = backdrop,
+                            hazeState = hazeState,
                             isCircle = false,
                             modifier = Modifier.padding(end = BUTTON_END_PADDING)
                         ) {
@@ -123,7 +124,7 @@ fun TotalCourseScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = APP_HORIZONTAL_DP)
-                        .containerBackDrop(backdrop, MaterialTheme.shapes.medium),
+                        .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium),
                     input = input,
                     label = { Text("搜索 学院、课程、代码、类型")},
                     leadingIcon = {

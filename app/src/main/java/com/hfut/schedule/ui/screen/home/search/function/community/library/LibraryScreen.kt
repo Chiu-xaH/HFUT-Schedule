@@ -193,7 +193,7 @@ fun LibraryScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = APP_HORIZONTAL_DP)
-                            .containerBackDrop(backDrop, MaterialTheme.shapes.medium),
+                            .containerBackDrop(backDrop, hazeState,MaterialTheme.shapes.medium),
                         input = inputKeyword,
                         label = { Text(
                             when(pageState.currentPage) {

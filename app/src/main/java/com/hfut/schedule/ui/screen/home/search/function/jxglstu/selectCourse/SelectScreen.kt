@@ -183,7 +183,7 @@ fun SelectCourseScreen(
                 },
                 actions = {
                     Row(modifier = Modifier.padding(end = BUTTON_END_PADDING)) {
-                        LiquidButton (
+                        LiquidButton(
                             onClick = {
                                 scope.launch{
                                     updateCourses(vm)
@@ -191,12 +191,13 @@ fun SelectCourseScreen(
                                 }
                             },
                             backdrop = backDrop,
+                            hazeState = hazeState,
                             isCircle = true
                         ) {
                             Icon(painterResource(R.drawable.event_repeat),null)
                         }
                         Spacer(Modifier.width(BUTTON_PADDING))
-                        LiquidButton (
+                        LiquidButton(
                             onClick = {
                                 scope.launch {
                                     Starter.startWebUrlInner(
@@ -207,12 +208,13 @@ fun SelectCourseScreen(
                                     )
                                 }
                             },
+                            hazeState = hazeState,
                             backdrop = backDrop
                         ) {
                             Text(text = "冲突预览")
                         }
 //                        Spacer(Modifier.width(BUTTON_PADDING))
-//                        LiquidButton (
+//                        LiquidButton(
 //                            onClick = {
 //                                navController.navigateForTransition(AppNavRoute.NewsApi,toRoute)
 //                            },
@@ -293,6 +295,7 @@ fun SelectCourseDetailScreen(
                                     showToast("已刷新人数")
                                 },
                                 isCircle = true,
+                                hazeState = hazeState,
                                 backdrop = backDrop
                             ) {
                                 Icon(painterResource(R.drawable.rotate_right), null)
@@ -310,6 +313,7 @@ fun SelectCourseDetailScreen(
                                                 navController.push(dest)
                                             },
                                             shape = NoneRoundShape,
+                                            hazeState = hazeState,
                                             backdrop = backDrop
                                         ) {
                                             Text(text = "退课", maxLines = 1)
@@ -319,6 +323,7 @@ fun SelectCourseDetailScreen(
                                             onClick = {
                                                 navController.push(dest)
                                             },
+                                            hazeState = hazeState,
                                             backdrop = backDrop
                                         ) {
                                             Text(text = "退课", maxLines = 1)
@@ -338,7 +343,7 @@ fun SelectCourseDetailScreen(
                         modifier = Modifier
                             .weight(1f)
                             .padding(horizontal = APP_HORIZONTAL_DP)
-                            .containerBackDrop(backDrop, MaterialTheme.shapes.medium)
+                            .containerBackDrop(backDrop, hazeState,MaterialTheme.shapes.medium)
                         ,
                         value = input,
                         onValueChange = {

@@ -28,7 +28,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -81,10 +80,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -188,13 +185,9 @@ import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.navigationBarSupplementPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.style.special.backDropSource
-import com.hfut.schedule.ui.style.special.bottomBarBlur
 import com.hfut.schedule.ui.style.special.bottomBarV2Blur
-import com.hfut.schedule.ui.style.special.enableEffect
-import com.hfut.schedule.ui.style.special.newBottomBarBlur
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
-import com.hfut.schedule.ui.theme.DifferentTheme
 import com.hfut.schedule.ui.theme.Theme
 import com.hfut.schedule.ui.theme.warnColor
 import com.hfut.schedule.ui.util.isThemeDark
@@ -233,7 +226,6 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import sh.calvin.reorderable.ReorderableItem
@@ -510,6 +502,7 @@ fun MainScreen(
                                                     )
                                                 },
                                                 backdrop = backdrop,
+                                                hazeState = hazeState,
                                                 isCircle = true,
                                             ) {
                                                 Icon(
@@ -523,6 +516,7 @@ fun MainScreen(
                                                     showSearch = !showSearch
                                                 },
                                                 backdrop = backdrop,
+                                                hazeState = hazeState,
                                                 isCircle = true,
                                             ) {
                                                 Icon(
@@ -541,6 +535,7 @@ fun MainScreen(
                                                     navHostTopController.push(NotificationBoxDestination, effect = SlideTransitionEffect(Direction.BOTTOM))
                                                 },
                                                 backdrop = backdrop,
+                                                hazeState = hazeState,
                                                 isCircle = count == 0
                                             ) {
                                                 BadgedBox(badge = {
@@ -563,6 +558,7 @@ fun MainScreen(
                                                         refreshLogin(context)
                                                     },
                                                     backdrop = backdrop,
+                                                    hazeState = hazeState,
                                                     isCircle = true,
                                                 ) {
                                                     Icon(
@@ -574,6 +570,7 @@ fun MainScreen(
                                                 LiquidButton(
                                                     onClick = {},
                                                     backdrop = backdrop,
+                                                    hazeState = hazeState,
                                                     isCircle = false,
                                                 ) {
                                                     Text(
@@ -593,7 +590,8 @@ fun MainScreen(
                                                         floatingController.push(AppEnvWarningWindow)
                                                     },
                                                     isCircle = true,
-                                                    backdrop = backdrop
+                                                    backdrop = backdrop,
+                                                    hazeState = hazeState,
                                                 ) {
                                                     Icon(
                                                         painterResource(R.drawable.planner_review),
@@ -608,7 +606,8 @@ fun MainScreen(
                                                     navHostTopController.push(SettingsSearchDestination, effect = RollTransitionEffect())
                                                 },
                                                 isCircle = true,
-                                                backdrop = backdrop
+                                                backdrop = backdrop,
+                                                hazeState = hazeState,
                                             ) {
                                                 Icon(
                                                     painterResource(R.drawable.search),
@@ -626,7 +625,7 @@ fun MainScreen(
                             FOCUS -> CustomTabRow(pagerState, titles)
                             FUNCTIONS -> {
                                 if (showSearch) {
-                                    SearchFuncs(searchText,backdrop, onShow = {
+                                    SearchFuncs(searchText,backdrop,hazeState, onShow = {
                                         searchText = EMPTY_STRING
                                         showSearch = it
                                     }) {
@@ -819,6 +818,7 @@ fun MainScreen(
                                                     )
                                                 },
                                                 backdrop = backdrop,
+                                                hazeState = hazeState,
                                                 isCircle = true
                                             ) {
                                                 Icon(
@@ -836,6 +836,7 @@ fun MainScreen(
                                                     )
                                                 },
                                                 backdrop = backdrop,
+                                                hazeState = hazeState,
                                                 isCircle = true
                                             ) {
                                                 Icon(
@@ -850,6 +851,7 @@ fun MainScreen(
                                                 showBottomSheet_multi = true
                                             },
                                             backdrop = backdrop,
+                                            hazeState = hazeState,
                                             isCircle = true
                                         ) {
                                             Icon(
@@ -861,6 +863,7 @@ fun MainScreen(
                                         // 动画写在内部
                                         AnimatedExpandLiquidIconButton(
                                             backdrop = backdrop,
+                                            hazeState = hazeState,
                                             valueState = showAll,
                                             onClick = { showAll = !showAll }
                                         )
@@ -1668,6 +1671,7 @@ private fun ZhiJianSearchBar(
                         } else {
                             it.containerBackDrop(
                                 backdrop,
+                                hazeState,
                                 MaterialTheme.shapes.medium,
                                 surfaceColor = Color.Transparent
                             )

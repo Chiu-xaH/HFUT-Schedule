@@ -125,7 +125,7 @@ fun SecondClassScreen(
                 },
                 actions = {
                     Row(modifier = Modifier.padding(end = BUTTON_END_PADDING)) {
-                        StartAppIconButton(backDrop,Starter.AppPackages.WECHAT)
+                        StartAppIconButton(backDrop,hazeState,Starter.AppPackages.WECHAT)
                     }
                 }
             )

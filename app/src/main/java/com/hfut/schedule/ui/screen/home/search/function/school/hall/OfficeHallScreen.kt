@@ -121,7 +121,9 @@ fun OfficeHallScreen(
                 )
                 CustomTextField(
                     colors = textFiledAllTransplant(),
-                    modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP).containerBackDrop(backdrop, MaterialTheme.shapes.medium),
+                    modifier = Modifier
+                        .padding(horizontal = APP_HORIZONTAL_DP)
+                        .containerBackDrop(backdrop, hazeState,MaterialTheme.shapes.medium),
                     input = input,
                     label = { Text("搜索") },
                     trailingIcon = {

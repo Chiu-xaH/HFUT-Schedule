@@ -44,6 +44,7 @@ import com.xah.common.ui.util.text
 import com.xah.container.component.base.SharedContent
 import com.xah.container.model.ContentStrategy
 import com.xah.floating.util.LocalFloatingController
+import dev.chrisbanes.haze.rememberHazeState
 
 object GradeRemarkWindow: FloatingWindow() {
 
@@ -99,6 +100,7 @@ object GradeRemarkWindow: FloatingWindow() {
                                 controller.pop()
                             },
                             backdrop = rememberLayerBackdrop(),
+                            hazeState = rememberHazeState(),
                             isCircle = true
                         ) {
                             Icon(painterResource(R.drawable.close),null)

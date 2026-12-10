@@ -108,6 +108,7 @@ fun FeeScreen(
                     LiquidButton(
                         onClick = { Starter.startWebUrlOuter(context,Constant.PAY_FEE_URL) },
                         modifier = Modifier.padding(end = BUTTON_END_PADDING),
+                        hazeState = hazeState,
                         backdrop = backDrop
                     ) {
                         Text("缴费")
