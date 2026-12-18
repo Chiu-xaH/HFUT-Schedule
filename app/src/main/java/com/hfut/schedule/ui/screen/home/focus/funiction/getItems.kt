@@ -31,16 +31,28 @@ suspend fun initCardNetwork(vm : NetWorkViewModel) = withContext(Dispatchers.IO)
                         val amt = transferNum(yuedata.autoTransAmt)
                         val name = yuedata.name
                         val account = yuedata.account
-                        var now = transferNum(yuedata.balance)
-                        SharedPrefs.saveString("card_now", now.toString())
-                        val settle = transferNum(yuedata.unsettleAmount)
-                        SharedPrefs.saveString("card_settle", settle.toString())
-                        now += settle
-                        val str = now.roundOffString(2)
-                        val balance = str
-                        SharedPrefs.saveString("card", str)
                         SharedPrefs.saveString("card_account", account)
-                        GlobalUiStateHolder.cardValue = HuiXinCardInfoDto(balance, settle.toString(), now.toString(),amt.toString(),limite.toString(),name)
+
+                        val balanceAmount = transferNum(yuedata.balance)
+                        val balanceAmountStr = balanceAmount.roundOffString(2)
+                        SharedPrefs.saveString("card_now", balanceAmountStr)
+
+                        val unsettleAmount = transferNum(yuedata.unsettleAmount)
+                        val unsettleAmountStr = unsettleAmount.roundOffString(2)
+                        SharedPrefs.saveString("card_settle", unsettleAmountStr)
+
+                        val actualAmount = balanceAmount + unsettleAmount
+                        val actualAmountStr = actualAmount.roundOffString(2)
+                        SharedPrefs.saveString("card", actualAmountStr)
+
+                        GlobalUiStateHolder.cardValue = HuiXinCardInfoDto(
+                            actualAmountStr,
+                            unsettleAmountStr,
+                            balanceAmountStr,
+                            amt.toString(),
+                            limite.toString(),
+                            name
+                        )
                     } catch (e: Exception) {
                         LogUtil.error(e)
                     }

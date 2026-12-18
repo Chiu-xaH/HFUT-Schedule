@@ -4,9 +4,7 @@ import android.annotation.SuppressLint
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -25,16 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.model.enumeration.CardBarItems
 import com.hfut.schedule.ui.component.button.BUTTON_END_PADDING
-import com.hfut.schedule.ui.component.button.BUTTON_PADDING
 import com.hfut.schedule.ui.component.button.HazeBottomBarV2
 import com.hfut.schedule.ui.component.button.LiquidButton
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
-import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.screen.pager.CustomTabRow
 import com.hfut.schedule.ui.model.NavigationBarItemData
 import com.hfut.schedule.ui.nav.destination.SearchBillsDestination
@@ -51,7 +46,6 @@ import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.hfut.schedule.ui.util.navigation.currentRouteWithoutArgs
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
-import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.navigation.anim.effect.RollTransitionEffect
 import com.xah.navigation.util.LocalNavController
@@ -123,15 +117,18 @@ fun CardUI(vm : NetWorkViewModel) {
     val backdrop = rememberLayerBackdrop()
     val context = LocalActivity.current
     val navTopController = LocalNavController.current
+    val bgColor = when(bottomBarItems) {
+        CardBarItems.HOME -> MaterialTheme.colorScheme.surfaceContainer
+        else -> MaterialTheme.colorScheme.surface
+    }
     Scaffold(
-//        modifier = Modifier.fillMaxSize(),
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            Column(modifier = Modifier.topBarBlur(hazeState, MaterialTheme.colorScheme.surfaceContainer)) {
+            Column(modifier = Modifier.topBarBlur(hazeState, bgColor)) {
                 MediumTopAppBar(
                     scrollBehavior = scrollBehavior,
                     colors = topBarTransplantColor(),
-                    title = { Text("一卡通", style = topBarTitleStyle(MaterialTheme.colorScheme.surfaceContainer)) },
+                    title = { Text("一卡通", style = topBarTitleStyle(bgColor)) },
                     navigationIcon = {
                         TopBarNavigationIcon()
                     },
@@ -171,7 +168,7 @@ fun CardUI(vm : NetWorkViewModel) {
             }
         },
         bottomBar = {
-            HazeBottomBarV2(hazeState,backdrop,items,navController, color = MaterialTheme.colorScheme.surfaceContainer)
+            HazeBottomBarV2(hazeState,backdrop,items,navController, color = bgColor)
         }
     ) {innerPadding ->
         NavHost(navController = navController,
@@ -187,7 +184,7 @@ fun CardUI(vm : NetWorkViewModel) {
                 .hazeSource(hazeState)
         ) {
             nav2Composable(CardBarItems.HOME.name) {
-                Scaffold(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+                Scaffold(containerColor = bgColor) {
                     CardHomeScreen(innerPadding,vm,navController,hazeState)
                 }
             }
