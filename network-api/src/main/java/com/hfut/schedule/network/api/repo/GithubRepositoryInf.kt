@@ -18,7 +18,7 @@ interface GithubRepositoryInf {
     suspend fun getUpdateContents(holder : UiStateHolder<List<GithubFolderResponse>>)
     fun downloadHoliday()
     suspend fun getUpdateFileSize(fileName : String,holder : UiStateHolder<Double>)
-    suspend fun getUpdate(holder : UiStateHolder<GiteeReleaseResponse>)
+    suspend fun getUpdate(token : String?, holder : UiStateHolder<GiteeReleaseResponse>)
     suspend fun getIssues(page : Int,holder : UiStateHolder<List<GithubIssueResponse>>)
     suspend fun getBuildingMaps(holder : UiStateHolder<List<GithubBuildingMapResponse>>)
     suspend fun getFloorXml(filename : String,holder : UiStateHolder<FloorMap>)

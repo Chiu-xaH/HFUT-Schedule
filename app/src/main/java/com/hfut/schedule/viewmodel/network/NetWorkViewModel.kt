@@ -599,7 +599,7 @@ class NetWorkViewModel : ViewModel() {
         HuiXinRepository.getSchoolNetInfo(auth, huiXinSchoolNetInfoResp)
 
     val giteeUpdatesResp = UiStateHolder<GiteeReleaseResponse>()
-    suspend fun getUpdate() = GithubRepository.getUpdate(giteeUpdatesResp)
+    suspend fun getUpdate(token: String?) = GithubRepository.getUpdate(token,giteeUpdatesResp)
 
     val classmatesResp = UiStateHolder<List<UniAppClassmate>>()
     suspend fun getClassmates(lessonId : String,token : String) = UniAppRepository.getClassmates(lessonId,token,classmatesResp)

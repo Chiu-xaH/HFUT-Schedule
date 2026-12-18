@@ -70,6 +70,7 @@ import com.hfut.schedule.ui.screen.home.cube.sub.update.ui.PatchUpdateUI
 import com.hfut.schedule.ui.screen.home.cube.sub.update.ui.ReleaseUpdateUI
 import com.hfut.schedule.ui.screen.home.cube.sub.update.logic.getPatchVersions
 import com.hfut.schedule.ui.screen.home.cube.sub.update.logic.getUpdates
+import com.hfut.schedule.ui.screen.home.refreshGiteeUpdate
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
@@ -206,11 +207,6 @@ fun HomeSettingScreen(innerPaddings : PaddingValues, vm : NetWorkViewModel, ) {
 
     var hasCleaned by remember { mutableStateOf(false) }
 
-    val refreshNetwork = suspend {
-        vm.giteeUpdatesResp.clear()
-        vm.getUpdate()
-    }
-
     val update by produceState<GiteeReleaseResponse?>(initialValue = null) {
         value = getUpdates(vm)
     }
@@ -221,7 +217,7 @@ fun HomeSettingScreen(innerPaddings : PaddingValues, vm : NetWorkViewModel, ) {
         if(uiState is NetworkUiState.Success) {
             return@LaunchedEffect
         }
-        refreshNetwork()
+        refreshGiteeUpdate(vm)
     }
 
     val showUpdate = update != null

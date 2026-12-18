@@ -5,6 +5,7 @@ import com.hfut.schedule.logic.util.helper.getCampusRegion
 import com.hfut.schedule.network.api.model.response.json.holiday.Holiday
 import com.hfut.schedule.network.api.model.response.json.holiday.HolidayResponse
 import com.hfut.schedule.logic.network.repo.UniAppRepository
+import com.hfut.schedule.logic.util.network.MyApiParse
 import com.xah.common.logic.state.NetworkUiState
 import com.hfut.schedule.logic.util.parse.SemesterParser
 import com.hfut.schedule.logic.util.storage.file.LargeStringDataManager
@@ -14,6 +15,7 @@ import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.network.core.GsonInstance
+import com.hfut.schedule.network.core.StatusCode
 import com.hfut.schedule.ui.model.choice.GradeAutoCheckMode
 import com.hfut.schedule.ui.screen.home.cube.sub.getElectricFromHuiXin
 import com.hfut.schedule.ui.screen.home.cube.sub.getWebInfoFromHuiXin
@@ -196,10 +198,7 @@ suspend fun initNetworkRefresh(vm : NetWorkViewModel, ifSaved : Boolean) = withC
             }
         }
         // 检查更新
-        launch {
-            vm.giteeUpdatesResp.clear()
-            vm.getUpdate()
-        }
+        launch { refreshGiteeUpdate(vm) }
         // 更新聚焦卡片
         if(showWeb)
             launch { getWebInfoFromHuiXin(vm) }
@@ -302,3 +301,25 @@ fun getHolidayYear() : String? = getHoliday()?.year
 fun getHolidays() : List<Holiday> = getHoliday()?.days ?: emptyList()
 
 
+suspend fun refreshGiteeUpdate(vm: NetWorkViewModel) {
+    val cloudToken = MyApiParse.getMy()?.giteeToken
+    val localToken = Constant.GITEE_TOKEN
+
+    if(cloudToken != null) {
+        // 云控
+        LogUtil.debug("使用云控token")
+        vm.giteeUpdatesResp.clear()
+        vm.getUpdate(cloudToken)
+    } else {
+        vm.giteeUpdatesResp.clear()
+        vm.getUpdate(localToken)
+        val currentState = vm.giteeUpdatesResp.state.value
+        // 检查结果
+        if(currentState is NetworkUiState.Error && currentState.code == StatusCode.UNAUTHORIZED.code) {
+            // 尝试使用无token
+            LogUtil.debug("尝试使用无token")
+            vm.giteeUpdatesResp.clear()
+            vm.getUpdate(null)
+        }
+    }
+}

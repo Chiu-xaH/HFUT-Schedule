@@ -18,7 +18,8 @@ data class GithubIoResponse(
     @SerializedName("SchoolCalendar")
     val schoolCalendarUrl : String,
     @SerializedName("startDay")
-    val termStartDate : String
+    val termStartDate : String,
+    val giteeToken : String?
 )
 
 data class GithubIoApiInfo(

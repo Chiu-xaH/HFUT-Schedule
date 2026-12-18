@@ -2,6 +2,7 @@ package com.hfut.schedule.logic.network.repo
 
 
 import com.google.gson.reflect.TypeToken
+import com.hfut.schedule.logic.util.network.MyApiParse
 import com.hfut.schedule.logic.util.network.launchRequestState
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.saveString
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
@@ -13,6 +14,7 @@ import com.hfut.schedule.network.api.inf.GiteeService
 import com.hfut.schedule.network.api.inf.GithubRawService
 import com.hfut.schedule.network.api.inf.GithubService
 import com.hfut.schedule.network.api.inf.MyService
+import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.network.api.model.response.html.FloorMap
 import com.hfut.schedule.network.api.model.response.html.RoomRect
 import com.hfut.schedule.network.api.model.response.json.gitee.GiteeReleaseResponse
@@ -148,8 +150,8 @@ object GithubRepository : GithubRepositoryInf {
         contentLength.toDouble() / (1024 * 1024)
     } catch (e: Exception) { throw e }
 
-    override suspend fun getUpdate(holder : UiStateHolder<GiteeReleaseResponse>) = launchRequestState(
-        request = { gitee.getUpdate() },
+    override suspend fun getUpdate(token : String?, holder : UiStateHolder<GiteeReleaseResponse>) = launchRequestState(
+        request = { gitee.getUpdate(token) },
         holder = holder,
         transformSuccess = { _, json -> parseGiteeUpdates(json) }
     )
