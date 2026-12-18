@@ -50,7 +50,7 @@ import dev.chrisbanes.haze.HazeState
 @Composable
 fun CardRow(vm : NetWorkViewModel, hazeState: HazeState) {
     val cardValue by remember { derivedStateOf { GlobalUiStateHolder.cardValue } }
-    val now = prefs.getString("card_now","00")
+    val card = prefs.getString("card","00")
     val settle = prefs.getString("card_settle","00")
     val str by loadTodayPay(vm)
     val context = LocalContext.current
@@ -73,12 +73,12 @@ fun CardRow(vm : NetWorkViewModel, hazeState: HazeState) {
     CustomCard(color = cardNormalColor()) {
         Row {
             TransplantListItem(
-                headlineContent = { ScrollText(text = "余额 ￥${cardValue?.now ?: now}") },
+                headlineContent = { ScrollText(text = "￥${cardValue?.balance ?: card}") },
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(.5f)
                     .clickable { Starter.startAppUrl(context,Constant.ALIPAY_CARD_URL) },
-                overlineContent = { ScrollText(text = "待圈存 ￥${cardValue?.settle ?: settle}") },
+                overlineContent = { ScrollText(text = "可用余额") },
                 leadingContent = { Icon(painterResource(R.drawable.account_balance_wallet), contentDescription = "Localized description",) },
             )
             TransplantListItem(
