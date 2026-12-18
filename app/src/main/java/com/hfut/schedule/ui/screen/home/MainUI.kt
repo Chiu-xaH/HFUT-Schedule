@@ -234,17 +234,15 @@ import java.io.File
 
 private val titles = listOf("重要安排","其他事项")
 
+// 从当前值平滑过渡到 1f
 fun smoothToOne(scaleFactor: MutableState<Float>) {
-    // 创建一个 ValueAnimator，从当前值平滑过渡到 1f
     val animator = ValueAnimator.ofFloat(scaleFactor.value, 1f)
     animator.duration = AppAnimationManager.ANIMATION_SPEED*1L
 
-    // 更新 scaleFactor 的值
     animator.addUpdateListener { animation ->
         scaleFactor.value = animation.animatedValue as Float
     }
 
-    // 开始动画
     animator.start()
 }
 
@@ -377,7 +375,7 @@ fun MainScreen(
     val context = LocalContext.current
     var zhiJianStudentId by rememberSaveable { mutableStateOf(getPersonInfo().getStudentIdFinally() ?: EMPTY_STRING) }
     // 捏合手势
-    val scaleFactor = rememberSaveable { mutableFloatStateOf(1f) } // 捏合手势缩放因子
+    val scaleFactor = rememberSaveable { mutableFloatStateOf(1f) }
 
     val count by produceState(initialValue = 0) {
         value = calculatedReadNotificationCount()

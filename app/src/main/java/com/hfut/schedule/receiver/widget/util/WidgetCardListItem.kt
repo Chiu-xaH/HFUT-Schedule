@@ -28,7 +28,6 @@ import com.hfut.schedule.receiver.widget.focus.widgetPadding
 /**
  * 类似 Material3 ListItem 的 Glance 版本
  *
- * 支持插槽：
  * - leadingContent：左侧图标或头像
  * - overlineContent：标题上方的辅助信息
  * - headlineContent：主标题（必传）

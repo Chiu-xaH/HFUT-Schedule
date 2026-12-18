@@ -207,9 +207,7 @@ half4 main(float2 fragCoord) {
         sampleCoord = mirroredInside + stretchDir * (-stretchFactor) * (1.0 - edgeFactorMi) * border;
     }
 
-    // ===============================
     // 色散处理（RGB 微偏移）
-    // ===============================
     float2 dir = normalize(stretchDir);
     if (dir.x == 0.0 && dir.y == 0.0) dir = float2(0.0, 0.0);
 

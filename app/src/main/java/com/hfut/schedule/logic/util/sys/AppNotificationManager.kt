@@ -134,7 +134,7 @@ object AppNotificationManager {
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setStyle(progressStyle)
             .setShortCriticalText("ss")
-            .setWhen(System.currentTimeMillis().plus(11 * 60 * 1000 /* 10 min */))
+            .setWhen(System.currentTimeMillis().plus(11 * 60 * 1000))
             .setUsesChronometer(true)
             .setChronometerCountDown(true)
         // 更新

@@ -554,7 +554,6 @@ object FancySwitchDefaults {
     val Width = 64.dp
     val Height = 32.dp
     const val AnimationDurationMillis = 500
-    // The former 3x speed is now the baseline represented by a multiplier of 1f.
     const val StarAnimationDurationMillis = 2167
     const val CloudAnimationDurationMillis = 2667
     const val IndicatorInsetPx = 16f

@@ -19,12 +19,15 @@ import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.Base64;
 
+/**
+ * Copied from 和风API平台官方示例
+ */
 public class QWeatherKeyGenerator {
     public String generate(
             String privalKey,
             String projectID,
-            String keyID)
-            throws InvalidKeySpecException, NoSuchAlgorithmException, InvalidKeyException, SignatureException {
+            String keyID
+    ) throws InvalidKeySpecException, NoSuchAlgorithmException, InvalidKeyException, SignatureException {
         byte[] privateKeyBytes = Base64.getDecoder().decode(
                 privalKey.trim()
                         .replace("-----BEGIN PRIVATE KEY-----", EMPTY_STRING)
@@ -33,22 +36,18 @@ public class QWeatherKeyGenerator {
         PKCS8EncodedKeySpec encoded = new PKCS8EncodedKeySpec(privateKeyBytes);
         PrivateKey privateKey = new EdDSAPrivateKey(encoded);
 
-        // Header
         String headerJson = "{\"alg\": \"EdDSA\", \"kid\": \"" + keyID + "\"}";
 
-        // Payload
         long iat = ZonedDateTime.now(ZoneOffset.UTC).toEpochSecond() - 30;
         long exp = iat + 900;
         String payloadJson = "{\"sub\": \"" + projectID + "\", \"iat\": " + iat + ", \"exp\": " + exp + "}";
 
-        // Base64url header+payload
         String headerEncoded = Base64.getUrlEncoder().encodeToString(headerJson.getBytes(StandardCharsets.UTF_8));
         String payloadEncoded = Base64.getUrlEncoder().encodeToString(payloadJson.getBytes(StandardCharsets.UTF_8));
         String data = headerEncoded + "." + payloadEncoded;
 
         EdDSAParameterSpec spec = EdDSANamedCurveTable.getByName(EdDSANamedCurveTable.ED_25519);
 
-        // Sign
         final Signature s = new EdDSAEngine(MessageDigest.getInstance(spec.getHashAlgorithm()));
         s.initSign(privateKey);
         s.update(data.getBytes(StandardCharsets.UTF_8));
@@ -56,7 +55,6 @@ public class QWeatherKeyGenerator {
 
         String signatureString = Base64.getUrlEncoder().encodeToString(signature);
 
-        // Generate Token
         return data + "." + signatureString;
     }
 }

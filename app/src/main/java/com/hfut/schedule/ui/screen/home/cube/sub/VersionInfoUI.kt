@@ -40,17 +40,10 @@ import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.hfut.schedule.ui.component.network.UrlImage
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
-import com.hfut.schedule.ui.nav.destination.AddEventDestination
-import com.hfut.schedule.ui.nav.destination.AiDestination
-import com.hfut.schedule.ui.nav.destination.AppointmentDestination
-import com.hfut.schedule.ui.nav.destination.PersonInfoDestination
-import com.hfut.schedule.ui.nav.destination.SettingsAppearanceDestination
-import com.hfut.schedule.ui.nav.destination.SettingsLabDestination
-import com.hfut.schedule.ui.nav.destination.TrackDestination
-import com.hfut.schedule.ui.nav.destination.VersionInfoDestination
-import com.hfut.schedule.ui.nav.destination.WorkAndRestDestination
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
+import com.hfut.schedule.ui.nav.destination.*
 import com.hfut.schedule.ui.nav.window.base.FloatingWindow
+import com.hfut.schedule.ui.nav.window.*
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.ScrollText
@@ -61,7 +54,7 @@ import com.xah.navigation.util.LocalNavController
 import com.xah.navigation.util.LocalNavControllerSafely
 import kotlinx.coroutines.launch
 
-private const val RELEASE_DATE = "2026-12-18"
+private const val RELEASE_DATE = "2026-12-19"
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
@@ -70,10 +63,7 @@ fun VersionInfo() {
     // 适配iOS后版本号跳为5.0
     DividerTextExpandedWith(text = "新特性") {
         // 关闭着色器 容器共享以填充方式 使用自定义颜色 -> 复现颜色填充不一的问题
-        UpdateItems("新增 为Android 12设备适配若干组件的模糊效果")// 还差课程表
-        UpdateItems("修复 应用内部更新通道被Gitee平台卡住的问题")//
-        UpdateItems("修复 一卡通页面显示余额长度溢出的Bug")//
-        UpdateItems("优化 部分界面的显示")//
+        UpdateItems("新增 为Android 12设备适配课程表使用背景时的组件模糊效果")
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
 //        UpdateItems("新增 语言切换功能","位于 选项-偏好与配置-语言，支持中英文",to = To.Screen(SettingsConfigurationDestination))
 //        UpdateItems("新增 允许在课程表显示日历账户的日程")

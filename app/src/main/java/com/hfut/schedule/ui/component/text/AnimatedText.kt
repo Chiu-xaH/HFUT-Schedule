@@ -73,26 +73,24 @@ enum class Phase { SHOW, HOLD, HIDE }
 fun AnimatedTextCarousel(
     texts: List<String>,
     modifier: Modifier = Modifier,
-    delayMillisPerChar: Int = 100,     // 每个字出现/消失间隔
-    holdMillis: Int = 1000,            // 每段停留时长
+    // 每个字出现/消失间隔
+    delayMillisPerChar: Int = 100,
+    // 每段停留时长
+    holdMillis: Int = 1000,
     textStyle: TextStyle = MaterialTheme.typography.headlineMedium.copy(color = MaterialTheme.colorScheme.primary)
 ) {
     if (texts.isEmpty()) return
 
     var currentIndex by remember { mutableStateOf(0) }
     var phase by remember { mutableStateOf(Phase.SHOW) }
-
-    // 用不可变 List 存状态（也可以用 mutableStateListOf）
     var visibleFlags by remember { mutableStateOf(List(texts[0].length) { false }) }
-
     val currentText = texts[currentIndex]
 
-    // 确保在 index 切换时，visibleFlags 至少被重置为正确长度（尽量减少越界窗口）
     LaunchedEffect(currentIndex) {
         visibleFlags = List(currentText.length) { false }
     }
 
-    // 动画控制器
+    // 动画控制
     LaunchedEffect(currentIndex, phase) {
         when (phase) {
             Phase.SHOW -> {
@@ -121,13 +119,11 @@ fun AnimatedTextCarousel(
         }
     }
 
-    // UI：在取 visibleFlags 时做安全取值，避免 OOB
     Row(modifier) {
-        key(currentIndex) { // 可选：强制在 index 切换时重建子树，减少状态残留问题
+        key(currentIndex) {
             currentText.forEachIndexed { index, char ->
                 val isVisible = visibleFlags.getOrNull(index) ?: false
                 Box {
-                    // 1) 占位文本，始终存在且不可见（占用真实字符宽度）
                     Text(
                         text = EMPTY_STRING,
                         style = textStyle

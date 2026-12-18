@@ -379,7 +379,6 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                 ) + expandVertically(
                                     expandFrom = Alignment.Top
                                 ) + scaleIn(
-                                    // Animate scale from 0f to 1f using the top center as the pivot point.
                                     transformOrigin = TransformOrigin(0.5f, 0f)
                                 ) + fadeIn(initialAlpha = 0.3f),
                                 exit = slideOutVertically() + shrinkVertically() + fadeOut() + scaleOut(targetScale = 1.2f)

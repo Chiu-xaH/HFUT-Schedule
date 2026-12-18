@@ -202,7 +202,6 @@ fun SimpleVideo(
 /**
  * 清除所有视频缓存（删除整个 videos 文件夹）
  *
- * @param context 上下文
  * @return 是否删除成功
  */
 suspend fun clearVideoCache(context: Context): Boolean = withContext(Dispatchers.IO) {
@@ -221,7 +220,6 @@ suspend fun clearVideoCache(context: Context): Boolean = withContext(Dispatchers
 /**
  * 检查视频文件是否存在，不存在则自动下载。
  *
- * @param context 上下文
  * @param fileName 文件名
  * @param downloadUrl 下载链接
  * @return 本地视频路径或 null（下载失败）

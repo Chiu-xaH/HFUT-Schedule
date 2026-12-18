@@ -600,17 +600,13 @@ private fun SharedTransitionScope.SurfaceUI(
     var scale by remember { mutableFloatStateOf(1f) }
     if(useBackHandler && enablePredictive) {
         PredictiveBackHandler() { progress: Flow<BackEventCompat> ->
-            // code for gesture back started
             try {
                 progress.collect { backEvent ->
-                    // code for progress
                     scale = 1f - (0.075f * backEvent.progress)
                 }
-                // code for completion
                 scale = 0f
                 showChange(false)
             } catch (e: CancellationException) {
-                // code for cancellation
                 scale = 1f
             }
         }

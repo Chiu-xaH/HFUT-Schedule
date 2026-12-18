@@ -181,6 +181,8 @@ fun DifferentTheme(
  * @param durationMillis 时长毫秒
  * @param enableLowPerformance 启用低性能模式，只动态过度背景色surface与surfaceContainer,实测可以减少性能开销，但是效果变差
  * @return androidx.compose.material3.ColorScheme
+ *
+ * 注意：性能占用高，不要同时做别的动画
  */
 @Composable
 fun rememberAnimatedColorScheme(
@@ -295,7 +297,7 @@ private val LightColorScheme = lightColorScheme(
 @Composable
 fun DefaultAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
+    // Android 12+
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {

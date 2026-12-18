@@ -179,7 +179,7 @@ fun FocusWidgetSettingsUI(
 //@Preview
 fun WidgetPreview(res : Int) {
     val shapeC = RoundedCornerShape(16.dp)
-    // 自转（绕 Z 轴）
+    // 自转
     val infiniteTransition = rememberInfiniteTransition(label = "rotation")
     val phaseAngle by infiniteTransition.animateFloat(
         initialValue = 0f,
@@ -191,11 +191,9 @@ fun WidgetPreview(res : Int) {
         label = "rotationZ"
     )
 
-    // 倾斜幅度（度数），可以调节（越大越明显）
-    // 我们也让幅度缓慢往复，避免过于死板（可去掉）
     val tiltTransition by infiniteTransition.animateFloat(
-        initialValue = 5f,      // 最小倾斜角度（度）
-        targetValue = 10f,      // 最大倾斜角度（度）
+        initialValue = 5f,      // 最小倾斜角度
+        targetValue = 10f,      // 最大倾斜角度
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 10000, easing = LinearEasing),
             repeatMode = RepeatMode.Reverse
@@ -203,16 +201,13 @@ fun WidgetPreview(res : Int) {
         label = "tilt"
     )
 
-    // 将角度转换为 radians 以做 sin/cos
     val rad = Math.toRadians(phaseAngle.toDouble())
 
-    // 倾斜在 X、Y 的分量（度）
     val rotationXc = (tiltTransition * sin(rad)).toFloat()
     val rotationYc = (-tiltTransition * cos(rad)).toFloat()
 
-    // cameraDistance（像素），让 3D 效果更真实；值可调整
     val density = LocalDensity.current
-    val cameraDistancePx = with(density) { 10.dp.toPx() } // 值越大透视越弱
+    val cameraDistancePx = with(density) { 10.dp.toPx() }
     val color = MaterialTheme.colorScheme.onSurface
     val shadow = with(density) { APP_HORIZONTAL_DP.toPx() }
 
@@ -223,12 +218,14 @@ fun WidgetPreview(res : Int) {
             .graphicsLayer {
                 clip = true
                 shape = shapeC
-                // 先做 Z 轴自转，再做 X/Y 倾斜
+
                 rotationX = rotationXc
                 rotationY = rotationYc
-                // camera 距离，防止 3D 透视过强
+
                 this.cameraDistance = cameraDistancePx
+
                 shadowElevation = shadow
+
                 ambientShadowColor = color
                 spotShadowColor = color
             }

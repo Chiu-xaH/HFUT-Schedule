@@ -291,29 +291,26 @@ fun TrackScreen(
 }
 
 /**
- * by Claude 非手写代码，风格雨应用不契合！待重构
+ * by Claude，整体风格与应用不契合
  */
-// ── 颜色 ─────────────────────────────────────────────
 private val ColorInactive   = Color(0xFFE5E7EB)
 private val ColorInactiveFg = Color(0xFF9CA3AF)
-private val ColorNew        = Color(0xFF6B7280)  // 灰
-private val ColorEval       = Color(0xFF7C3AED)  // 紫
-private val ColorPass       = Color(0xFF0EA5E9)  // 青
-private val ColorDiscard    = Color(0xFF0EA5E9)  // 红
-private val ColorDesign     = Color(0xFFEC4899)  // 粉
-private val ColorDev        = Color(0xFF1D4ED8)  // 蓝
-private val ColorVerity     = Color(0xFFF97316)  // 橙
-private val ColorResolved   = Color(0xFF059669)  // 绿
+private val ColorNew        = Color(0xFF6B7280)
+private val ColorEval       = Color(0xFF7C3AED)
+private val ColorPass       = Color(0xFF0EA5E9)
+private val ColorDiscard    = Color(0xFF0EA5E9)
+private val ColorDesign     = Color(0xFFEC4899)
+private val ColorDev        = Color(0xFF1D4ED8)
+private val ColorVerity     = Color(0xFFF97316)
+private val ColorResolved   = Color(0xFF059669)
 private val ConnectorColor  = Color(0xFFD1D5DB)
 
-// ── 数据结构 ──────────────────────────────────────────
 private data class CircleNode(
     val label: String,
     val activeColor: Color,
     val active: Boolean,
 )
 
-// ── 主入口 ────────────────────────────────────────────
 @Composable
 private fun IssueFlowChart(issue: GithubIssueResponse) {
     val ids = issue.labels.map { it.id }.toSet()
@@ -348,32 +345,29 @@ private fun IssueFlowChart(issue: GithubIssueResponse) {
         modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
         contentAlignment = Alignment.Center
     ) {
-        // ── 动态计算尺寸 ──────────────────────────────
-        // totalWidth = diameter * 7 + hSpacing * 6
-        // 令 hSpacing = diameter * 0.4（间距是直径的40%），解方程：
-        // availableWidth = d * 7 + d * 0.4 * 6 = d * 9.4
-        val availableWidth = maxWidth - 32.dp   // 留左右各16dp边距
-        val diameter  = availableWidth / (nodeCount + (nodeCount - 1) * 0.4f)
-        val radius    = diameter / 2
-        val hSpacing  = diameter * 0.4f
+        // 动态计算尺寸
+        // 留左右各16dp边距
+        val availableWidth = maxWidth - 32.dp
+        val diameter = availableWidth / (nodeCount + (nodeCount - 1) * 0.4f)
+        val radius = diameter / 2
+        val hSpacing = diameter * 0.4f
 
-        val maxMainChars  = mainNodes.maxOf { it.label.length }
-        val mainLabelH    = charH * maxMainChars
+        val maxMainChars = mainNodes.maxOf { it.label.length }
+        val mainLabelH = charH * maxMainChars
         val discardLabelH = charH   // 横排只占一行高度
-        val totalHeight   = mainLabelH + labelGap + diameter +
-                branchGap + discardLabelH + labelGap + diameter
+        val totalHeight = mainLabelH + labelGap + diameter + branchGap + discardLabelH + labelGap + diameter
 
         Canvas(
             modifier = Modifier.width(availableWidth).height(totalHeight)
         ) {
-            val r    = radius.toPx()
+            val r = radius.toPx()
             val step = diameter.toPx() + hSpacing.toPx()
-            val lH   = mainLabelH.toPx()
-            val lG   = labelGap.toPx()
-            val bG   = branchGap.toPx()
-            val dlH  = discardLabelH.toPx()
+            val lH = mainLabelH.toPx()
+            val lG = labelGap.toPx()
+            val bG = branchGap.toPx()
+            val dlH = discardLabelH.toPx()
 
-            val mainCY   = lH + lG + r
+            val mainCY = lH + lG + r
             val branchCY = mainCY + r + bG + dlH + lG + r
 
             fun cx(i: Int) = r + i * step
@@ -416,13 +410,13 @@ private fun IssueFlowChart(issue: GithubIssueResponse) {
     }
 }
 
-// ── 单圆节点（圆 + 上方文字） ─────────────────────────
+// 单圆节点（圆 + 上方文字）
 @Composable
 private fun CircleNodeItem(
     node: CircleNode,
     radius: Dp,
     labelGap: Dp,
-    vertical: Boolean = true,   // true=竖排，false=横排
+    vertical: Boolean = true
 ) {
     val circleColor by animateColorAsState(
         if (node.active) node.activeColor else ColorInactive,
@@ -470,7 +464,6 @@ private fun CircleNodeItem(
     }
 }
 
-// ── 工具函数：带箭头的水平线 ──────────────────────────
 private fun DrawScope.drawArrowLine(
     from: Offset,
     to: Offset,
@@ -489,7 +482,6 @@ private fun DrawScope.drawArrowLine(
     drawPath(path, color)
 }
 
-// ── 工具函数：L 形分叉线（垂直 → 水平 带箭头）────────
 private fun DrawScope.drawForkLine(
     forkX: Float,
     fromY: Float,

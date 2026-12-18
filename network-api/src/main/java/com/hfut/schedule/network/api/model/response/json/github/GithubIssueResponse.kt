@@ -54,7 +54,6 @@ enum class GithubIssueLabelDto(val id : Long, val status : String) {
     RESOLVED(10356457015,"发布")
 }
 
-
 data class GithubIssueUser(
     @SerializedName("login")
     val name : String,
@@ -62,5 +61,3 @@ data class GithubIssueUser(
     val photoUrl : String,
     val id : Long
 )
-
-// 帮我设计一个compose流程图UI，利用github issues模拟一个事务系统（评估那里分叉就行），直接画好图，遍历列表然后点亮存在的点就行，不需要考虑那么复杂

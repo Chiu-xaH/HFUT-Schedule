@@ -239,7 +239,7 @@ public class VectorDrawableCreator {
             short valueType,
             int valueData
     ) {
-        bb.putInt(9); // android namespace
+        bb.putInt(9);
         bb.putInt(name);
         bb.putInt(rawValue);
         bb.putShort((short) 8);
