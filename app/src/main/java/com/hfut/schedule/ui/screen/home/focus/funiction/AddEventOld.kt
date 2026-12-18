@@ -433,10 +433,10 @@ private fun AddEventUIOld(
                         if(time.first == time.second) {
                             time.first
                         } else {
-                            time.first + " ~ " + time.second
+                            time.first + "~" + time.second
                         }
             } else {
-                "${date.first.substringAfter("-") + " " + time.first} ~ ${date.second.substringAfter("-") + " " + time.second}"
+                "${date.first.substringAfter("-") + " " + time.first}~${date.second.substringAfter("-") + " " + time.second}"
             }
         } else {
             date.second.substringAfter("-") + " " + time.second + " 截止"

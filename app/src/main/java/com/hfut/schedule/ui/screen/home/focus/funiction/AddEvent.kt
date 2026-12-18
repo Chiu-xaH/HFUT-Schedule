@@ -165,6 +165,7 @@ import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.isNotEmptyAndBlank
 import com.xah.common.logic.util.isNotNullAndEmptyAndBlank
+import com.xah.common.logic.util.isNullOrEmptyOrBlank
 import com.xah.common.ui.component.status.CustomSingleChoiceRow
 import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.component.text.BottomTip
@@ -190,6 +191,34 @@ import java.time.ZoneId
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 
+/**
+ * 重复
+ *
+ * 永不、每天、周一到周五、每月、每周、每年、自定义
+ *
+ * 自定义频率：
+ * 天（每隔1、2、3..∞天提醒） 事件将每隔X天重复，直到YYYY-MM-DD
+ * 周（每隔1、2、3...∞周提醒，以多选形式周几提醒） 事件将每隔X周的周X、周Y重复，直到YYYY-MM-DD
+ * 月（每隔1、2、3...∞月提醒，以多选形式几日提醒） 事件将每隔X月的X日、Y日重复，直到YYYY-MM-DD
+ *
+ * 结束重复：次数，直到YYYY-MM-DD
+ */
+
+/**
+ * 废除”选择日期范围“，改为”选择日期“，支持多选日期
+ */
+
+/** 删除方案
+ * 单独一个表存有关联的日程id们，批量创建时创建关联，等删除时就可以实现批量删除or单个删除
+ * 设计此表时需要把重复功能的相关字段预留，或者不预留？
+ */
+
+/**
+ * 日程克隆
+ * 纯安卓端实现即可
+ */
+
+@Deprecated("使用AddEventDestination代替")
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -304,63 +333,6 @@ fun AddEventScreen(
                     EMPTY_STRING
                 },
         )
-        /*
-        if(searchedIds.size > 1) {
-            LittleDialog(
-                onDismissRequest = { showDialog = false },
-                onConfirmation = {
-                    if(eventId >= 0) {
-                        scope.launch {
-                            async { DataBaseManager.customEventDao.del(eventId) }.await()
-                            launch { showDialog = false }
-                            launch(Dispatchers.Main) {
-                                navController.pop()
-                            }
-                        }
-                    } else {
-                        showToast("id错误")
-                    }
-                },
-                onConfirmation2 = {
-                    searchedIds.forEach { id ->
-                        if(id >= 0) {
-                            scope.launch {
-                                async { DataBaseManager.customEventDao.del(id) }.await()
-                                launch { showDialog = false }
-                                launch(Dispatchers.Main) {
-                                    navController.pop()
-                                }
-                            }
-                        } else {
-                            showToast("id错误")
-                        }
-                    }
-                    showDialog = false
-                },
-                conformText = "仅本日程",
-                conformText2 = "所有关联日程(${searchedIds.size}个)",
-                dialogText = "要删除日程吗",
-            )
-        } else {
-            LittleDialog(
-                onDismissRequest = { showDialog = false },
-                onConfirmation = {
-                    if(eventId >= 0) {
-                        scope.launch {
-                            async { DataBaseManager.customEventDao.del(eventId) }.await()
-                            launch { showDialog = false }
-                            launch(Dispatchers.Main) {
-                                navController.pop()
-                            }
-                        }
-                    } else {
-                        showToast("id错误")
-                    }
-                },
-                dialogText = "要删除此日程吗",
-            )
-        }
-         */
     }
 
     Scaffold (
@@ -575,38 +547,27 @@ private fun SharedTransitionScope.SurfaceUI(
 ) {
     val jwt by DataStoreManager.supabaseJwt.collectAsState(initial = EMPTY_STRING)
     val refreshToken by DataStoreManager.supabaseRefreshToken.collectAsState(initial = EMPTY_STRING)
-
-//    var loading by remember { mutableStateOf(false) }
     val context = LocalContext.current
-
     val scope = rememberCoroutineScope()
     val enablePredictive by DataStoreManager.enablePredictive.collectAsState(initial = AppVersion.CAN_PREDICTIVE)
     var useBackHandler by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        if(useBackHandler == false) {
+        if(!useBackHandler) {
             delay(AppAnimationManager.ANIMATION_SPEED*1L)
             useBackHandler = true
         }
-//        launch {
-//            loading = true
-//            loginSupabaseWithCheck(jwt,refreshToken,vm,context)
-//            loading = false
-//        }
-//        //                            scope.launch {
-
-//                            }
     }
     val navController = LocalNavController.current
     var scale by remember { mutableFloatStateOf(1f) }
     if(useBackHandler && enablePredictive) {
-        PredictiveBackHandler() { progress: Flow<BackEventCompat> ->
+        PredictiveBackHandler { progress: Flow<BackEventCompat> ->
             try {
                 progress.collect { backEvent ->
                     scale = 1f - (0.075f * backEvent.progress)
                 }
                 scale = 0f
                 showChange(false)
-            } catch (e: CancellationException) {
+            } catch (_: CancellationException) {
                 scale = 1f
             }
         }
@@ -714,7 +675,7 @@ private fun generateRemark(
                     if(time.first == time.second) {
                         time.first
                     } else {
-                        time.first + " ~ " + time.second
+                        time.first + "~" + time.second
                     }
         } else {
             "${date.first.substringAfter("-") + " " + time.first} ~ ${date.second.substringAfter("-") + " " + time.second}"
@@ -818,7 +779,7 @@ private fun AddEventUI(
                     name = title,
                     dateTime = it,
                     type = if(isScheduleType) CustomEventType.SCHEDULE else CustomEventType.NET_COURSE,
-                    description = description.let { desp -> if(desp.isNotEmpty() && desp.isNotBlank()) desp else null },
+                    description = description.let { desc -> if(desc.isNotEmpty() && desc.isNotBlank()) desc else null },
                     timeDescription = remark,
                     applicableClasses = classList.sorted(),
                     url = null,
@@ -846,7 +807,7 @@ private fun AddEventUI(
                                                 title = title,
                                                 dateTime = it,
                                                 type = if(isScheduleType) CustomEventType.SCHEDULE else CustomEventType.NET_COURSE,
-                                                description = description.let { desp -> if(desp.isNotEmpty() && desp.isNotBlank()) desp else null },
+                                                description = description.let { desc -> if(desc.isNotEmpty() && desc.isNotBlank()) desc else null },
                                                 remark = remark,
                                                 supabaseId = getInsertedEventId(vm),
                                                 groupId = null
@@ -1167,18 +1128,16 @@ private fun AddEventUI(
                             )
                             BottomTextButtonGroup(
                                 listOf(
-//                            CardBottomButton("清空",isScheduleType && dates.isNotEmpty(), errorColor = true) {
-//                                dates.clear()
-//                            },
                                     CardBottomButton("选择日期") {
+                                        // 支持清空 长按或者在浮窗里有按钮
                                         thisShowSelectDateDialog = true
                                     },
                                     CardBottomButton("选择时间") {
                                         thisShowSelectTimeDialog = true
                                     },
-//                                CardBottomButton("复制", show = false) {
-//                                    showDevelopingToast()
-//                                },
+                                    CardBottomButton("复制", show = item.isNotEmpty()) {
+                                        timeParts.add(item.deepCopy())
+                                    },
                                     CardBottomButton("删除", errorColor = true, show = timeParts.size != 1) {
                                         timeParts.removeAt(index)
                                         item.eventId?.let {
@@ -1755,16 +1714,28 @@ private fun EventDatePickerDialog(
 }
 
 private data class TimePart(
-//    var description : String? = null,
     var remark : String? = null,
-//    var date : Pair<String,String> = Pair(EMPTY_STRING,EMPTY_STRING),
-//    var time : Pair<String,String> = Pair(EMPTY_STRING,EMPTY_STRING),
     val eventId : Int? = null,
     val supabaseId : Int? = null,
-//    val groupId : String? = null
 ) {
     var enabled by mutableStateOf(false)
     var description by mutableStateOf(EMPTY_STRING)
     var date by mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING))
     var time by mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING))
+
+    fun isEmpty() : Boolean {
+        return date.first == EMPTY_STRING && date.second == EMPTY_STRING && time.first == EMPTY_STRING && time.second == EMPTY_STRING && remark.isNullOrEmptyOrBlank()
+    }
+
+    fun isNotEmpty() = !isEmpty()
+
+    fun deepCopy() : TimePart {
+        val entity = TimePart()
+
+        entity.description = description
+        entity.date = date
+        entity.time = time
+
+        return entity
+    }
 }
