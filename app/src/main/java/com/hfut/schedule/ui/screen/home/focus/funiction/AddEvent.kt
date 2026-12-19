@@ -129,6 +129,7 @@ import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.container.largeCardColor
 import com.hfut.schedule.ui.component.dialog.DatePickerDialog
 import com.hfut.schedule.ui.component.dialog.DateRangePickerDialog
+import com.hfut.schedule.ui.component.dialog.DatesPickerDialog
 import com.hfut.schedule.ui.component.dialog.LittleDialog
 import com.hfut.schedule.ui.component.dialog.TimeRangePickerDialog
 import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
@@ -1047,8 +1048,7 @@ private fun AddEventUI(
                             EventDatePickerDialog(
                                 isScheduleType,
                                 onSelected = {
-                                    val d = (it as EventDatePickerSelectedResult.Date).date
-                                    item.date = Pair(d,d)
+                                    item.date = (it as EventDatePickerSelectedResult.Dates).dates
                                 }
                             ) {
                                 thisShowSelectDateDialog = false
@@ -1629,14 +1629,14 @@ private sealed class EventDatePickerSelectedResult {
     data class Range(
         val range : Pair<String, String>
     ) : EventDatePickerSelectedResult()
-/*
     data class Dates(
         val dates : List<String>
     ) : EventDatePickerSelectedResult()
- */
+    /*
     data class Date(
         val date : String
     ) : EventDatePickerSelectedResult()
+     */
 }
 
 @Deprecated("即将抛弃范围选取的交互，此函数将会被删除")
@@ -1685,13 +1685,6 @@ private fun EventDatePickerDialog(
     onDismiss: () -> Unit
 ) {
     if(isRangeOrSingle) {
-        DatePickerDialog(
-            onDismiss = onDismiss,
-            onConfirm = {
-                onSelected(EventDatePickerSelectedResult.Date(it))
-            }
-        )
-        /*
         DatesPickerDialog(
             initialDates = emptyList(),
             onDismiss = onDismiss,
@@ -1699,7 +1692,6 @@ private fun EventDatePickerDialog(
                 onSelected(EventDatePickerSelectedResult.Dates(it))
             }
         )
-         */
     } else {
         var startDate by remember { mutableStateOf<Long?>(null) }
         var startDateString by remember { mutableStateOf<String?>(null) }
@@ -1732,11 +1724,22 @@ private data class TimePart(
 ) {
     var enabled by mutableStateOf(false)
     var description by mutableStateOf(EMPTY_STRING)
-    var date by mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING))
+    var date by mutableStateOf<EventDatePickerSelectedResult?>(null)
     var time by mutableStateOf(Pair(EMPTY_STRING,EMPTY_STRING))
 
     fun isEmpty() : Boolean {
-        return date.first == EMPTY_STRING && date.second == EMPTY_STRING && time.first == EMPTY_STRING && time.second == EMPTY_STRING && remark.isNullOrEmptyOrBlank()
+        val dateIsEmpty = when(date) {
+            is EventDatePickerSelectedResult.Dates -> {
+                val d = (date as EventDatePickerSelectedResult.Dates).dates
+                d.isEmpty()
+            }
+            is EventDatePickerSelectedResult.Range -> {
+                val r = (date as EventDatePickerSelectedResult.Range).range
+                r.first == EMPTY_STRING && r.second == EMPTY_STRING
+            }
+            else -> true
+        }
+        return dateIsEmpty && time.first == EMPTY_STRING && time.second == EMPTY_STRING && remark.isNullOrEmptyOrBlank()
     }
 
     fun isNotEmpty() = !isEmpty()
