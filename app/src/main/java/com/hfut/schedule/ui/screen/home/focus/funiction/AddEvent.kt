@@ -191,7 +191,7 @@ import java.time.ZoneId
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 
-/**
+/** （四期将会实现）
  * 重复
  *
  * 永不、每天、周一到周五、每月、每周、每年、自定义
@@ -204,16 +204,16 @@ import kotlin.coroutines.cancellation.CancellationException
  * 结束重复：次数，直到YYYY-MM-DD
  */
 
-/**
+/**（二期已实现选择单个日期，多选将在三期实现）
  * 废除”选择日期范围“，改为”选择日期“，支持多选日期
  */
 
-/** 删除方案
+/** 删除方案（二期已实现）
  * 单独一个表存有关联的日程id们，批量创建时创建关联，等删除时就可以实现批量删除or单个删除
  * 设计此表时需要把重复功能的相关字段预留，或者不预留？
  */
 
-/**
+/** 一期已实现
  * 日程克隆
  * 纯安卓端实现即可
  */
@@ -989,7 +989,6 @@ private fun AddEventUI(
                 else
                     LoadingIcon()
             }
-
         }
 
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
@@ -1037,14 +1036,18 @@ private fun AddEventUI(
                             enabled = enabledList.all { it } && title.isNotEmptyAndBlank()
                         }
                     }
+                    val hasMultiPart = timeParts.size > 1
                     timeParts.forEachIndexed { index, item ->
                         val isCurrentPart = item.eventId == eventId
+                        val isNew = item.eventId == null
+                        val shouldMark = isCurrentPart && hasMultiPart
                         var thisShowSelectDateDialog by remember { mutableStateOf(false) }
                         var thisShowSelectTimeDialog by remember { mutableStateOf(false) }
 
                         if(thisShowSelectDateDialog)
                             EventDatePickerDialog(
                                 isScheduleType,
+                                selected = item.date.first,
                                 onSelected = {
                                     val d = (it as EventDatePickerSelectedResult.Date).date
                                     item.date = Pair(d,d)
@@ -1062,7 +1065,9 @@ private fun AddEventUI(
                             item.enabled = title.isNotEmptyAndBlank() && item.time.first.isNotEmpty() && item.time.second.isNotEmpty() && item.date.first.isNotEmpty() && item.date.second.isNotEmpty() && item.remark.isNotNullAndEmptyAndBlank()
                         }
 
-                        CustomCard(color = if(isCurrentPart) largeCardColor() else cardNormalColor()) {
+                        CustomCard(
+                            color = cardNormalColor()
+                        ) {
                             Column {
                                 var thisDisplaySelector by remember { mutableStateOf(false) }
                                 CustomTextField(
@@ -1124,7 +1129,20 @@ private fun AddEventUI(
                                         item.date.second.ifEmpty { "----" } +  (thisWeekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + thisTimeStr
                                     )
                                 },
-                                leadingContent = { Icon(painterResource(R.drawable.schedule),null) }
+                                leadingContent = {
+                                    Icon(
+                                        painterResource(
+                                            if(shouldMark) {
+                                                R.drawable.schedule_filled
+                                            } else if(isNew) {
+                                                R.drawable.more_time
+                                            } else {
+                                                R.drawable.schedule
+                                            }
+                                        ),
+                                        null,
+                                    )
+                                }
                             )
                             BottomTextButtonGroup(
                                 listOf(
@@ -1169,6 +1187,7 @@ private fun AddEventUI(
                 if(thisShowSelectDateDialog)
                     EventDatePickerDialog(
                         false,
+                        selected = timePart.date.second,
                         onSelected = {
                             timePart.date = (it as EventDatePickerSelectedResult.Range).range
                         }
@@ -1669,6 +1688,7 @@ private fun TemporaryEventDatePickerDialog(
 @Composable
 private fun EventDatePickerDialog(
     isRangeOrSingle : Boolean = false,
+    selected : String? = null,
     onSelected: (EventDatePickerSelectedResult) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -1677,7 +1697,8 @@ private fun EventDatePickerDialog(
             onDismiss = onDismiss,
             onConfirm = {
                 onSelected(EventDatePickerSelectedResult.Date(it))
-            }
+            },
+            selected = selected
         )
         /*
         DatesPickerDialog(

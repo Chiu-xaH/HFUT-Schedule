@@ -39,9 +39,12 @@ import com.hfut.schedule.ui.screen.home.calendar.common.dateToWeek
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.hfut.schedule.ui.screen.home.focus.funiction.parseTimeItem
 import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.logic.util.LogUtil
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import java.time.ZoneId
+import java.time.ZoneOffset
 
 
 /**
@@ -127,6 +130,7 @@ fun DateRangePickerDialog(
 fun DatePickerDialog(
     text : String = EMPTY_STRING,
     allowSelectPrevious : Boolean = true,
+    selected : String? = null,
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -181,6 +185,16 @@ fun DatePickerDialog(
                 launch { endDateString = if(endDate != null) DateTimeManager.simpleFormatter_YYYY_MM_DD.format(endDate) else null }
             }
         }
+        // 预设填充
+        LaunchedEffect(selected) {
+            try {
+                val selectedDateMillis = LocalDate.parse(selected).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+                datePickerState.selectedDateMillis = selectedDateMillis
+            } catch (e : Exception) {
+                LogUtil.error(e)
+            }
+        }
+
         DatePicker(
             state = datePickerState,
             title = {   },

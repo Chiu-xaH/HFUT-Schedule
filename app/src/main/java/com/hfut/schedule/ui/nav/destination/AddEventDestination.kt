@@ -1,20 +1,18 @@
 package com.hfut.schedule.ui.nav.destination
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
-import com.hfut.schedule.ui.screen.home.focus.funiction.AddEventScreen
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
+import com.hfut.schedule.ui.screen.home.focus.funiction.AddEventScreen
 import com.hfut.schedule.ui.screen.home.focus.funiction.AddEventScreenOld
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
-import com.xah.common.logic.util.LogUtil
-import com.xah.navigation.util.LocalNavDependencies
 import com.xah.common.ui.model.text.UiText
 import com.xah.common.ui.util.res
 import com.xah.common.ui.util.text
+import com.xah.navigation.util.LocalNavDependencies
 
 /**
  * 新建&编辑日程 后期应该分离，要不然字段混合在一起太乱了
