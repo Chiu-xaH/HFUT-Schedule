@@ -989,7 +989,6 @@ private fun AddEventUI(
                 else
                     LoadingIcon()
             }
-
         }
 
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
@@ -1037,8 +1036,10 @@ private fun AddEventUI(
                             enabled = enabledList.all { it } && title.isNotEmptyAndBlank()
                         }
                     }
+                    val hasMultiPart = timeParts.size > 1
                     timeParts.forEachIndexed { index, item ->
                         val isCurrentPart = item.eventId == eventId
+                        val shouldMark = isCurrentPart && hasMultiPart
                         var thisShowSelectDateDialog by remember { mutableStateOf(false) }
                         var thisShowSelectTimeDialog by remember { mutableStateOf(false) }
 
@@ -1062,7 +1063,7 @@ private fun AddEventUI(
                             item.enabled = title.isNotEmptyAndBlank() && item.time.first.isNotEmpty() && item.time.second.isNotEmpty() && item.date.first.isNotEmpty() && item.date.second.isNotEmpty() && item.remark.isNotNullAndEmptyAndBlank()
                         }
 
-                        CustomCard(color = if(isCurrentPart) largeCardColor() else cardNormalColor()) {
+                        CustomCard(color = if(shouldMark) largeCardColor() else cardNormalColor()) {
                             Column {
                                 var thisDisplaySelector by remember { mutableStateOf(false) }
                                 CustomTextField(
@@ -1124,7 +1125,18 @@ private fun AddEventUI(
                                         item.date.second.ifEmpty { "----" } +  (thisWeekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + thisTimeStr
                                     )
                                 },
-                                leadingContent = { Icon(painterResource(R.drawable.schedule),null) }
+                                leadingContent = {
+                                    Icon(
+                                        painterResource(
+                                            if(shouldMark) {
+                                                R.drawable.schedule_filled
+                                            } else {
+                                                R.drawable.schedule
+                                            }
+                                        ),
+                                        null,
+                                    )
+                                }
                             )
                             BottomTextButtonGroup(
                                 listOf(
