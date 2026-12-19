@@ -1,5 +1,6 @@
 package com.hfut.schedule.network.api.util
 
+import com.xah.common.logic.util.EMPTY_STRING
 import okhttp3.FormBody
 import okhttp3.Interceptor
 import okhttp3.Response
@@ -31,7 +32,7 @@ object HuiXinPayInterceptor : Interceptor {
         val plain = params.entries
             .filter { (key, value) -> key != "SIGN" && key != "SECRET_KEY" && value.isNotEmpty() }
             .sortedBy { it.key }
-            .joinToString("") { (key, value) -> "$key=$value&" } + "SECRET_KEY=$SECRET_KEY"
+            .joinToString(EMPTY_STRING) { (key, value) -> "$key=$value&" } + "SECRET_KEY=$SECRET_KEY"
 
         val signed = FormBody.Builder().apply {
             params.forEach { (key, value) -> add(key, value) }

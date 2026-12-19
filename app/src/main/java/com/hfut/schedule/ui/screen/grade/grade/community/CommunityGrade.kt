@@ -45,6 +45,7 @@ import com.hfut.schedule.ui.component.status.PrepareSearchIcon
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
+import com.xah.common.logic.util.EMPTY_STRING
 import kotlinx.coroutines.launch
 
 @Composable
@@ -83,7 +84,7 @@ fun GradeItemUI(vm : NetWorkViewModel, innerPadding : PaddingValues) {
     }
 
     val refreshNetwork : suspend () -> Unit = {
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.gradeFromCommunityResponse.clear()
             vm.getGrade(it,year.toString() + "-"+(year+1),(if(isUpTerm) 1 else 2).toString())
         }

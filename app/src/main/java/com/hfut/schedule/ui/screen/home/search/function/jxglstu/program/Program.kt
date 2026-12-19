@@ -71,6 +71,7 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.container.component.base.SharedContainer
 import com.xah.container.component.base.sharedContainer
 import com.sharednav.common.helper.NoneRoundShape
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -134,7 +135,7 @@ fun ProgramScreen(
     val hazeState = rememberHazeBlur()
     val titles = remember { listOf("完成情况","教学计划") }
     val pageState = rememberPagerState(
-        initialPage = if(prefs.getString("PROGRAM_COMPETITION","") != null) PAGE_COMPETITION else PAGE_PROGRAM
+        initialPage = if(prefs.getString("PROGRAM_COMPETITION",EMPTY_STRING) != null) PAGE_COMPETITION else PAGE_PROGRAM
     ) { titles.size }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val context = LocalContext.current

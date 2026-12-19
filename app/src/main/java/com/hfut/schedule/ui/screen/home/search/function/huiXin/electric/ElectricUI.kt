@@ -2,8 +2,6 @@ package com.hfut.schedule.ui.screen.home.search.function.huiXin.electric
 
 
 import android.annotation.SuppressLint
-import android.os.Handler
-import android.os.Looper
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandIn
@@ -64,6 +62,7 @@ import com.xah.common.logic.model.Campus
 import com.xah.common.logic.model.CampusRegion
 import com.hfut.schedule.logic.util.helper.getCampus
 import com.hfut.schedule.logic.util.helper.getCampusRegion
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinHefeiBuilding
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinFeeResponse
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinFeeType
@@ -210,11 +209,9 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                         IconButton(onClick = {
                                             if (payNumber.length < 3)
                                                 payNumber += items.toString()
-                                            else Toast.makeText(
-                                                MyApplication.context,
-                                                "最高999元",
-                                                Toast.LENGTH_SHORT
-                                            ).show()
+                                            else {
+                                                showToast("最高999元")
+                                            }
                                         }) { Text(text = items.toString()) }
                                     }
                                 }
@@ -226,11 +223,9 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                         IconButton(onClick = {
                                             if (payNumber.length < 3)
                                                 payNumber += num
-                                            else Toast.makeText(
-                                                MyApplication.context,
-                                                "最高999元",
-                                                Toast.LENGTH_SHORT
-                                            ).show()
+                                            else {
+                                                showToast("最高999元")
+                                            }
                                         }) { Text(text = num.toString()) }
                                     }
                                 }
@@ -343,7 +338,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                 vm.getFee(auth, HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE, room = data.roomNumber, building = data.buildingNumber)
             }.await()
             async {
-                Handler(Looper.getMainLooper()).post{
+                MainThreadHandler().post{
                     vm.hefeiElectric.observeForever { result ->
                         if (result?.contains("success") == true) {
                             try {
@@ -399,7 +394,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                         vm.getFee(auth, HuiXinFeeType.ELECTRIC_XUANCHENG, room = input)
                                     }.await()
                                     async {
-                                        Handler(Looper.getMainLooper()).post{
+                                        MainThreadHandler().post{
                                             vm.electricData.observeForever { result ->
                                                 if (result?.contains("success") == true) {
                                                     try {
@@ -480,7 +475,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                                 BuildingsNumber.toInt() in 1..5 -> showitem3 = true
                                             }
                                         }
-                                        else -> Toast.makeText(MyApplication.context,"请选择楼栋", Toast.LENGTH_SHORT).show()
+                                        else -> showToast("请选择楼栋")
                                     }
                                 }
 
@@ -519,11 +514,9 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                                         IconButton(onClick = {
                                                             if (RoomNumber.length < 3)
                                                                 RoomNumber += items.toString()
-                                                            else Toast.makeText(
-                                                                MyApplication.context,
-                                                                "三位数",
-                                                                Toast.LENGTH_SHORT
-                                                            ).show()
+                                                            else {
+                                                                showToast("三位数")
+                                                            }
                                                         }) { Text(text = items.toString()) }
                                                     }
                                                 }
@@ -535,7 +528,9 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                                         IconButton(onClick = {
                                                             if (RoomNumber.length < 3)
                                                                 RoomNumber += num
-                                                            else Toast.makeText(MyApplication.context, "三位数", Toast.LENGTH_SHORT).show()
+                                                            else {
+                                                                showToast("三位数")
+                                                            }
                                                         }) { Text(text = num.toString()) }
                                                     }
                                                 }
@@ -957,7 +952,7 @@ private fun numToChinese(num : Int) : String {
         5 -> "五"
         6 -> "六"
         7 -> "七"
-        else -> ""
+        else -> EMPTY_STRING
     }
 }
 

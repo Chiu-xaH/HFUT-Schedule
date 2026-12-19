@@ -56,6 +56,7 @@ import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager.TimeState.ONGOI
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager.formatterTime_HH_MM
 import com.hfut.schedule.logic.util.sys.datetime.isHoliday
 import com.hfut.schedule.logic.util.sys.datetime.isHolidayTomorrow
+import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.receiver.widget.util.WidgetCardListItem
 import com.hfut.schedule.receiver.widget.util.WidgetTheme
 import com.hfut.schedule.ui.screen.home.calendar.multi.CourseType
@@ -114,13 +115,13 @@ suspend fun hasFocusWidget(context : Context) : Int = withContext(Dispatchers.De
 
 val widgetPadding = 5.dp
 
-class RefreshWidgetAction() : ActionCallback {
+class RefreshWidgetAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
         withContext(Dispatchers.IO) {
             refreshFocusWidget(context)
         }
         withContext(Dispatchers.Main) {
-            Toast.makeText(context, "已刷新", Toast.LENGTH_SHORT).show()
+            showToast("已刷新",context)
         }
     }
 }

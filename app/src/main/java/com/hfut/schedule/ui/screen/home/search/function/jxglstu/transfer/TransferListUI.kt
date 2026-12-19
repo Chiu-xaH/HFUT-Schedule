@@ -526,7 +526,7 @@ private fun TransferUI(
                     )
                 }
                 Spacer(Modifier.height(5.dp))
-                prefs.getString("PHONENUM","")?.let {
+                prefs.getString("PHONENUM",EMPTY_STRING)?.let {
                     if(it.isNotEmpty()) {
                         CardListItem(
                             headlineContent = { Text(it) },

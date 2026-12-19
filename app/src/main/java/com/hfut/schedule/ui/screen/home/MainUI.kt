@@ -1261,7 +1261,7 @@ fun topBarText(num : BottomBarItems,context: Context) : String = when(num) {
                     5 -> "Fri."
                     6 -> "Sat."
                     0,7 -> "Sun."
-                    else -> ""
+                    else -> EMPTY_STRING
                 }
             }
         context.getString(R.string.focus_and_calendar_title, DateTimeManager.Date_MM_dd, DateTimeManager.currentWeek, chineseNumber)

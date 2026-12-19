@@ -20,7 +20,7 @@ enum class EventCampus  {
 }
 
 fun getMyTransfer(list : List<JxglstuTransferMajorMyApply>?, index : Int) : JxglstuTransferMajorData {
-    val n = JxglstuTransferMajorData(null,0,null, MultiLanguageBaseData(""), MultiLanguageBaseData(""),0,0)
+    val n = JxglstuTransferMajorData(null,0,null, MultiLanguageBaseData(EMPTY_STRING), MultiLanguageBaseData(EMPTY_STRING),0,0)
     return try {
         list?.get(index)?.changeMajorSubmit ?: n
     } catch (e : Exception) {

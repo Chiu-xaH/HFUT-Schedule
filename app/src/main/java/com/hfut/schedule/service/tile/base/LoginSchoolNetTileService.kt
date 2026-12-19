@@ -1,16 +1,16 @@
 package com.hfut.schedule.service.tile.base
 
 import android.Manifest
-import android.os.Handler
-import android.os.Looper
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.widget.Toast
 import androidx.annotation.RequiresPermission
 import com.xah.common.logic.model.CampusRegion
 import com.hfut.schedule.logic.network.repo.SchoolNetRepository
+import com.xah.common.logic.util.MainThreadHandler
 import com.xah.common.logic.state.UiStateHolder
 import com.hfut.schedule.logic.util.sys.AppNotificationManager
+import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.ui.component.network.onListenStateHolder
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
@@ -77,11 +77,7 @@ open class LoginSchoolNetTileService(private val campus : CampusRegion) : TileSe
         }
     }
 
-    private fun toast(text : String) {
-        Handler(Looper.getMainLooper()).post {
-            Toast.makeText(this,text, Toast.LENGTH_SHORT).show()
-        }
-    }
+    private fun toast(text : String) = showToast(text,this)
 
     @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     private fun sendNotice(text : String) = try {

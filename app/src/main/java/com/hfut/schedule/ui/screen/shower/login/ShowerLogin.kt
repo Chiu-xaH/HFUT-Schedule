@@ -1,7 +1,5 @@
 package com.hfut.schedule.ui.screen.shower.login
 
-import android.os.Handler
-import android.os.Looper
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,9 +38,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.network.api.model.response.json.guagua.GuaGuaLoginData
 import com.hfut.schedule.network.api.model.response.json.guagua.GuaGuaLoginResponse
-import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.saveString
 import com.hfut.schedule.logic.util.sys.JumpTransitionEffectWallpaper
@@ -67,7 +64,6 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.navigation.controller.NavigationController
 import com.xah.navigation.model.action.LaunchMode
 import com.xah.navigation.util.LocalNavController
-import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -130,7 +126,7 @@ fun ShowerLogin(vm : NetWorkViewModel) {
                         CoroutineScope(Job()).launch {
                             async { vm.getGuaGuaUserInfo() }.await()
                             launch {
-                                Handler(Looper.getMainLooper()).post {
+                                MainThreadHandler().post {
                                     vm.guaGuaUserInfo.observeForever { result ->
                                         if (result?.contains("成功") == true) {
                                             saveString("GuaGuaPersonInfo",result)

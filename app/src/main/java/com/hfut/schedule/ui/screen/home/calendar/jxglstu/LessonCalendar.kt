@@ -296,7 +296,7 @@ fun JxglstuCourseTableSearch(
 
                     val text =
                         "${item.periodRange.first}-${item.periodRange.second}节" +"\n" +
-                                (if(onDateChange == null) "(${lessonItem.code.substringAfter("--")}班)" else "")+ lessonItem.course.nameZh +
+                                (if(onDateChange == null) "(${lessonItem.code.substringAfter("--")}班)" else EMPTY_STRING)+ lessonItem.course.nameZh +
                                 (item.place?.let { "\n" + it } ?: EMPTY_STRING)
                     val bean = CardBean(i,text)
                     val weekday = item.weekday

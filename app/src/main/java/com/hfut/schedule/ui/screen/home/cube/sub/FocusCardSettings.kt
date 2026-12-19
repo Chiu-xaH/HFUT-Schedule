@@ -1,8 +1,6 @@
 package com.hfut.schedule.ui.screen.home.cube.sub
 
 import android.annotation.SuppressLint
-import android.os.Handler
-import android.os.Looper
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.clickable
@@ -14,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CornerSize
@@ -28,7 +25,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
@@ -39,7 +35,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -49,6 +44,7 @@ import com.hfut.schedule.logic.database.core.DataBaseManager
 import com.hfut.schedule.logic.database.util.insertSafely
 import com.hfut.schedule.logic.model.enumeration.FocusSchoolCardQuickButton
 import com.hfut.schedule.logic.util.helper.getCampusRegion
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.logic.util.parse.roundOffString
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
@@ -405,7 +401,7 @@ suspend fun getWebInfoFromHuiXin(vm: NetWorkViewModel) = withContext(Dispatchers
         )
     }.await()
     async {
-        Handler(Looper.getMainLooper()).post{
+        MainThreadHandler().post{
             vm.infoValue.observeForever { result ->
                 if(result != null && result.contains("success")&&!result.contains("账号不存在")) {
                     GlobalUiStateHolder.webValue.value = getWebInfo(vm)
@@ -429,7 +425,7 @@ suspend fun getElectricFromHuiXin(vm : NetWorkViewModel) = withContext(Dispatche
         }
         async { vm.getFee(auth, HuiXinFeeType.ELECTRIC_HEFEI_UNDERGRADUATE, room = bean.roomNumber, building = bean.buildingNumber) }.await()
         async {
-            Handler(Looper.getMainLooper()).post{
+            MainThreadHandler().post{
                 vm.hefeiElectric.observeForever { result ->
                     if (result?.contains("success") == true) {
                         try {
@@ -453,7 +449,7 @@ suspend fun getElectricFromHuiXin(vm : NetWorkViewModel) = withContext(Dispatche
         val input = "300$BuildingsNumber$RoomNumber$EndNumber"
         async { vm.getFee(auth, HuiXinFeeType.ELECTRIC_XUANCHENG, room = input) }.await()
         async {
-            Handler(Looper.getMainLooper()).post{
+            MainThreadHandler().post{
                 vm.electricData.observeForever { result ->
                     if (result?.contains("success") == true) {
                         try {
@@ -522,7 +518,7 @@ fun Special(
                 isTomorrow = false
                 showBottomSheet = true
             }) {
-            val d = targetDate?.substringAfter("-","")
+            val d = targetDate?.substringAfter("-",EMPTY_STRING)
             TransplantListItem(
                 leadingContent = { Icon(painter = painterResource(R.drawable.swap_vert) , contentDescription = EMPTY_STRING)},
                 headlineContent = { ScrollText(text = "上${ d ?: "--" }课程" ) },

@@ -55,7 +55,7 @@ import kotlinx.coroutines.launch
 
 fun getFriendsList() : List<CommunityFriend?> {
     return try {
-        val json = prefs.getString("feiends","")
+        val json = prefs.getString("feiends",EMPTY_STRING)
 
         val data = GsonInstance.fromJson(json,CommunityFriendResponse::class.java)
         if(data.success) {
@@ -70,7 +70,7 @@ fun getFriendsList() : List<CommunityFriend?> {
 }
 
 fun getFriendsCourse(studentId : String,vm : NetWorkViewModel) {
-    val CommuityTOKEN = prefs.getString("TOKEN","")
+    val CommuityTOKEN = prefs.getString("TOKEN",EMPTY_STRING)
     CommuityTOKEN?.let { vm.getCoursesFromCommunity(it,studentId) }
 }
 
@@ -133,7 +133,7 @@ fun AddCourseUI(vm: NetWorkViewModel) {
 @Composable
 fun FriendsSetting(vm : NetWorkViewModel) {
     val scope = rememberCoroutineScope()
-    val token = remember { prefs.getString("TOKEN","") }
+    val token = remember { prefs.getString("TOKEN",EMPTY_STRING) }
     val refreshNetwork : suspend () -> Unit = {
         token?.let {
             vm.openFriend(it)

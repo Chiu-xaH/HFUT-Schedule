@@ -2,6 +2,7 @@ package com.hfut.schedule.ui.screen.home.calendar.common
 
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.remove
 import kotlinx.coroutines.flow.first
@@ -19,7 +20,7 @@ fun numToChinese(num : Int) : String {
         5 -> "五"
         6 -> "六"
         0,7 -> "日"
-        else -> ""
+        else -> EMPTY_STRING
     }
 }
 

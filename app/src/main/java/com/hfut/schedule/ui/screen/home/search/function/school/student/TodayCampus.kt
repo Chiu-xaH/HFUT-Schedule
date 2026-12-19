@@ -172,12 +172,12 @@ fun StuAppsScreen(
     innerPadding : PaddingValues,
 ) {
     val refreshNetwork : suspend () -> Unit = {
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.stuAppsResponse.clear()
             vm.getStuApps(it)
         }
     }
-    val cookie = remember { prefs.getString("stu","") }
+    val cookie = remember { prefs.getString("stu",EMPTY_STRING) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val size = remember { 30.dp }

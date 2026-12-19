@@ -116,7 +116,7 @@ fun ZhiJianCourseTableUI(
     val table = remember { List(30) { mutableStateListOf<ZhiJianCourseTableDto>() } }
     val tableAll = remember { List(42) { mutableStateListOf<ZhiJianCourseTableDto>() } }
     val refreshNetwork = suspend m@ {
-        val token = prefs.getString("ZhiJian", "") ?: return@m
+        val token = prefs.getString("ZhiJian", EMPTY_STRING) ?: return@m
         val date = getMondayOfWeek(today).format(DateTimeManager.formatter_YYYY_MM_DD)
         vm.zhiJianCourseResp.clear()
         vm.getZhiJianCourses(studentId,date,token)

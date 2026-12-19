@@ -3,10 +3,9 @@ package com.hfut.schedule.logic.util.dev
 import android.content.Context
 import android.os.Build
 import android.os.Debug
-import android.os.Handler
-import android.os.Looper
 import android.os.Trace
 import android.util.Log
+import com.xah.common.logic.util.MainThreadHandler
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import java.text.SimpleDateFormat
@@ -24,7 +23,7 @@ class MethodTracer(private val appName: String = "MyMethodTracer") {
 
     private var isTracing = false
     private var autoStopRunnable: Runnable? = null
-    private val mainHandler = Handler(Looper.getMainLooper())
+    private val mainHandler = MainThreadHandler()
 
     /**
      * 开始采样
@@ -38,19 +37,19 @@ class MethodTracer(private val appName: String = "MyMethodTracer") {
         intervalUs: Int = 500
     ) {
         if (isTracing) {
-            Log.w(TAG, "Already tracing, skip.")
+            LogUtil.warn("Already tracing, skip.")
             return
         }
 
         isTracing = true
         Debug.startMethodTracingSampling(appName, bufferSize, intervalUs)
-        Log.i(TAG, "Tracing started. interval=${intervalUs}μs, buffer=${bufferSize / 1024 / 1024}MB")
+        LogUtil.info( "Tracing started. interval=${intervalUs}μs, buffer=${bufferSize / 1024 / 1024}MB")
 
         // 自动停止
         if (durationMs > 0) {
             autoStopRunnable = Runnable { stop() }
             mainHandler.postDelayed(autoStopRunnable!!, durationMs)
-            Log.i(TAG, "Auto-stop after ${durationMs}ms")
+            LogUtil.info( "Auto-stop after ${durationMs}ms")
         }
     }
 
@@ -64,11 +63,7 @@ class MethodTracer(private val appName: String = "MyMethodTracer") {
         autoStopRunnable?.let { mainHandler.removeCallbacks(it) }
         autoStopRunnable = null
 
-        Log.i(TAG, "Tracing stopped. File: /sdcard/Android/data/$appName/files/$appName.trace")
-    }
-
-    companion object {
-        private const val TAG = "MethodTracer"
+        LogUtil.info("Tracing stopped. File: /sdcard/Android/data/$appName/files/$appName.trace")
     }
 }
 
@@ -84,13 +79,11 @@ class MethodTracer(private val appName: String = "MyMethodTracer") {
  */
 object AppTracer {
 
-    private const val TAG = "AppTracer"
     private var isTracing = false
     private var traceFile: String = EMPTY_STRING
     private var autoStopRunnable: Runnable? = null
-    private val mainHandler = Handler(Looper.getMainLooper())
+    private val mainHandler = MainThreadHandler()
 
-    // ======================== 启动 / 停止 ========================
 
     /**
      * 开始录制 System Trace
@@ -98,7 +91,7 @@ object AppTracer {
      */
     fun start(context: Context, durationMs: Long = 10_000) {
         if (isTracing) {
-            Log.w(TAG, "Already tracing, skip.")
+            LogUtil.warn( "Already tracing, skip.")
             return
         }
 
@@ -111,18 +104,14 @@ object AppTracer {
         Trace.endSection()
 
         // 使用 Debug.startMethodTracingSampling 录制 Java 方法耗时
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            Debug.startMethodTracingSampling(
-                traceFile,
-                32 * 1024 * 1024,  // 32MB buffer
-                500                 // 500μs 采样间隔
-            )
-        } else {
-            Debug.startMethodTracing(traceFile, 32 * 1024 * 1024)
-        }
+        Debug.startMethodTracingSampling(
+            traceFile,
+            32 * 1024 * 1024,  // 32MB buffer
+            500                 // 500μs 采样间隔
+        )
 
         isTracing = true
-        Log.i(TAG, "Tracing started → $traceFile")
+        LogUtil.info( "Tracing started → $traceFile")
         Trace.beginSection("TracingStarted")
 
         if (durationMs > 0) {
@@ -137,20 +126,15 @@ object AppTracer {
 
         Trace.endSection() // 匹配 TracingStarted
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            Debug.stopMethodTracing()
-        } else {
-            Debug.stopMethodTracing()
-        }
+        Debug.stopMethodTracing()
 
         autoStopRunnable?.let { mainHandler.removeCallbacks(it) }
         autoStopRunnable = null
         isTracing = false
-        Log.i(TAG, "Tracing stopped. File: $traceFile")
-        Log.i(TAG, "Pull: adb pull /sdcard/Android/data/${getPackageName()}/files/$traceFile.trace")
+        LogUtil.info( "Tracing stopped. File: $traceFile")
+        LogUtil.info( "Pull: adb pull /sdcard/Android/data/${getPackageName()}/files/$traceFile.trace")
     }
 
-    // ======================== 埋点 API ========================
 
     /**
      * 标记一段代码的耗时（推荐用法）
@@ -179,7 +163,6 @@ object AppTracer {
         Trace.endSection()
     }
 
-    // ======================== 工具方法 ========================
 
     /** 获取 trace 文件路径（导出用） */
     fun getTraceFilePath(): String {
@@ -188,7 +171,7 @@ object AppTracer {
 
     /** 打印导出命令 */
     fun printPullCommand() {
-        Log.i(TAG, "adb pull ${getTraceFilePath()}")
+        LogUtil.info("adb pull ${getTraceFilePath()}")
     }
 
     private fun getPackageName(): String {

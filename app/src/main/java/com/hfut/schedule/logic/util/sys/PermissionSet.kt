@@ -6,12 +6,11 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Environment
-import android.os.Handler
-import android.os.Looper
 import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import com.xah.common.logic.util.MainThreadHandler
 import com.xah.common.logic.util.LogUtil
 
 object PermissionSet {
@@ -51,7 +50,7 @@ object PermissionSet {
 
     @JvmStatic
     fun checkAndRequestCalendarPermission(activity: Activity) {
-        Handler(Looper.getMainLooper()).post {
+        MainThreadHandler().post {
             if(
                 ContextCompat.checkSelfPermission(activity,
                     Manifest.permission.WRITE_CALENDAR) == PackageManager.PERMISSION_GRANTED &&
@@ -69,14 +68,14 @@ object PermissionSet {
     }
     @JvmStatic
     fun checkAndRequestCameraPermission(activity: Activity) {
-        Handler(Looper.getMainLooper()).post {
+        MainThreadHandler().post {
             if(ContextCompat.checkSelfPermission(activity,Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
                 ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.CAMERA),1)
         }
     }
     @JvmStatic
     fun checkAndRequestNotificationPermission(activity: Activity) {
-        Handler(Looper.getMainLooper()).post {
+        MainThreadHandler().post {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) { // Android 13需要通知权限
                 if (ContextCompat.checkSelfPermission(activity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                     ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)

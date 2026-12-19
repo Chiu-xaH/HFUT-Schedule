@@ -77,7 +77,7 @@ private val items = listOf(
 //                if (msg.contains("成功")) {
 //                    val cardAccount = bill.data.records[0].fromAccount
 //                    SharedPrefs.saveString("cardAccount", cardAccount)
-//                } else { Toast.makeText(MyApplication.context,msg, Toast.LENGTH_SHORT).show() }
+//                } else { showToast(msg) }
 //            }
 //            return data
 //        } else {

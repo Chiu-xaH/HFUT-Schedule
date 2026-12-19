@@ -96,7 +96,7 @@ import java.time.LocalDateTime
 @Composable
 fun ScheduleItem(listItem : GithubIoSchedule, isFuture: Boolean, activity : Activity) {
 
-    if(prefs.getString("my","")?.contains("Schedule") == true) {
+    if(prefs.getString("my",EMPTY_STRING)?.contains("Schedule") == true) {
         val startTime = listItem.startTime
         val endTime = listItem.endTime
 
@@ -182,7 +182,7 @@ fun NetCourseItem(listItem : GithubIoSchedule, isFuture: Boolean, activity: Acti
     val scope = rememberCoroutineScope()
 
     //仅接受showPublic为true
-    if(prefs.getString("my","")?.contains("Schedule") == true) {
+    if(prefs.getString("my",EMPTY_STRING)?.contains("Schedule") == true) {
             val startTime = listItem.startTime
             val endTime = listItem.endTime
 

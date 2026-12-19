@@ -48,6 +48,7 @@ import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
@@ -78,7 +79,7 @@ fun FailRateScreen(
     vm: NetWorkViewModel,
 ) {
     val hazeState = rememberHazeBlur()
-    var input by rememberSaveable { mutableStateOf( "") }
+    var input by rememberSaveable { mutableStateOf( EMPTY_STRING) }
     val uiState by vm.failRateData.state.collectAsState()
 
     LaunchedEffect(Unit) {
@@ -91,7 +92,7 @@ fun FailRateScreen(
 //    var firstUse by remember { mutableStateOf(true) }
     var page by rememberSaveable { mutableIntStateOf(1) }
     val refreshNetwork : suspend () -> Unit = {
-        SharedPrefs.prefs.getString("TOKEN","")?.let {
+        SharedPrefs.prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.failRateData.clear()
             vm.searchFailRate(it,input,page,null)
 //            firstUse = false
@@ -189,7 +190,7 @@ fun ApiToFailRate(
     val scope = rememberCoroutineScope()
     var page by remember { mutableIntStateOf(1) }
     val refreshNetwork : suspend () -> Unit = m@ {
-        SharedPrefs.prefs.getString("TOKEN","")?.let {
+        SharedPrefs.prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.failRateData.clear()
             vm.searchFailRate(it,input,page,lessonCode)
         }

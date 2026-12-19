@@ -5,6 +5,7 @@ import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.logic.util.parse.SemesterParser
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.isEmptyOrBlank
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -108,7 +109,7 @@ object LargeStringDataManager : LargeStringDataStore(CACHE_DIR_NAME, MyApplicati
                 }
                 launch {
                     // 删除
-                    DataStoreManager.saveCourseBook("")
+                    DataStoreManager.saveCourseBook(EMPTY_STRING)
                 }
             }
 //            launch {

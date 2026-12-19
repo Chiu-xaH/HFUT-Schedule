@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.logic.model.enumeration.Language
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.isEmptyOrBlank
 
@@ -36,7 +37,7 @@ object LanguageHelper {
                 setAppLanguage("en")        // 英文
             }
             Language.AUTO -> {
-                setAppLanguage("")          // 跟随系统
+                setAppLanguage(EMPTY_STRING)          // 跟随系统
             }
             Language.CHINESE_SIMPLY -> {
                 setAppLanguage("zh-CN")     // 简体中文

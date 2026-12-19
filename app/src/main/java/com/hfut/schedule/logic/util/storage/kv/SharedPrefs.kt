@@ -6,6 +6,7 @@ import android.preference.PreferenceManager
 import com.hfut.schedule.application.MyApplication
 import androidx.core.content.edit
 import com.hfut.schedule.logic.util.other.AppVersion
+import com.xah.common.logic.util.EMPTY_STRING
 
 //特别想彻底重构这里，当时键值乱飞，已经难以重构了
 /**
@@ -24,7 +25,7 @@ object SharedPrefs {
 
     @Deprecated("为KMP适配计划的开始做铺垫，即将去除")
     fun saveString(title : String, info : String?) {
-        if (saved.getString(title, "") != info) { saved.edit { putString(title, info) } }
+        if (saved.getString(title, EMPTY_STRING) != info) { saved.edit { putString(title, info) } }
     }
 //    @Deprecated("为KMP适配计划的开始做铺垫，即将去除")
 //    fun saveBoolean(title : String, default : Boolean, save : Boolean) {

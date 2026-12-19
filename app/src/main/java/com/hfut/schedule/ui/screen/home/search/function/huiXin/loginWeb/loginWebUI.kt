@@ -2,8 +2,6 @@ package com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb
 
 
 import android.annotation.SuppressLint
-import android.os.Handler
-import android.os.Looper
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -48,6 +45,7 @@ import androidx.compose.ui.window.Dialog
 import com.hfut.schedule.R
 import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.logic.util.helper.getCampusRegion
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.logic.util.network.state.reEmptyLiveDta
 import com.hfut.schedule.logic.util.parse.roundOffString
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
@@ -79,7 +77,6 @@ import com.xah.common.logic.model.CampusRegion
 import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
-import com.xah.common.logic.util.isNullOrEmptyOrBlank
 import com.xah.common.logic.util.safeDiv
 import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
@@ -166,7 +163,7 @@ fun LoginWebUI(vm : NetWorkViewModel) {
                 )
             }.await()
             async {
-                Handler(Looper.getMainLooper()).post {
+                MainThreadHandler().post {
                     vm.infoValue.observeForever { result ->
                         if (result != null)
                             if(result.contains("success")&&!result.contains("账号不存在")) {
@@ -242,11 +239,9 @@ fun LoginWebUI(vm : NetWorkViewModel) {
                                         IconButton(onClick = {
                                             if (payNumber.length < 3)
                                                 payNumber += items.toString()
-                                            else Toast.makeText(
-                                                MyApplication.context,
-                                                "最高999元",
-                                                Toast.LENGTH_SHORT
-                                            ).show()
+                                            else {
+                                                showToast("最高999元")
+                                            }
                                         }) { Text(text = items.toString()) }
                                     }
                                 }
@@ -258,7 +253,9 @@ fun LoginWebUI(vm : NetWorkViewModel) {
                                         IconButton(onClick = {
                                             if (payNumber.length < 3)
                                                 payNumber += num
-                                            else Toast.makeText(MyApplication.context, "最高999元", Toast.LENGTH_SHORT).show()
+                                            else {
+                                                showToast("最高999元")
+                                            }
                                         }) { Text(text = num.toString()) }
                                     }
                                 }

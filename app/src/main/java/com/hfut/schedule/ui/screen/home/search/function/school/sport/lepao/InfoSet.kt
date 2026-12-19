@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
 import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
+import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.text.BottomSheetTopBar
 import com.hfut.schedule.ui.style.color.textFiledTransplant
@@ -67,7 +68,7 @@ fun InfoSet() {
                             onClick = {
                                 // showBottomSheet_inputchanged
                                 SharedPrefs.saveString("Yuntoken",inputToken)
-                                Toast.makeText(MyApplication.context,"已保存",Toast.LENGTH_SHORT).show()
+                                showToast("已保存")
                             }
                         ) { Icon(painterResource(R.drawable.check), contentDescription = EMPTY_STRING) }
                     }

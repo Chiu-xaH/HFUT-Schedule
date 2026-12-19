@@ -50,6 +50,7 @@ import com.hfut.schedule.ui.style.special.rememberHazeBlur
 
 import com.hfut.schedule.ui.style.special.topBarBlur
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.BottomTip
 import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.common.ui.style.color.topBarTransplantColor
@@ -79,7 +80,7 @@ fun DormitoryScoreScreen(
             showToast("学期为空")
             return@m
         }
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.dormitoryScoreResp.clear()
             vm.getDormitoryScore(it,week, semester?.let { s -> SemesterParser.parseSemesterForDormitory(s)})
         }
@@ -97,7 +98,7 @@ fun DormitoryScoreScreen(
         if(dormitoryInfoUiState is NetworkUiState.Success) {
             return@m
         }
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.dormitoryFromCommunityResp.clear()
             vm.getDormitory(it)
             if(vm.dormitoryFromCommunityResp.state.first() is NetworkUiState.Success) {

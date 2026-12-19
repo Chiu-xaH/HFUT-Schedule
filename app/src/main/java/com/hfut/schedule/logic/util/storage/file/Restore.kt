@@ -7,6 +7,7 @@ import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.logic.util.sys.PermissionSet
 import com.hfut.schedule.logic.util.sys.showToast
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.logic.util.killAppUnSafely
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.BufferedOutputStream
@@ -17,6 +18,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import kotlin.system.exitProcess
 
 // 打包整个 dataDir到下载目录以"聚在工大备份_时间戳.zip"命名
 suspend fun backupData(
@@ -88,12 +90,6 @@ private fun zipDirectorySafe(
             zos.closeEntry()
         }
     }
-}
-
-// 直接调用后，内存内容直接丢失，例如KV存储不会写回到磁盘
-fun killAppUnSafely() {
-    android.os.Process.killProcess(android.os.Process.myPid())
-    kotlin.system.exitProcess(0)
 }
 
 // 恢复 传入文件，然后killApp

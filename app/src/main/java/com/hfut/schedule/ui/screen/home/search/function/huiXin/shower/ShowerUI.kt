@@ -1,8 +1,6 @@
 package com.hfut.schedule.ui.screen.home.search.function.huiXin.shower
 
 
-import android.os.Handler
-import android.os.Looper
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -54,6 +52,7 @@ import com.hfut.schedule.R
 import com.hfut.schedule.application.MyApplication
 import com.xah.common.logic.model.CampusRegion
 import com.hfut.schedule.logic.util.helper.getCampusRegion
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinFeeType
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinShowerFeeResponse
 import com.hfut.schedule.logic.util.network.state.reEmptyLiveDta
@@ -80,7 +79,6 @@ import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.logic.util.LogUtil
-import com.xah.common.logic.util.isNullOrEmptyOrBlank
 import com.xah.navigation.controller.NavigationController
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
@@ -118,7 +116,7 @@ fun getInGuaGua(vm: NetWorkViewModel,navController: NavigationController,onResul
         async { onResult(true) }.await()
         async { vm.getGuaGuaUserInfo() }.await()
         launch {
-            Handler(Looper.getMainLooper()).post {
+            MainThreadHandler().post {
                 vm.guaGuaUserInfo.observeForever(guaguaUserInfoObserver)
             }
         }
@@ -193,11 +191,9 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                         IconButton(onClick = {
                                             if (payNumber.length < 3)
                                                 payNumber += items.toString()
-                                            else Toast.makeText(
-                                                MyApplication.context,
-                                                "最高999元",
-                                                Toast.LENGTH_SHORT
-                                            ).show()
+                                            else {
+                                                showToast("最高999元")
+                                            }
                                         }) { Text(text = items.toString()) }
                                     }
                                 }
@@ -209,7 +205,9 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                         IconButton(onClick = {
                                             if (payNumber.length < 3)
                                                 payNumber += num
-                                            else Toast.makeText(MyApplication.context, "最高999元", Toast.LENGTH_SHORT).show()
+                                            else {
+                                                showToast("最高999元")
+                                            }
                                         }) { Text(text = num.toString()) }
                                     }
                                 }
@@ -269,7 +267,7 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                         CoroutineScope(Job()).launch {
                             async {
                                 showitem4 = false
-                                Handler(Looper.getMainLooper()).post{
+                                MainThreadHandler().post{
                                     vm.electricData.value = "{}"
                                 }
                                 saveString("PhoneNumber",phoneNumber )
@@ -281,7 +279,7 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                 vm.getFee(auth, HuiXinFeeType.SHOWER_XUANCHENG, phoneNumber = phoneNumber)
                             }.await()
                             async {
-                                Handler(Looper.getMainLooper()).post{
+                                MainThreadHandler().post{
                                     vm.showerData.observeForever { result ->
                                         if (result?.contains("success") == true) {
                                             showButton = true
@@ -400,11 +398,9 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                                             IconButton(onClick = {
                                                                 if (phoneNumber.length < 11)
                                                                     phoneNumber += items.toString()
-                                                                else Toast.makeText(
-                                                                    MyApplication.context,
-                                                                    "11位数",
-                                                                    Toast.LENGTH_SHORT
-                                                                ).show()
+                                                                else {
+                                                                    showToast("11位数")
+                                                                }
                                                             }) { Text(text = items.toString()) }
                                                         }
                                                     }
@@ -416,7 +412,9 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                                             IconButton(onClick = {
                                                                 if (phoneNumber.length < 11)
                                                                     phoneNumber += num
-                                                                else Toast.makeText(MyApplication.context, "11位数", Toast.LENGTH_SHORT).show()
+                                                                else {
+                                                                    showToast("11位数")
+                                                                }
                                                             }) { Text(text = num.toString()) }
                                                         }
                                                     }

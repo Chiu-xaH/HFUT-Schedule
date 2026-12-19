@@ -1,8 +1,6 @@
 package com.hfut.schedule.ui.screen.home.cube.sub
 
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -16,7 +14,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import com.hfut.schedule.R
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.logic.util.ocr.TesseractUtils
 import com.hfut.schedule.logic.util.ocr.TesseractUtils.isExistModule
 import com.hfut.schedule.logic.util.ocr.TesseractUtils.isModelInDownloadFolder
@@ -62,7 +60,7 @@ fun DownloadMLUI(innerPadding : PaddingValues) {
 
     var isExistModule by remember { mutableStateOf(TesseractUtils.isExistModule()) }
 
-    val handler = Handler(Looper.getMainLooper())
+    val handler = MainThreadHandler()
     var pro by remember { mutableFloatStateOf(0f) }
     var able by remember { mutableStateOf(true) }
     val runnable = object : Runnable {

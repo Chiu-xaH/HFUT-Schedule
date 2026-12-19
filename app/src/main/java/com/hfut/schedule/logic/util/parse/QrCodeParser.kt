@@ -9,7 +9,7 @@ data class WifiInfo(
     val type: String,   // WPA/WPA2/WEP/nopass
     val hidden: Boolean
 ) {
-    override fun toString() : String = "Wifi: ${ssid}\n密码: ${password ?: "无"}" + if(hidden) "\n隐藏连接" else ""
+    override fun toString() : String = "Wifi: ${ssid}\n密码: ${password ?: "无"}" + if(hidden) "\n隐藏连接" else EMPTY_STRING
 }
 
 fun isWifiContent(content: String) : Boolean = content.startsWith("WIFI:")

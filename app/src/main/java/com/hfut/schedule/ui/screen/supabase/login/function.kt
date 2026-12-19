@@ -1,14 +1,12 @@
 package com.hfut.schedule.ui.screen.supabase.login
 
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
 import com.hfut.schedule.application.MyApplication
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.saveString
 import com.hfut.schedule.logic.util.sys.JumpTransitionEffectWallpaper
 import com.hfut.schedule.logic.util.sys.showToast
-import com.hfut.schedule.ui.nav.destination.GuaGuaDestination
 import com.hfut.schedule.ui.nav.destination.SupabaseDestination
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
@@ -53,9 +51,8 @@ suspend fun loginSupabaseWithPassword(password : String, vm: NetWorkViewModel, n
 
 }
 
-suspend fun regSupabase(password : String, vm: NetWorkViewModel, onResult : (Boolean) -> Unit) = withContext(
-    Dispatchers.IO) {
-    Handler(Looper.getMainLooper()).post {
+suspend fun regSupabase(password : String, vm: NetWorkViewModel, onResult : (Boolean) -> Unit) = withContext(Dispatchers.IO) {
+    MainThreadHandler().post {
         vm.supabaseRegResp.observeForever { result ->
             result?.let {
                 onResult(false)

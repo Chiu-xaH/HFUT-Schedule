@@ -793,7 +793,7 @@ private fun AddEventUI(
                 launch { vm.supabaseAdd(jwt, entity) }
             }
 
-            Handler(Looper.getMainLooper()).post {
+            getMainThreadHandler().post {
                 vm.supabaseAddResp.observeForever { result ->
                     if (result != null) {
                         if(result.first) {

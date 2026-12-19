@@ -2,8 +2,6 @@ package com.hfut.schedule.ui.theme.animate
 
 import android.graphics.Bitmap
 import android.graphics.Rect as AndroidRect
-import android.os.Handler
-import android.os.Looper
 import android.view.PixelCopy
 import android.view.Window
 import androidx.activity.compose.LocalActivity
@@ -37,6 +35,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.math.roundToInt
 import androidx.core.graphics.createBitmap
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.ui.theme.Typography
 
 /** 切换颜色瞬间进行截图，然后对截图进行透明度从1f到0f过度，实现切换动画
@@ -160,7 +159,7 @@ private suspend fun captureWindowRegion(window: Window, region: Rect): Bitmap? {
         region.bottom.roundToInt()
     )
     val bitmap = createBitmap(width, height)
-    val handler = Handler(Looper.getMainLooper())
+    val handler = MainThreadHandler()
 
     return suspendCancellableCoroutine { continuation ->
         val listener = PixelCopy.OnPixelCopyFinishedListener { result ->

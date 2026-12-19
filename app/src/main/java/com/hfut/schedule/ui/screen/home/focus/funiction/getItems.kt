@@ -1,9 +1,8 @@
 package com.hfut.schedule.ui.screen.home.focus.funiction
 
-import android.os.Handler
-import android.os.Looper
 import com.hfut.schedule.network.api.model.response.json.huixin.HuiXinCardResponse
 import com.hfut.schedule.logic.model.dto.HuiXinCardInfoDto
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.logic.util.parse.roundOffString
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.network.core.GsonInstance
@@ -22,7 +21,7 @@ suspend fun initCardNetwork(vm : NetWorkViewModel) = withContext(Dispatchers.IO)
     val auth = getHuiXinAuth() ?: return@withContext
     async { vm.getHuiXinCardInfo(auth) }.await()
     launch {
-        Handler(Looper.getMainLooper()).post {
+        MainThreadHandler().post {
             vm.huiXinCardInfoResponse.observeForever { result ->
                 if (result != null && result.contains("操作成功")) {
                     try {

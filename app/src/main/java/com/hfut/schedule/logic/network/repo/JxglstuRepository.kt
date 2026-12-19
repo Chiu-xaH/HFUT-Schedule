@@ -624,7 +624,7 @@ object JxglstuRepository : JxglstuRepositoryInf {
         val jsonObject = JsonObject().apply {
             add("lessonIds", lessonIdsArray)//课程ID
             addProperty("studentId", sId)//学生ID
-            addProperty("weekIndex", "")
+            addProperty("weekIndex", EMPTY_STRING)
         }
         launchRequestState(
             holder = datumData,

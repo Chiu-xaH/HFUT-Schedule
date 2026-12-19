@@ -257,7 +257,7 @@ private fun AppointmentSeatsScreen(
         if(skip && uiState is NetworkUiState.Success) {
             return@m
         }
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.communitySeatsAppointmentResp.clear()
             vm.getCommunitySeatsAppointment(it,page)
         }
@@ -371,7 +371,7 @@ private fun AppointmentPlacesScreen(
         if(skip && uiState is NetworkUiState.Success) {
             return@m
         }
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.communityPlacesAppointmentResp.clear()
             vm.getCommunityPlacesAppointment(it,date,page)
         }

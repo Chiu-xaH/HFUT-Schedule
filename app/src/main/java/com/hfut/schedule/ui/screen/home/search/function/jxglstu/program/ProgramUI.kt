@@ -217,7 +217,7 @@ fun ProgramCompetitionScreenMini(vm: NetWorkViewModel,ifSaved: Boolean,innerPadd
         } else {
             value = try {
                 val listType = object : TypeToken<List<JxglstuProgramSimpleCompletionResponse>>() {}.type
-                val data : List<JxglstuProgramSimpleCompletionResponse> = GsonInstance.fromJson(prefs.getString("PROGRAM_COMPETITION",""), listType)
+                val data : List<JxglstuProgramSimpleCompletionResponse> = GsonInstance.fromJson(prefs.getString("PROGRAM_COMPETITION",EMPTY_STRING), listType)
                 data[0]
             } catch (e : Exception) {
                 LogUtil.error(e)

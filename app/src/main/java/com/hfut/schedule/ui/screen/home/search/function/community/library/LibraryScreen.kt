@@ -373,7 +373,7 @@ private fun SearchScreenCommunity(
 private fun DetailBookUI(vm: NetWorkViewModel, callNo : String) {
     val uiState by vm.bookPositionData.state.collectAsState()
     val refreshNetwork: suspend () -> Unit = {
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.bookPositionData.clear()
             vm.getBookPosition(it,callNo)
         }
@@ -431,7 +431,7 @@ fun LibraryMineUI(
         if(skip && uiState is NetworkUiState.Success) {
             return@m
         }
-        val token = prefs.getString(LIBRARY_TOKEN,"")
+        val token = prefs.getString(LIBRARY_TOKEN,EMPTY_STRING)
         token?.let {
             vm.libraryStatusResp.clear()
             vm.getLibraryStatus(it)

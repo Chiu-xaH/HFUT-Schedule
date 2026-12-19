@@ -4,8 +4,6 @@ package com.hfut.schedule.ui.screen.login
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.RequiresApi
@@ -44,7 +42,6 @@ import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBarDefaults
@@ -72,6 +69,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.hfut.schedule.R
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.network.core.StatusCode
 import com.hfut.schedule.network.api.util.CryptoUtil
 import com.hfut.schedule.logic.util.network.state.CONNECTION_ERROR_CODE
@@ -119,7 +117,6 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.common.logic.util.LogUtil
 import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -165,7 +162,7 @@ private fun loginClick(
         }.await()
         async { onLoad(true) }.await()
         async {
-            Handler(Looper.getMainLooper()).post{
+            MainThreadHandler().post{
                 vm.code.observeForever { result ->
                     if(result != null) {
                         scope.launch {
@@ -836,7 +833,7 @@ private fun TwoTextField(
         ) {
             Button(
                 onClick = {
-                    val cookie = prefs.getString("LOGIN_FLAVORING", "")
+                    val cookie = prefs.getString("LOGIN_FLAVORING", EMPTY_STRING)
                     if (cookie != null) {
                         loginClick(context,vm,username,inputAES,inputCode, onLoad = { loading = it }, onResult = { status = it}, scope)
                     }
@@ -899,7 +896,7 @@ fun  CheckExistUI(
 
     }
     val scope = rememberCoroutineScope()
-    var input by remember { mutableStateOf(prefs.getString("Username","")?:"") }
+    var input by remember { mutableStateOf(prefs.getString("Username",EMPTY_STRING)?:EMPTY_STRING) }
     TransplantListItem(
         headlineContent = { Text("账号查询") },
         supportingContent = { Text("验证账号是否因离校被删除或新生未录入") },

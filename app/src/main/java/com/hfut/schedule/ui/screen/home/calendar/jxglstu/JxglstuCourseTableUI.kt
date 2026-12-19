@@ -62,6 +62,7 @@ import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.Backdrop
 import com.xah.common.logic.state.NetworkUiState
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
@@ -229,7 +230,7 @@ fun JxglstuCourseTableUI(
 
     if(refreshLogin) {
         val casCookies = GlobalUiStateHolder.casCookies
-        val tgcCookie = prefs.getString("TGC", "")
+        val tgcCookie = prefs.getString("TGC", EMPTY_STRING)
 
        LaunchedEffect(Unit) {
            // 如果已经加载过 跳过
@@ -255,7 +256,7 @@ fun JxglstuCourseTableUI(
                        if(useWebVpn) {
                            return@community
                        }
-                       val communityAuth = prefs.getString("TOKEN", "")
+                       val communityAuth = prefs.getString("TOKEN", EMPTY_STRING)
                        if(communityAuth.isNullOrEmpty()) {
                            loginCommunity(cookies,vm)
                        } else {
@@ -297,7 +298,7 @@ fun JxglstuCourseTableUI(
                        if(useWebVpn) {
                            return@one
                        }
-                       val token = prefs.getString("bearer","")
+                       val token = prefs.getString("bearer",EMPTY_STRING)
                        if(token.isNullOrEmpty()) {
                            loginOne(cookies,vm)
                        } else {
@@ -316,7 +317,7 @@ fun JxglstuCourseTableUI(
                        if(useWebVpn) {
                            return@stu
                        }
-                       val auth = prefs.getString("stu", "")
+                       val auth = prefs.getString("stu", EMPTY_STRING)
                        if(auth.isNullOrEmpty()) {
                            vm.goToStu(cookies)
                        } else {
@@ -337,7 +338,7 @@ fun JxglstuCourseTableUI(
                        if(useWebVpn) {
                            return@library
                        }
-                       val auth = prefs.getString(LIBRARY_TOKEN, "")
+                       val auth = prefs.getString(LIBRARY_TOKEN, EMPTY_STRING)
                        if(auth.isNullOrEmpty()) {
                            vm.gotoLibrary(cookies)
                        } else {
@@ -358,7 +359,7 @@ fun JxglstuCourseTableUI(
                        if(useWebVpn) {
                            return@zhiJian
                        }
-                       val auth = prefs.getString("ZhiJian", "")
+                       val auth = prefs.getString("ZhiJian", EMPTY_STRING)
                        if(auth.isNullOrEmpty()) {
                            vm.gotoZhiJian(cookies)
                        } else {
@@ -378,7 +379,7 @@ fun JxglstuCourseTableUI(
                        if(useWebVpn) {
                            return@pe
                        }
-                       val auth = prefs.getString("PE", "")
+                       val auth = prefs.getString("PE", EMPTY_STRING)
                        if(auth.isNullOrEmpty()) {
                            vm.goToPe(cookies)
                        } else {
@@ -398,7 +399,7 @@ fun JxglstuCourseTableUI(
                        if(useWebVpn) {
                            return@second
                        }
-                       val auth = prefs.getString(SharedPrefs.SECOND_CLASS_TOKEN, "")
+                       val auth = prefs.getString(SharedPrefs.SECOND_CLASS_TOKEN, EMPTY_STRING)
                        if(auth.isNullOrEmpty()) {
                            vm.gotoSecondClass(cookies)
                        } else {

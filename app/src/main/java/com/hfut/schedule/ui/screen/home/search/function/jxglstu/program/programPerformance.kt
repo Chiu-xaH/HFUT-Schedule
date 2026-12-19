@@ -724,7 +724,7 @@ fun ProgramInfoItem(item : JxglstuProgramCompetitionCourse) {
                     Text(
                         text =
                         "均分 ${item.score} 绩点 ${item.gp} " +
-                                if (item.rank != null) "等级 ${item.rank}" else ""
+                                if (item.rank != null) "等级 ${item.rank}" else EMPTY_STRING
                     )
                 },
                 overlineContent = { Text(text = "成绩") },

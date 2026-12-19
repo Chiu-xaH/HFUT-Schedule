@@ -56,6 +56,7 @@ import com.hfut.schedule.ui.style.special.rememberHazeBlur
 
 import com.hfut.schedule.ui.style.special.topBarBlur
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.BottomTip
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
@@ -124,7 +125,7 @@ private fun BorrowUI(
         if(uiState is NetworkUiState.Success) {
             return@m
         }
-        val token = prefs.getString(LIBRARY_TOKEN,"") ?: return@m
+        val token = prefs.getString(LIBRARY_TOKEN,EMPTY_STRING) ?: return@m
         val pageSize = (vm.libraryStatusResp.state.value as? NetworkUiState.Success)?.data?.borrowCount
         vm.libraryBorrowedResp.clear()
         vm.getBorrowed(token,1,null,pageSize ?: Constant.DEFAULT_PAGE_SIZE)

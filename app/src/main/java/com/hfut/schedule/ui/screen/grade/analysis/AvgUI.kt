@@ -35,6 +35,7 @@ import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
+import com.xah.common.logic.util.EMPTY_STRING
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
@@ -69,7 +70,7 @@ fun GradeCountUI(vm : NetWorkViewModel, innerPadding : PaddingValues) {
 @Composable
 fun AvgGrade(vm: NetWorkViewModel) {
     val refreshNetwork : suspend () -> Unit = {
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.avgData.clear()
             vm.getAvgGrade(it)
         }
@@ -141,7 +142,7 @@ fun AllGrade(vm: NetWorkViewModel) {
     val chineseList = remember { listOf("大一上","大一下","大二上","大二下","大三上","大三下","大四上","大四下") }
 
     val refreshNetwork : suspend () -> Unit = {
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.allAvgData.clear()
             vm.getAllAvgGrade(it)
         }

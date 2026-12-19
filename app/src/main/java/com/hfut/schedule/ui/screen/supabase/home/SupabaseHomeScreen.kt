@@ -1,8 +1,6 @@
 package com.hfut.schedule.ui.screen.supabase.home
 
 import android.annotation.SuppressLint
-import android.os.Handler
-import android.os.Looper
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -55,6 +53,7 @@ import com.hfut.schedule.logic.database.entity.CustomEventDTO
 import com.hfut.schedule.logic.database.entity.CustomEventType
 import com.hfut.schedule.logic.database.util.CustomEventMapper
 import com.hfut.schedule.logic.model.enumeration.SortType
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.logic.util.network.state.reEmptyLiveDta
 import com.hfut.schedule.logic.util.network.toStr
 import com.hfut.schedule.logic.util.network.toTimestampWithOutT
@@ -106,7 +105,7 @@ fun SupabaseHomeScreen(vm: NetWorkViewModel, sortType: SortType, sortReversed : 
             reEmptyLiveDta(vm.supabaseGetEventsResp)
             vm.supabaseGetEvents()
         }
-        Handler(Looper.getMainLooper()).post {
+        MainThreadHandler().post {
             vm.supabaseGetEventsResp.observeForever { result ->
                 if (result != null) {
                     refreshing = false

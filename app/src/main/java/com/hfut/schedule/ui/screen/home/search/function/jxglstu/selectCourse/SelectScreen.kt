@@ -1,7 +1,5 @@
 package com.hfut.schedule.ui.screen.home.search.function.jxglstu.selectCourse
 
-import android.os.Handler
-import android.os.Looper
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.expandVertically
@@ -70,14 +68,13 @@ import androidx.compose.ui.zIndex
 import com.google.gson.reflect.TypeToken
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.model.enumeration.SelectType
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.network.api.model.response.json.jxglstu.select.JxglstuSelectCourseDetailResponse
-import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.ClipBoardHelper
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.network.core.GsonInstance
-import com.hfut.schedule.network.core.StatusCode
 import com.hfut.schedule.ui.component.button.BUTTON_END_PADDING
 import com.hfut.schedule.ui.component.button.BUTTON_PADDING
 import com.hfut.schedule.ui.component.button.LiquidButton
@@ -128,7 +125,6 @@ import com.xah.container.component.base.sharedContainer
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
@@ -640,7 +636,7 @@ private fun SelectCourseInfo(vm: NetWorkViewModel,courseId : Int, search : Strin
                 async { stdCount = "0" }.await()
                 async { vm.getSCount(cookie!!,lists.id) }.await()
                 async {
-                    Handler(Looper.getMainLooper()).post{
+                    MainThreadHandler().post{
                         vm.stdCountData.observeForever { result ->
                             if (result != null) {
                                 if (result.contains(lists.id.toString())) {

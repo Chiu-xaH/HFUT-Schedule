@@ -19,6 +19,7 @@ import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.ui.component.network.UrlImage
 import com.hfut.schedule.ui.component.screen.pager.CustomTabRow
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.RowHorizontal
 
@@ -36,7 +37,7 @@ fun SchoolMapScreen(vm : NetWorkViewModel) {
         }
     )
     val refreshNetwork : suspend () -> Unit = {
-        prefs.getString("TOKEN","")?.let {
+        prefs.getString("TOKEN",EMPTY_STRING)?.let {
             vm.mapsResponse.clear()
             vm.getMaps(it)
         }

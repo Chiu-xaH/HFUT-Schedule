@@ -261,7 +261,7 @@ fun Modifier.normalTopAndBottomBarBlur(
             style = HazeStyle(
                 tint = HazeTint(color = color.let { if(it == Color.Transparent) it else it.copy(.35f) }),
                 backgroundColor = backgroundColor,
-                blurRadius = MyApplication.BLUR_RADIUS.dp*1.2f,
+                blurRadius = 24.dp,
                 noiseFactor = 0f
             ),
         )
@@ -318,7 +318,7 @@ fun HazeBottomSheet(
 @Composable
 fun Modifier.coverBlur(
     showBlur: Boolean,
-    radius: Dp = MyApplication.BLUR_RADIUS.dp/2,
+    radius: Dp = 10.dp,
     tweenDuration: Int = AppAnimationManager.ANIMATION_SPEED / 2
 ): Modifier {
     val motionBlur by DataStoreManager.enableMotionBlur.collectAsState(initial = AppVersion.CAN_MOTION_BLUR)

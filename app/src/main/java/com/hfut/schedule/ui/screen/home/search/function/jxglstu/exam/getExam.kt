@@ -9,6 +9,7 @@ import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.network.api.model.response.html.JxglstuExam
 import com.hfut.schedule.network.core.GsonInstance
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.parseJxglstuIntTime
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -18,7 +19,7 @@ import java.util.Locale
 
 // 废弃
 fun getExam() : List<CommunityExamArrangement> {
-    val json = prefs.getString("Exam","")
+    val json = prefs.getString("Exam",EMPTY_STRING)
     try {
         val result = GsonInstance.fromJson(json,CommunityExamResponse::class.java)
         val list = result.result.examArrangementList
@@ -31,7 +32,7 @@ fun getExam() : List<CommunityExamArrangement> {
 
 //@SuppressLint("SuspiciousIndentation")
 //fun getNewExam() : MutableList<examArrangementList> {
-//    val json = prefs.getString("Exam","")
+//    val json = prefs.getString("Exam",EMPTY_STRING)
 //    val AddExam = mutableListOf<examArrangementList>()
 //    try {
 //        val result = GsonInstance.fromJson(json,ExamResponse::class.java)

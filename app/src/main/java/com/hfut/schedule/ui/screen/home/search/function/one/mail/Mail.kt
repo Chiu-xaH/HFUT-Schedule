@@ -90,7 +90,7 @@ fun MailUI(vm: NetWorkViewModel) {
 
     val uiState by vm.mailData.state.collectAsState()
     val refreshNetwork: suspend () -> Unit = {
-        val token = prefs.getString("bearer","")
+        val token = prefs.getString("bearer",EMPTY_STRING)
         token?.let {
             vm.mailData.clear()
             vm.getMailURL(it)

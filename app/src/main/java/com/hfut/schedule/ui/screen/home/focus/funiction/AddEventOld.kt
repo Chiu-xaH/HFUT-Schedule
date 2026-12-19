@@ -1,7 +1,5 @@
 package com.hfut.schedule.ui.screen.home.focus.funiction
 
-import android.os.Handler
-import android.os.Looper
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.expandVertically
@@ -83,6 +81,7 @@ import com.hfut.schedule.logic.model.enumeration.LocalEvent
 import com.hfut.schedule.logic.model.supabase.SupabaseEventOutput
 import com.hfut.schedule.logic.network.repo.UniAppRepository
 import com.hfut.schedule.logic.util.helper.getCampus
+import com.xah.common.logic.util.MainThreadHandler
 import com.hfut.schedule.logic.util.network.state.reEmptyLiveDta
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.JumpTransitionEffectWallpaper
@@ -501,7 +500,7 @@ private fun AddEventUIOld(
                 launch { vm.supabaseAdd(jwt, entity) }
             }
 
-            Handler(Looper.getMainLooper()).post {
+            MainThreadHandler().post {
                 vm.supabaseAddResp.observeForever { result ->
                     if (result != null) {
                         if(result.first) {

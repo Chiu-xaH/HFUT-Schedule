@@ -102,7 +102,7 @@ object AppVersion {
 
             signatures.any { sig ->
                 digest.reset()
-                val actual = digest.digest(sig.toByteArray()).joinToString("") { "%02X".format(it) }
+                val actual = digest.digest(sig.toByteArray()).joinToString(EMPTY_STRING) { "%02X".format(it) }
                 actual == expected
             }
         } catch (e: Exception) {

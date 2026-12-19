@@ -212,7 +212,7 @@ fun BusScreen(
                 if(uiState is NetworkUiState.Success) {
                     return@m
                 }
-                prefs.getString("TOKEN","")?.let {
+                prefs.getString("TOKEN",EMPTY_STRING)?.let {
                     vm.busResponse.clear()
                     vm.getBus(it)
                 }
@@ -695,7 +695,7 @@ private fun GoToHolidayUI(
                     val typeStr = when(isHolidayOrSpecificWorkDay) {
                         SpecialDay.HOLIDAY -> "假期"
                         SpecialDay.WORK_DAY -> "调休工作日"
-                        else -> ""
+                        else -> EMPTY_STRING
                     }
                     Text("此日期为$typeStr，点击可跳转至调休通知公告，以实际安排为准")
                 },

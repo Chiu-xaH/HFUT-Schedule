@@ -41,7 +41,7 @@ import kotlinx.coroutines.withContext
 private suspend fun click(vm : NetWorkViewModel, limit : String, amt : String) = withContext(
     Dispatchers.IO) {
     val auth = getHuiXinAuth()
-    val cardAccount = SharedPrefs.prefs.getString("card_account","")
+    val cardAccount = SharedPrefs.prefs.getString("card_account",EMPTY_STRING)
     val json = JsonObject()
     val limits = "${limit}00".toInt()
     val amts = "${amt}00".toInt()

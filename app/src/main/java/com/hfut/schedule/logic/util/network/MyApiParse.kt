@@ -10,6 +10,7 @@ import com.hfut.schedule.network.api.model.response.json.github.GithubIoSchedule
 import com.hfut.schedule.network.api.model.response.json.github.GithubIoApiInfo
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.network.core.GsonInstance
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,7 +18,7 @@ import kotlinx.coroutines.withContext
 object MyApiParse {
     @JvmStatic
     fun getMy() : GithubIoResponse? {
-        val json = SharedPrefs.prefs.getString("my","")
+        val json = SharedPrefs.prefs.getString("my",EMPTY_STRING)
         return try {
             GsonInstance.fromJson(json, GithubIoResponse::class.java)
         } catch (e : Exception) {

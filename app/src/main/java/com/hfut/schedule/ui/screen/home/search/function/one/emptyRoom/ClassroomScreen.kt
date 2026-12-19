@@ -48,6 +48,7 @@ import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
@@ -80,7 +81,7 @@ fun ClassroomScreen2(
     val refreshNetwork : suspend(Boolean) -> Unit = m@ { skip : Boolean ->
         val campus = campusList[pagerState.currentPage]
         if(skip && uiState is NetworkUiState.Success && (uiState as NetworkUiState.Success).data.first == campus) return@m
-        val token = prefs.getString("bearer","")
+        val token = prefs.getString("bearer",EMPTY_STRING)
         token?.let {
             vm.admissionListResp.clear()
             vm.getBuildings(campus,it)
@@ -160,7 +161,7 @@ fun ClassroomDetailScreen(
 
     val uiState by vm.classroomResponse.state.collectAsState()
     val refreshNetwork : suspend () -> Unit = {
-        val token = prefs.getString("bearer","")
+        val token = prefs.getString("bearer",EMPTY_STRING)
         token?.let {
             vm.classroomResponse.clear()
             vm.getClassroomInfo(code,it)

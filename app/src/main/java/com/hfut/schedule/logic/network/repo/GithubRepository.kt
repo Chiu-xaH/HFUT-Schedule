@@ -32,6 +32,7 @@ import com.xah.common.logic.model.CampusRegion
 import com.xah.common.logic.model.CampusRegion.HEFEI
 import com.xah.common.logic.model.CampusRegion.XUANCHENG
 import com.xah.common.logic.state.UiStateHolder
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.remove
 import okhttp3.Headers
@@ -207,7 +208,7 @@ object GithubRepository : GithubRepositoryInf {
     )
     @JvmStatic
     private fun parseFloorXml(xml : String) : FloorMap = try {
-        val doc = Jsoup.parse(xml, "", Parser.xmlParser())
+        val doc = Jsoup.parse(xml, EMPTY_STRING, Parser.xmlParser())
 
         val width = doc.selectFirst("size > width")?.text()?.toFloatOrNull() ?: throw Exception("解析width失败")
         val height = doc.selectFirst("size > height")?.text()?.toFloatOrNull() ?: throw Exception("解析height失败")

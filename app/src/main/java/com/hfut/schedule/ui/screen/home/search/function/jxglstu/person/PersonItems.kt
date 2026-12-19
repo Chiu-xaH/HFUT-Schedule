@@ -753,7 +753,7 @@ data class PersonInfo(val name : String?,
 
 fun getPersonInfo() : PersonInfo {
     try {
-        val info = prefs.getString("info","")
+        val info = prefs.getString("info",EMPTY_STRING)
 
         val doc = info?.let { Jsoup.parse(it) }
         val studentnumber = doc?.select("li.list-group-item.text-right:contains(学号) span")?.last()?.text()

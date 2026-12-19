@@ -3,9 +3,6 @@ package com.hfut.schedule.ui.util.layout
 import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.Rect
-import android.os.Handler
-import android.os.Looper
-import android.util.Log
 import android.view.PixelCopy
 import android.view.View
 import android.view.Window
@@ -16,6 +13,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.graphics.createBitmap
+import com.xah.common.logic.util.MainThreadHandler
 import com.xah.common.logic.util.LogUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -79,6 +77,7 @@ fun captureView(view: View, window: Window, bitmapCallback: (Bitmap)->Unit) {
                 bitmapCallback.invoke(bitmap)
             }
         },
-        Handler(Looper.getMainLooper()))
+        MainThreadHandler()
+    )
 }
 

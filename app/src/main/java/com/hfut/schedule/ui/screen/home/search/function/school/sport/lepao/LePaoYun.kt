@@ -23,6 +23,7 @@ import com.hfut.schedule.network.api.model.Constant
 
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.screen.home.search.QuickButtonForSearchScreen
+import com.xah.common.logic.util.EMPTY_STRING
 
 
 import com.xah.common.ui.component.text.ScrollText
@@ -56,7 +57,7 @@ fun LePaoYun() {
                     url = Constant.PE_HOME_URL,
                     title = title,
                     icon = icon,
-                    cookie = prefs.getString("PE","")
+                    cookie = prefs.getString("PE",EMPTY_STRING)
                 )
             }
         }

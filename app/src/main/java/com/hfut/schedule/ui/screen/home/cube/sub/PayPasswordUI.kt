@@ -153,7 +153,7 @@ fun KeyBoard(modifier : Modifier = Modifier, onKeyClick: (Int) -> Unit, onBacksp
                 .height(65.dp),
                 shape = NoneRoundShape
             ) {
-                Text("", fontSize = 13.sp)
+                Text(EMPTY_STRING, fontSize = 13.sp)
             }
             Key(num = 0,modifier = Modifier
                 .weight(.33f)

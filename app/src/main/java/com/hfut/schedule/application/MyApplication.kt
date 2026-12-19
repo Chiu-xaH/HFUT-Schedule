@@ -107,8 +107,6 @@ class MyApplication : Application() {
         const val CALENDAR_SQUARE_ALPHA = 0.6f
         const val CALENDAR_SQUARE_BLUR = 0.15f
         const val SWIPE = 5f
-        // HAZE模糊半径
-        const val BLUR_RADIUS = 20
         // 宣城校区免费流量额度 GiB
         const val DEFAULT_MAX_FREE_FLOW = 200
         // 最大周
