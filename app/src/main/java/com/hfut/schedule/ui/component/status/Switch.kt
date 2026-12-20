@@ -253,9 +253,7 @@ private fun DrawScope.drawFancySwitch(
     val trackRadius = switchHeight / 2f
     val center = trackRect.center
     val thumbRadiusBase = switchHeight * 0.75f
-    val thumbRadius = (
-            (switchHeight - FancySwitchDefaults.IndicatorInsetPx * 2f) / 2f
-            ).coerceAtLeast(1f)
+    val thumbRadius = (switchHeight - FancySwitchDefaults.IndicatorInset.toPx() * 2f).div(2f).coerceAtLeast(1f)
     val leftThumbCenter = Offset(left + trackRadius, center.y)
     val rightThumbCenter = Offset(trackRect.right - trackRadius, center.y)
     val thumbCenter = Offset(
@@ -556,7 +554,7 @@ object FancySwitchDefaults {
     const val AnimationDurationMillis = 500
     const val StarAnimationDurationMillis = 2167
     const val CloudAnimationDurationMillis = 2667
-    const val IndicatorInsetPx = 16f
+    val IndicatorInset = 5.82.dp
     val TrackInnerShadowSize = 4.dp
 
     fun colors(
