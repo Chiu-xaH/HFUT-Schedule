@@ -391,7 +391,7 @@ object DataStoreManager : IDataStore {
     val schoolNetPassword = getFlow(SCHOOL_NET_PASSWORD, EMPTY_STRING)
     val uniAppJwt = getFlow(UNI_APP_JWT,  EMPTY_STRING)
     val apiKey = getFlow(API_KEY,  EMPTY_STRING)
-    val defaultCalendar = getFlow(DEFAULT_CALENDAR, CourseType.JXGLSTU.code)
+    val defaultCalendar = getFlow(DEFAULT_CALENDAR, CourseType.UNI_APP.code)
     val enableLiveCourseReminder = getFlow(LIVE_COURSE_REMINDER, false)
     val liveCourseReminderMinutes = getFlow(LIVE_COURSE_REMINDER_MINUTES, 20)
     val enableOcrCaptcha = getFlow(OCR_CAPTCHA, isExistModule())

@@ -32,7 +32,6 @@ data class JxglstuCourseTableSchedule(
     val periods : Int,
     val endTime : Int,
     val date : String,
-    val lessonType : String
 )
 
 data class JxglstuCourseTableScheduleGroup(

@@ -581,7 +581,7 @@ fun TermTip() {
 
 @Composable
 fun TodayUI(vm: NetWorkViewModel) {
-    val courseDataSource by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.JXGLSTU.code)
+    val courseDataSource by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.UNI_APP.code)
 
     val data by produceState<CommunityToday?>(initialValue = null) {
         onListenStateHolder(vm.todayFormCommunityResponse, onError = { _,_ -> }) { data ->
@@ -869,12 +869,14 @@ suspend fun getJxglstuCourse(date : String) : List<JxglstuCourseSchedule> {
         val currentMonth = bean[1].toInt()
         val currentDay = bean[2].toInt()
 
-        return list.filter {
-            with(it.time.start) {
-                year == currentYear && month == currentMonth && day == currentDay
+        return list
+            .filter {
+                with(it.time.start) {
+                    year == currentYear && month == currentMonth && day == currentDay
+                }
             }
-        }.sortedBy { it.time.start.hour }
-
+            .sortedBy { it.time.start.hour }
+            .distinct()
     } catch (e : Exception) {
         LogUtil.error(e)
         return emptyList()
@@ -926,9 +928,9 @@ suspend fun getUniAppCourse(date : String) : List<JxglstuCourseSchedule> {
                 }
             }
         }
-
-        return result.sortedBy { it.time.start.hour }
-
+        return result
+            .sortedBy { it.time.start.hour }
+            .distinct()
     } catch (e : Exception) {
         LogUtil.error(e)
         return emptyList()

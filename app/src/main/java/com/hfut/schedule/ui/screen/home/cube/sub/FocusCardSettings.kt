@@ -566,7 +566,7 @@ fun ChangeCourseUI(
             null
         }
     }
-    val defaultCalendar by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.JXGLSTU.code)
+    val defaultCalendar by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.UNI_APP.code)
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),

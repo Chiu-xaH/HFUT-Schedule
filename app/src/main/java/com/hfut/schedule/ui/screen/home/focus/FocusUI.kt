@@ -128,7 +128,7 @@ fun TodayScreen(
             refreshing = false
         }
     })
-    val courseDataSource by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.JXGLSTU.code)
+    val courseDataSource by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.UNI_APP.code)
     var lastTime by remember { mutableStateOf("00:00") }
     var tomorrowCourseList by remember { mutableStateOf<List<CommunityCourseDetail>>(emptyList()) }
     var todayCourseList by remember { mutableStateOf<List<CommunityCourseDetail>>(emptyList()) }
@@ -179,7 +179,7 @@ fun TodayScreen(
     }
 
     // 初始化
-    LaunchedEffect(specialWorkToday,specialWorkTomorrow) {
+    LaunchedEffect(courseDataSource, specialWorkToday,specialWorkTomorrow) {
         // 初始化UI数据
         launch(Dispatchers.IO) {
             when(courseDataSource) {
@@ -290,11 +290,11 @@ fun TodayScreen(
                                 CourseType.COMMUNITY.code -> {
                                     if (showTomorrow) {
                                         if(!isHolidayTomorrow()) {
-                                            items(tomorrowCourseList.size,key = { tomorrowCourseList[it].hashCode() }) { item -> CommunityTomorrowCourseItem(list = tomorrowCourseList[item]) }
+                                            items(tomorrowCourseList.size) { item -> CommunityTomorrowCourseItem(list = tomorrowCourseList[item]) }
                                         }
                                     } else {
                                         if(!isHoliday()) {
-                                            items(todayCourseList.size,key = { todayCourseList[it].hashCode() }) { item -> CommunityTodayCourseItem(list = todayCourseList[item],timeNow) }
+                                            items(todayCourseList.size) { item -> CommunityTodayCourseItem(list = todayCourseList[item],timeNow) }
                                         }
                                     }
                                 }
@@ -302,7 +302,7 @@ fun TodayScreen(
                                     if (showTomorrow) {
                                         if(!isHolidayTomorrow()) {
                                             tomorrowJxglstuList.let { list ->
-                                                items(list.size,key = { list[it].hashCode() }) { item ->
+                                                items(list.size) { item ->
                                                     JxglstuTomorrowCourseItem(item,list[item])
                                                 }
                                             }
@@ -310,7 +310,7 @@ fun TodayScreen(
                                     } else {
                                         if(!isHoliday()) {
                                             todayJxglstuList.let { list ->
-                                                items(list.size,key = { list[it].hashCode() }) { item ->
+                                                items(list.size) { item ->
                                                     JxglstuTodayCourseItem(item,list[item], enableShowOverdueFocus,timeNow)
                                                 }
                                             }
@@ -411,7 +411,7 @@ fun TodayScreen(
                                 when(courseDataSource) {
                                     CourseType.COMMUNITY.code -> {
                                         if (DateTimeManager.compareTime(lastTime) == DateTimeManager.TimeState.NOT_STARTED) {
-                                            items(tomorrowCourseList.size,key = { tomorrowCourseList[it].hashCode() }) { item ->
+                                            items(tomorrowCourseList.size) { item ->
                                                 CommunityTomorrowCourseItem(list = tomorrowCourseList[item])
                                             }
                                         }
@@ -419,7 +419,7 @@ fun TodayScreen(
                                     else -> {
                                         if (DateTimeManager.compareTime(jxglstuLastTime) == DateTimeManager.TimeState.NOT_STARTED) {
                                             tomorrowJxglstuList.let { list ->
-                                                items(list.size,key = { list[it].hashCode() }) { item ->
+                                                items(list.size) { item ->
                                                     JxglstuTomorrowCourseItem(item,list[item])
                                                 }
                                             }

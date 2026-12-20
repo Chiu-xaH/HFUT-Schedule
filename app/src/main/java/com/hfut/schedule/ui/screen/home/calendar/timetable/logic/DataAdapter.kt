@@ -161,18 +161,36 @@ private suspend fun jxglstuToTimeTableData(): List<List<TimeTableItem>> {
         }
         val enableCalendarShowTeacher = DataStoreManager.enableCalendarShowTeacher.first()
 
-        for(item in scheduleList) {
+        // 一堂课有多个老师的，合并
+        val scheduleGroups = scheduleList.groupBy {
+            listOf(
+                // 课程
+                it.lessonId,
+                // 日期
+                it.date,
+                // 时间
+                it.startTime, it.endTime,
+                // 地点
+                it.room
+            )
+        }
+        for(group in scheduleGroups.values) {
+            val item = group.first()
             val list = result[item.weekIndex-1]
             if(!tag) {
                 autoCalculateAndUpdateTermStartDate(item.weekIndex,item.weekday,item.date)
                 tag = true
             }
+            val personNames = group
+                .map { it.personName.trim() }
+                .distinct()
+            val teachers = personNames.joinToString(", ")
             val teacher = when(enableCalendarShowTeacher) {
-                ShowTeacherConfig.ALL.code -> item.personName
+                ShowTeacherConfig.ALL.code -> teachers
                 ShowTeacherConfig.ONLY_MULTI.code -> {
                     multiTeacherMap[item.lessonId.toString()]?.let { size ->
                         if(size > 1) {
-                            item.personName
+                            teachers
                         } else {
                             null
                         }
@@ -190,7 +208,7 @@ private suspend fun jxglstuToTimeTableData(): List<List<TimeTableItem>> {
                     endTime = parseJxglstuIntTime(item.endTime),
                     place = item.room?.nameZh?.trim(),
                     detail = TimeTableDetail(
-                        teacher = item.personName,
+                        teacher = teachers,
                         date = item.date,
                         classes = null,
                         code = null

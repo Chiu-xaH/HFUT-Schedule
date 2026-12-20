@@ -604,7 +604,7 @@ fun ConfigurationSettingsScreen(innerPaddings: PaddingValues, ) {
 @Composable
 fun CalendarSettingsUI() {
     val autoTerm by DataStoreManager.enableAutoTerm.collectAsState(initial = true)
-    val defaultCalendar by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.JXGLSTU.code)
+    val defaultCalendar by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.UNI_APP.code)
     val autoTermValue by DataStoreManager.customTermValue.collectAsState(initial = getSemesterWithoutSuspend())
     val enableMergeSquare by DataStoreManager.enableMergeSquare.collectAsState(initial = false)
     val enableCalendarShowTeacher by DataStoreManager.enableCalendarShowTeacher.collectAsState(initial = ShowTeacherConfig.ONLY_MULTI.code)

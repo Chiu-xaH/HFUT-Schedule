@@ -133,7 +133,7 @@ fun MultiScheduleSettings(
     }
 
     val navController = LocalNavController.current
-    val defaultCalendar by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.JXGLSTU.code)
+    val defaultCalendar by DataStoreManager.defaultCalendar.collectAsState(initial = CourseType.UNI_APP.code)
     val selectedColor = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
     val normalColor = CardDefaults.outlinedCardColors(containerColor = cardNormalColor())
     val friendList = remember { getFriendsList() }
