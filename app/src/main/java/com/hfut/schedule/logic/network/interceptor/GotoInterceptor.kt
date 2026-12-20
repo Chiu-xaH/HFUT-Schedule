@@ -20,7 +20,7 @@ class GotoInterceptor : Interceptor {
             }
             locationStr.contains("synjones-auth=") -> {
                 // 登录慧新易校
-                parseHuiXinAuth(locationStr)
+                parseHuiXinAuth(location[0])
             }
         }
         return response

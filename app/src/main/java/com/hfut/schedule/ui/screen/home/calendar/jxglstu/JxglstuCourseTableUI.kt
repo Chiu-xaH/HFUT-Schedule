@@ -39,7 +39,6 @@ import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.LIBRARY_TOKEN
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.showToast
-import com.hfut.schedule.network.api.util.CryptoUtil
 import com.hfut.schedule.network.core.StatusCode
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
 import com.hfut.schedule.ui.nav.destination.CourseDetailApiDestination
@@ -53,9 +52,7 @@ import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.allToTimeTableData
 import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTable
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
-import com.hfut.schedule.ui.screen.home.search.function.huiXin.electric.getPsk
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.electric.getSecurePskForLogin
-import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getHuiXinPsk
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.safelySetDate
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
@@ -137,7 +134,7 @@ private suspend fun loginOne(cookies: String, vm: NetWorkViewModel) {
         }
 }
 
-private suspend fun loginHuiXIn(cookies: String, vm: NetWorkViewModel) {
+private suspend fun loginHuiXinByCas(cookies: String, vm: NetWorkViewModel) {
     // 也要发两次才给302
     vm.goToHuiXin(cookies)
     vm.goToHuiXin(cookies)
@@ -277,7 +274,7 @@ fun JxglstuCourseTableUI(
                        //检测慧新易校可用性
                        val auth = getHuiXinAuth()
                        if(auth == null) {
-                           loginHuiXIn(cookies, vm)
+                           loginHuiXinByCas(cookies, vm)
                        } else {
                            vm.checkHuiXinLogin(auth)
                            val result = (vm.huiXinCheckLoginResp.state.value as? NetworkUiState.Success)?.data
@@ -288,7 +285,7 @@ fun JxglstuCourseTableUI(
                                if(useWebVpn || GlobalUiStateHolder.excludeJxglstu) {
                                    loginHuiXin(vm)
                                } else {
-                                   loginHuiXIn(cookies,vm)
+                                   loginHuiXinByCas(cookies,vm)
                                }
                            }
                        }
