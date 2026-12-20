@@ -8,11 +8,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.hfut.schedule.R
-import com.hfut.schedule.logic.util.sys.JumpTransitionEffectWallpaper
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.nav.destination.SupabaseDestination
-import com.hfut.schedule.ui.nav.destination.SupabaseLoginDestination
-import com.hfut.schedule.ui.screen.home.search.QuickButtonForSearchScreen
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.ScrollText
 import com.xah.navigation.util.LocalNavController
@@ -35,18 +32,27 @@ fun Supabase() {
                 Icon(painterResource(id = R.drawable.cloud), contentDescription = EMPTY_STRING)
 //            }
         },
+        /*
         trailingContent = {
-            QuickButtonForSearchScreen(
-                onClick = {
-                    navController.push(SupabaseLoginDestination, effect = JumpTransitionEffectWallpaper())
-                }
+            SharedContainer(
+                key = SupabaseLoginDestination.key,
+                shape = CircleShape,
+                containerColor = IconButtonDefaults.filledTonalIconButtonColors().containerColor
             ) {
-                Icon(
-                    painterResource(R.drawable.refresh),
-                    null
-                )
+                QuickButtonForSearchScreen(
+                    onClick = {
+                        navController.push(SupabaseLoginDestination)
+                    },
+                    shape = NoneRoundShape
+                ) {
+                    Icon(
+                        painterResource(R.drawable.refresh),
+                        null
+                    )
+                }
             }
         },
+         */
         modifier = Modifier.clickable {
             navController.push(SupabaseDestination)
 //           scope.launch {

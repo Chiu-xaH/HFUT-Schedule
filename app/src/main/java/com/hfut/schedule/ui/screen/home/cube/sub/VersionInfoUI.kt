@@ -54,7 +54,7 @@ import com.xah.navigation.util.LocalNavController
 import com.xah.navigation.util.LocalNavControllerSafely
 import kotlinx.coroutines.launch
 
-private const val RELEASE_DATE = "2026-12-20"
+private const val RELEASE_DATE = "2026-12-21"
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
@@ -63,15 +63,9 @@ fun VersionInfo() {
     // 适配iOS后版本号跳为5.0
     DividerTextExpandedWith(text = "新特性") {
         // 关闭着色器 容器共享以填充方式 使用自定义颜色 -> 复现颜色填充不一的问题
-        UpdateItems("新增 新增日程支持复制时间段",to = To.Screen(AddEventDestination()))//
-        UpdateItems("新增 宣城校区用户支持自定义校园网登录密码","位于 选项-网络-一卡通密码",to = To.Screen(SettingsHuiXinPasswordDestination))//
-        UpdateItems("修复 通过刷新CAS登录状态登陆一卡通成功后仍提示登陆状态失效的Bug")//
-        UpdateItems("修复 课程表有存在一堂课多教师共同授课下，重复显示的Bug")//
-        UpdateItems("修复 切换课程表数据源，聚焦未及时切换的Bug")//
-        UpdateItems("优化 调整默认课程表为合工大教务，而不是教务系统")//
+        UpdateItems("新增 为Android 12设备适配课程表使用背景时的组件模糊效果")
+        UpdateItems("新增 添加时间段日程支持多选日期")
         UpdateItems("优化 部分界面的显示")//
-//        UpdateItems("新增 为Android 12设备适配课程表使用背景时的组件模糊效果")
-//        UpdateItems("新增 添加时间段日程支持多选日期")
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
 //        UpdateItems("新增 语言切换功能","位于 选项-偏好与配置-语言，支持中英文",to = To.Screen(SettingsConfigurationDestination))
 //        UpdateItems("新增 允许在课程表显示日历账户的日程")
