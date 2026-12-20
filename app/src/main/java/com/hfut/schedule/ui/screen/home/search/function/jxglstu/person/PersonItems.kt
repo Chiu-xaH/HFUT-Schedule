@@ -407,17 +407,11 @@ private fun PersonItems(
                             }
                         )
                     }
-                    val campus = remember { getCampusRegion() }
                     cardPsk.let {
                         TransplantListItem(
                             headlineContent = {  Text(text = it,modifier = Modifier.coverBlur(!show)) },
                             overlineContent = {
-                                Text(
-                                    when(campus) {
-                                        CampusRegion.XUANCHENG -> "一卡通与校园网密码"
-                                        CampusRegion.HEFEI -> "一卡通密码"
-                                    }
-                                )
+                                Text("一卡通密码")
                             },
                             trailingContent = {
                                 FilledTonalIconButton(
@@ -433,28 +427,23 @@ private fun PersonItems(
                             }
                         )
                     }
-                    when(getCampusRegion()) {
-                        CampusRegion.HEFEI -> {
-                            schoolNetPsk.let {
-                                TransplantListItem(
-                                    headlineContent = {  Text(text = it,modifier = Modifier.coverBlur(!show)) },
-                                    overlineContent = { Text(text = "校园网密码")},
-                                    trailingContent = {
-                                        FilledTonalIconButton(
-                                            onClick = {
-                                                navController.push(SettingsHuiXinPasswordDestination, effect = JumpTransitionEffectWallpaper())
-                                            }
-                                        ) {
-                                            Icon(painterResource(R.drawable.edit),null)
-                                        }
-                                    },
-                                    modifier = Modifier.clickable {
-                                        ClipBoardHelper.copy(it)
+                    schoolNetPsk.let {
+                        TransplantListItem(
+                            headlineContent = {  Text(text = it,modifier = Modifier.coverBlur(!show)) },
+                            overlineContent = { Text(text = "校园网密码")},
+                            trailingContent = {
+                                FilledTonalIconButton(
+                                    onClick = {
+                                        navController.push(SettingsHuiXinPasswordDestination, effect = JumpTransitionEffectWallpaper())
                                     }
-                                )
+                                ) {
+                                    Icon(painterResource(R.drawable.edit),null)
+                                }
+                            },
+                            modifier = Modifier.clickable {
+                                ClipBoardHelper.copy(it)
                             }
-                        }
-                        CampusRegion.XUANCHENG -> Unit
+                        )
                     }
                 }
             }

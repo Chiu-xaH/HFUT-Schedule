@@ -63,7 +63,8 @@ fun VersionInfo() {
     // 适配iOS后版本号跳为5.0
     DividerTextExpandedWith(text = "新特性") {
         // 关闭着色器 容器共享以填充方式 使用自定义颜色 -> 复现颜色填充不一的问题
-        UpdateItems("新增 新增日程支持复制时间段")//
+        UpdateItems("新增 新增日程支持复制时间段",to = To.Screen(AddEventDestination()))//
+        UpdateItems("新增 宣城校区用户支持自定义校园网登录密码","位于 选项-网络-一卡通密码",to = To.Screen(SettingsHuiXinPasswordDestination))//
         UpdateItems("修复 课程表有存在一堂课多教师共同授课下，重复显示的Bug")//
         UpdateItems("修复 切换课程表数据源，聚焦未及时切换的Bug")//
 //        UpdateItems("修复 部分用户一卡通登陆成功后仍提示登陆状态失效的问题")

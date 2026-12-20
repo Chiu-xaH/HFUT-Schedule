@@ -52,20 +52,12 @@ suspend fun getHuiXinPsk() : String? = withContext(Dispatchers.IO) {
 
 suspend fun getSchoolNetPsk() : String? = withContext(Dispatchers.IO) {
     return@withContext try {
-        when(getCampusRegion()) {
-            CampusRegion.XUANCHENG -> {
-                // 走旧逻辑 跟随一卡通
-                getHuiXinPsk()
-            }
-            CampusRegion.HEFEI -> {
-                val isDefault = DataStoreManager.enableUseDefaultSchoolNetPassword.first()
-                if(isDefault) {
-                    getPersonInfo().chineseID?.takeLast(6) ?: return@withContext null
-                } else {
-                    val pwd = DataStoreManager.schoolNetPassword.first()
-                    if (pwd.isEmpty() || pwd.length != 6) null else pwd
-                }
-            }
+        val isDefault = DataStoreManager.enableUseDefaultSchoolNetPassword.first()
+        if(isDefault) {
+            getPersonInfo().chineseID?.takeLast(6) ?: return@withContext null
+        } else {
+            val pwd = DataStoreManager.schoolNetPassword.first()
+            if (pwd.isEmpty() || pwd.length != 6) null else pwd
         }
     } catch (e : Exception) {
         LogUtil.error(e)
