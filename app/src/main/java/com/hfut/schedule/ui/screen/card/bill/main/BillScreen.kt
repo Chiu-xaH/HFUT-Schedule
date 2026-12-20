@@ -57,6 +57,7 @@ import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.isNullOrEmptyOrBlank
 import com.xah.common.logic.util.remove
 import com.xah.common.ui.component.text.BottomTip
+import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.common.ui.style.padding.navigationBarHeightPadding
@@ -130,7 +131,7 @@ fun BillScreen(vm : NetWorkViewModel, innerPaddings : PaddingValues, hazeState :
                     val delay = finalDate != null && finalDate != paidDate
                     Box(modifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null)) {
                         CardListItem(
-                            headlineContent = { Text(text = name) },
+                            headlineContent = { ScrollText(text = name) },
                             supportingContent = { Text(text = processTranamt(bills)) },
                             overlineContent = { Text(text = paidTime  + (if(delay) " (延迟入账)" else EMPTY_STRING)) },
                             leadingContent = { BillsIcons(name) },

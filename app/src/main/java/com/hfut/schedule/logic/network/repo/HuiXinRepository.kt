@@ -106,10 +106,10 @@ object HuiXinRepository : HuiXinRepositoryInf {
         throw  e
     }
 
-    override suspend fun huiXinSingleLoginV2(studentId : String, password: String, holder : UiStateHolder<String>) {
+    override suspend fun huiXinLogin(studentId : String, password: String, holder : UiStateHolder<String>) {
         launchRequestState(
             holder = holder,
-            request = { huiXin.loginV2(studentId = studentId, password = password) },
+            request = { huiXin.login(studentId = studentId, password = password) },
             transformSuccess = { _, json -> parseHuiXinLogin(json) }
         )
     }

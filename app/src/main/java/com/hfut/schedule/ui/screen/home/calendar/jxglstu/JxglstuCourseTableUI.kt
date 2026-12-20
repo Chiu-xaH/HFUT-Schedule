@@ -91,9 +91,7 @@ fun <T>clearUnit(list : List<SnapshotStateList<T>>) {
     }
 }
 
-suspend fun loginHuiXin(vm: NetWorkViewModel) = loginHuiXinV2(vm)
-
-private suspend fun loginHuiXinV2(vm: NetWorkViewModel) {
+suspend fun loginHuiXin(vm: NetWorkViewModel) {
     val username = getPersonInfo().getStudentIdFinally() ?: return
     vm.huiXinSecureCodeResp.clear()
     vm.getHuiXinSecureCode()
@@ -109,10 +107,10 @@ private suspend fun loginHuiXinV2(vm: NetWorkViewModel) {
         return
     }
     vm.huiXinLoginResp.clear()
-    vm.huiXinSingleLoginV2(username, "${pwd}$1$${uuid}")
+    vm.huiXinLogin(username, "${pwd}$1$${uuid}")
 }
 
-private suspend fun loginCommunity(cookies: String, vm: NetWorkViewModel) {
+private suspend fun loginCommunityByCas(cookies: String, vm: NetWorkViewModel) {
     val result = vm.gotoCommunity(cookies)
     if (isNotBadRequest(result)) {
         GoToInterceptorState.toCommunityTicket
@@ -123,7 +121,7 @@ private suspend fun loginCommunity(cookies: String, vm: NetWorkViewModel) {
     }
 }
 
-private suspend fun loginOne(cookies: String, vm: NetWorkViewModel) {
+private suspend fun loginOneByCas(cookies: String, vm: NetWorkViewModel) {
     vm.goToOne(cookies)
     vm.goToOne(cookies)
     // byd为啥发两次才给302
@@ -255,7 +253,7 @@ fun JxglstuCourseTableUI(
                        }
                        val communityAuth = prefs.getString("TOKEN", EMPTY_STRING)
                        if(communityAuth.isNullOrEmpty()) {
-                           loginCommunity(cookies,vm)
+                           loginCommunityByCas(cookies,vm)
                        } else {
                            // 检测智慧社区可用性
                            vm.checkCommunityLogin(communityAuth)
@@ -265,7 +263,7 @@ fun JxglstuCourseTableUI(
                                return@community
                            } else {
                                // 登录community
-                               loginCommunity(cookies,vm)
+                               loginCommunityByCas(cookies,vm)
                            }
                        }
                    }
@@ -297,7 +295,7 @@ fun JxglstuCourseTableUI(
                        }
                        val token = prefs.getString("bearer",EMPTY_STRING)
                        if(token.isNullOrEmpty()) {
-                           loginOne(cookies,vm)
+                           loginOneByCas(cookies,vm)
                        } else {
                            vm.checkOneLogin(token)
                            val result = (vm.checkOneLoginResp.state.value as? NetworkUiState.Success)?.data
@@ -305,7 +303,7 @@ fun JxglstuCourseTableUI(
                                LogUtil.debug("无需刷新信息门户")
                                return@one
                            } else {
-                               loginOne(cookies,vm)
+                               loginOneByCas(cookies,vm)
                            }
                        }
                    }

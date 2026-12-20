@@ -431,7 +431,7 @@ class NetWorkViewModel : ViewModel() {
     val checkSecondClassLoginResp = UiStateHolder<Boolean>()
     suspend fun checkSecondClassLogin(cookie : String) = OthersRepository.checkSecondClassLogin(cookie,checkSecondClassLoginResp)
     val huiXinLoginResp = UiStateHolder<String>()
-    suspend fun huiXinSingleLoginV2(studentId : String,password: String) = HuiXinRepository.huiXinSingleLoginV2(studentId,password,huiXinLoginResp)
+    suspend fun huiXinLogin(studentId : String, password: String) = HuiXinRepository.huiXinLogin(studentId,password,huiXinLoginResp)
 
     val huiXinSecureCodeResp = UiStateHolder<HuiXinSecureCode>()
     suspend fun getHuiXinSecureCode() = HuiXinRepository.getSecureCode(huiXinSecureCodeResp)
