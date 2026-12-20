@@ -290,7 +290,7 @@ fun MainScreen(
 
     var swapUI by rememberSaveable { mutableIntStateOf(
         if(ifSaved)
-            DataStoreManager.getSyncDefaultCalendar() ?: CourseType.JXGLSTU.code
+            DataStoreManager.getSyncDefaultCalendar() ?: CourseType.UNI_APP.code
         else
             CourseType.JXGLSTU.code
     ) }
