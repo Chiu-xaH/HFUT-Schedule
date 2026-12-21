@@ -107,7 +107,11 @@ object CommunityRepository : CommunityRepositoryInf {
     @JvmStatic
     private fun parseFailRate(json : String) : List<CommunityFailRateRecord> = try {
         if(json.contains(SUCCESS_TAG)) {
-            GsonInstance.fromJson(json, CommunityFailRateResponse::class.java).result.records
+            GsonInstance.fromJson(json, CommunityFailRateResponse::class.java).result.records.map {
+                it.copy(
+                    courseName = it.courseName.trim(),
+                )
+            }
         } else
             throw Exception(json)
     } catch (e : Exception) { throw e }

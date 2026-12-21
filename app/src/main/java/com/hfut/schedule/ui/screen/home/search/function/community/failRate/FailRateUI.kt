@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -26,7 +27,10 @@ import com.hfut.schedule.R
 import com.hfut.schedule.network.api.model.response.json.community.CommunityCourseFailRate
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
+import com.hfut.schedule.ui.component.container.CustomCard
+import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
+import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.hfut.schedule.ui.component.screen.pager.PaddingForPageControllerButton
 import com.hfut.schedule.ui.component.screen.pager.PageController
 import com.hfut.schedule.ui.component.status.EmptyIcon
@@ -37,6 +41,7 @@ import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.CenterScreen
 import com.xah.common.ui.style.padding.InnerPaddingHeight
@@ -115,14 +120,49 @@ fun FailRateDetailScreen(
         items(detailList.size,key = { it }){ item ->
             val dataItem = detailList[item]
             val rate = (1 - dataItem.successRate) * 100
-            CardListItem(
-                horizontalPadding = false,
-                headlineContent = {  Text("平均分 ${dataItem.avgScore}") },
-                supportingContent = { Text("人数: 挂科 ${dataItem.failCount} | 总 ${dataItem.totalCount}") },
-                overlineContent = { Text(text = "${dataItem.termYear}年 第${dataItem.termPeriod}学期")},
-                leadingContent = { Icon(painterResource(R.drawable.article), contentDescription = "Localized description",) },
-                trailingContent = { Text("挂科率 ${String.format("%.2f", rate)} %") },
-            )
+            CustomCard(
+                color = cardNormalColor(),
+                horizontalPadding = false
+            ) {
+                TransplantListItem(
+                    headlineContent = {
+                        Text( "${dataItem.termYear}年 第${dataItem.termPeriod}学期")
+                    }
+                )
+                PaddingHorizontalDivider()
+                Row {
+                    TransplantListItem(
+                        headlineContent = {
+                            ScrollText("${dataItem.failCount}/${dataItem.totalCount} (${String.format("%.2f", rate)}%)")
+                        },
+                        overlineContent = {
+                            Text("挂科")
+                        },
+                        leadingContent = {
+                            Icon(
+                                painterResource(R.drawable.leaderboard),
+                                null
+                            )
+                        },
+                        modifier = Modifier.weight(.5f)
+                    )
+                    TransplantListItem(
+                        headlineContent = {
+                            ScrollText(dataItem.avgScore.toString())
+                        },
+                        overlineContent = {
+                            Text("平均分")
+                        },
+                        leadingContent = {
+                            Icon(
+                                painterResource(R.drawable.filter_vintage),
+                                null
+                            )
+                        },
+                        modifier = Modifier.weight(.5f)
+                    )
+                }
+            }
         }
         item(span = { GridItemSpan(maxLineSpan) }) {
             InnerPaddingHeight(innerPadding,false)
