@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -42,15 +41,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
-import com.xah.common.logic.model.CampusRegion
 import com.hfut.schedule.logic.util.helper.getCampusRegion
-import com.hfut.schedule.network.api.model.response.json.qweather.QWeatherNow
-import com.xah.common.logic.state.NetworkUiState
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.network.api.model.response.html.FloorMap
 import com.hfut.schedule.network.api.model.response.html.RoomRect
+import com.hfut.schedule.network.api.model.response.json.qweather.QWeatherNow
 import com.hfut.schedule.network.api.model.response.json.qweather.QWeatherNowResponse
 import com.hfut.schedule.ui.component.button.NoPadding
 import com.hfut.schedule.ui.component.button.StartAppIcon
@@ -70,13 +67,15 @@ import com.hfut.schedule.ui.screen.home.search.function.other.life.HumidityLevel
 import com.hfut.schedule.ui.screen.home.search.function.other.life.HumidityLevel.MID
 import com.hfut.schedule.ui.util.ICON_DEFAULT_SIZE
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
-import com.xah.common.ui.component.text.BottomTip
+import com.sharednav.common.helper.NoneRoundShape
+import com.xah.common.logic.model.CampusRegion
+import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.container.component.base.sharedContainer
-import com.sharednav.common.helper.NoneRoundShape
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.util.LocalNavController
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -382,13 +381,16 @@ fun WeatherScreen(vm: NetWorkViewModel) {
 
     val loading = uiState !is NetworkUiState.Success
     val refreshNetwork: suspend () -> Unit = {
-        val showWeather = DataStoreManager.enableShowFocusWeatherWarn.first()
-        if(!showWeather) {
-            vm.weatherWarningData.clear()
-            vm.getWeatherWarn(campus)
+        coroutineScope {
+            launch {
+                vm.weatherWarningData.clear()
+                vm.getWeatherWarn(campus)
+            }
+            launch {
+                vm.qWeatherResult.clear()
+                vm.getWeather(campus)
+            }
         }
-        vm.qWeatherResult.clear()
-        vm.getWeather(campus)
     }
     //预加载
     LaunchedEffect(campus) {
