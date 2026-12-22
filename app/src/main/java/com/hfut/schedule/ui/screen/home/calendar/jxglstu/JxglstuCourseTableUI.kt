@@ -51,6 +51,7 @@ import com.hfut.schedule.ui.screen.home.calendar.common.TimeTableWeekSwap
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.allToTimeTableData
 import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTable
+import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTableDragBubbleOriginKey
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.electric.getSecurePskForLogin
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
@@ -536,13 +537,19 @@ fun JxglstuCourseTableUI(
                 ,
                 innerPadding = innerPadding,
                 shaderState = backGroundHaze,
+                scrollState = scrollState,
                 onTapBlankRegion = {
                     if(!isExpand) {
                         onRestoreHeight()
                     }
                 },
-                onLongTapBlankRegion = {
-                    floatingController.push(TimeTablePreviewWindow(items,currentWeek.toInt()))
+                onLongTapBlankRegion = { bean ->
+                    navController.push(
+                        AddEventDestination(
+                            startDateTime = Pair(bean.columnIndexToDate(todayRef), bean.time),
+                            origin = TimeTableDragBubbleOriginKey
+                        )
+                    )
                 },
                 onDoubleTapBlankRegion = { bean ->
                     navController.push(

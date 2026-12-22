@@ -65,6 +65,7 @@ fun VersionInfo() {
         // 关闭着色器 容器共享以填充方式 使用自定义颜色 -> 复现颜色填充不一的问题
 //        UpdateItems("新增 为Android 12设备适配课程表使用背景时的组件模糊效果")
 //        UpdateItems("新增 添加时间段日程支持多选日期")
+        UpdateItems("新增 在课程表双击后不松手，可拖拽添加日程")//
         UpdateItems("修复 切换城市未重新获取气象预警的Bug")//
         UpdateItems("优化 部分界面的显示")//
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))

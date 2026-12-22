@@ -2,6 +2,10 @@ package com.hfut.schedule.ui.screen.home.calendar.timetable.ui
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,9 +19,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -37,6 +46,7 @@ import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.timeToY
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import kotlin.math.hypot
 import kotlin.math.roundToInt
 
 private data class PositionedSquareGroup(
@@ -82,6 +92,7 @@ fun TimetableCommonSquare(
     items: List<TimeTableItem>,
     modifier: Modifier = Modifier,
     innerPadding : PaddingValues,
+    scrollState : ScrollState,
     startTime: Float = parseTimeToFloat(DEFAULT_START_TIME),
     endTime : Float = parseTimeToFloat(DEFAULT_END_TIME),
     hourHeight: Dp = 65.dp,
@@ -130,6 +141,10 @@ fun TimetableCommonSquare(
             )
         )
 
+        // 长按拖拽时的时间气泡状态
+        var dragOffset by remember { mutableStateOf<Offset?>(null) }
+        var dragTime by remember { mutableStateOf<String?>(null) }
+
         Column {
             Spacer(Modifier.height(CARD_NORMAL_DP*2))
             InnerPaddingHeight(innerPadding,true)
@@ -152,17 +167,58 @@ fun TimetableCommonSquare(
                                     blankTapFactory.create(offset)
                                 )
                             },
-                            onLongPress = { offset ->
-                                onLongTapBlankRegion?.invoke(
-                                    blankTapFactory.create(offset)
-                                )
-                            },
                             onTap = { offset ->
                                 onTapBlankRegion?.invoke(
                                     blankTapFactory.create(offset)
                                 )
                             }
                         )
+                    }
+                    // 长按并拖拽
+                    .pointerInput(Unit) {
+                        val flingThresholdPxPerSecond = 1000.dp.toPx()
+                        val granularityHours = 0.25f
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            val longPress = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
+                            var current = longPress.position
+                            var released = false
+                            val velocityTracker = VelocityTracker()
+                            velocityTracker.addPosition(longPress.uptimeMillis, longPress.position)
+
+                            fun updateBubble(position: Offset) {
+                                dragOffset = position
+                                dragTime = blankTapFactory.create(position,granularityHours).time
+                            }
+
+                            updateBubble(current)
+
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                velocityTracker.addPosition(change.uptimeMillis, change.position)
+                                change.consume()
+                                if (!change.pressed) {
+                                    released = true
+                                    break
+                                }
+                                if (change.position != current) {
+                                    current = change.position
+                                    updateBubble(current)
+                                }
+                            }
+                            val velocity = velocityTracker.calculateVelocity()
+                            val isFling = released && hypot(velocity.x, velocity.y) > flingThresholdPxPerSecond
+                            if (released && !isFling) {
+                                onLongTapBlankRegion?.invoke(
+                                    blankTapFactory.create(current,granularityHours)
+                                )
+                            } else {
+                                // 快速甩开，取消本次新建
+                                dragOffset = null
+                                dragTime = null
+                            }
+                        }
                     }
             ) {
                 // 按天分组并布局
@@ -204,6 +260,14 @@ fun TimetableCommonSquare(
                         }
                     }
                 }
+                TimeTableDragUI(
+                    offset = dragOffset,
+                    time = dragTime,
+                    widthPx = (columnWidthPx - 2 * paddingPx).coerceAtLeast(0f),
+                    containerWidthPx = totalWidthPx,
+                    containerHeightPx = yEnd,
+                    scrollState = scrollState,
+                )
             }
             Spacer(Modifier.height(GlobalUiStateHolder.dragWeekButtonHeight + APP_HORIZONTAL_DP))
             InnerPaddingHeight(innerPadding,false)

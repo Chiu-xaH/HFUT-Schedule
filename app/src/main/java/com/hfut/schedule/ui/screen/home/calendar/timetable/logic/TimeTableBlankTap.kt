@@ -73,10 +73,11 @@ class TimeTableBlankTapFactory(
 
 
     fun create(
-        offset : Offset
+        offset : Offset,
+        granularityHours : Float = this.granularityHours
     ) : TimeTableBlankTap = TimeTableBlankTap(
         columnAt(offset.x),
-        hourAt(offset.y)
+        hourAt(offset.y,granularityHours)
     )
 
     fun columnAt(x: Float): Int? {
@@ -94,7 +95,7 @@ class TimeTableBlankTapFactory(
     }
 
     // 算法：向过去最近的时间靠拢，比如11:40，应该向11:00而不是12:00
-    fun hourAt(y: Float): String? {
+    fun hourAt(y: Float,granularityHours : Float = this.granularityHours): String? {
         try {
             val stepMinutes = (granularityHours * 60f).roundToInt().coerceAtLeast(1)
             val rawHour = yToTime(y, hourPx, startTime, zipTime, zipTimeFactor)

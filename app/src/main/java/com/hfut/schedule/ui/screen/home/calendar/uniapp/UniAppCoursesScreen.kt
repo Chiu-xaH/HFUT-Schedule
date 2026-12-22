@@ -14,7 +14,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -45,9 +44,9 @@ import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.allToTimeTableDataUniApp
 import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTable
 import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTableDetail
+import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTableDragBubbleOriginKey
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.safelySetDate
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
-import com.hfut.schedule.ui.util.state.GlobalEventHolder
 import com.kyant.backdrop.Backdrop
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
@@ -208,13 +207,19 @@ fun UniAppCoursesScreen(
             innerPadding = innerPadding,
             scaleFactor = scaleFactor,
             shaderState = backGroundHaze,
+            scrollState = scrollState,
             onTapBlankRegion = {
                 if(!isExpand) {
                     onRestoreHeight()
                 }
             },
-            onLongTapBlankRegion = {
-                floatingController.push(TimeTablePreviewWindow(items,currentWeek.toInt()))
+            onLongTapBlankRegion = { bean ->
+                navController.push(
+                    AddEventDestination(
+                        startDateTime = Pair(bean.columnIndexToDate(todayRef), bean.time),
+                        origin = TimeTableDragBubbleOriginKey
+                    )
+                )
             },
             onDoubleTapBlankRegion = { bean ->
                 navController.push(

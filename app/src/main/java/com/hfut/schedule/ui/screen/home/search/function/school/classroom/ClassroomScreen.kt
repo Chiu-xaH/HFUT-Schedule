@@ -1097,6 +1097,7 @@ fun ClassroomLessonsScreen(
                             .verticalScroll(scrollState)
                         ,
                         innerPadding = innerPadding,
+                        scrollState = scrollState,
                         onTapBlankRegion = {
                             if(!isExpand) {
                                 smoothToOne(scaleFactor)

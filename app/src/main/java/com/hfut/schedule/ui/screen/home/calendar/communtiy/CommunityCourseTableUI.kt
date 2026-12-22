@@ -43,9 +43,9 @@ import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.allToTimeTableData
 import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTable
 import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTableDetail
+import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.TimeTableDragBubbleOriginKey
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.safelySetDate
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
-import com.hfut.schedule.ui.util.state.GlobalEventHolder
 import com.kyant.backdrop.Backdrop
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
@@ -206,13 +206,23 @@ fun CommunityCourseTableUI(
             scaleFactor = scaleFactor,
             innerPadding = innerPaddings,
             shaderState = backGroundHaze,
+            scrollState = scrollState,
             onTapBlankRegion = {
                 if(!isExpand) {
                     onRestoreHeight()
                 }
             },
-            onLongTapBlankRegion = {
-                floatingController.push(TimeTablePreviewWindow(items,currentWeek.toInt()))
+            onLongTapBlankRegion = { bean ->
+                if(!isFriend) {
+                    navController.push(
+                        AddEventDestination(
+                            startDateTime = Pair(bean.columnIndexToDate(todayRef), bean.time),
+                            origin = TimeTableDragBubbleOriginKey
+                        )
+                    )
+                } else {
+                    floatingController.push(TimeTablePreviewWindow(items,currentWeek.toInt()))
+                }
             },
             onDoubleTapBlankRegion = { bean ->
                 if(!isFriend) {
