@@ -44,6 +44,21 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:assembleRelease --build-cache -PDEV_SIGNING=true
 
+      - name: Rename APKs with dev- prefix
+        run: |
+          cd app/build/outputs/apk/release
+          for f in *.apk; do
+            case "$f" in
+              *arm64-v8a*.apk) name="dev-arm64-v8a.apk" ;;
+              *armeabi-v7a*.apk) name="dev-armeabi-v7a.apk" ;;
+              *x86_64*.apk) name="dev-x86_64.apk" ;;
+              *x86*.apk) name="dev-x86.apk" ;;
+              *) name="dev-universal.apk" ;;
+            esac
+            mv -f "$f" "$name"
+          done
+          ls -l
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
@@ -59,4 +74,12 @@ jobs:
           if ! gh release view Develop > /dev/null 2>&1; then
             gh release create Develop --prerelease --title "Dev" --notes "dev分支自动构建"
           fi
-          gh release upload Develop *.apk --clobber
+          # 清理旧命名的资源文件（保留 dev-* 前缀）
+          gh release view Develop --json assets -q '.assets[].name' | while IFS= read -r asset; do
+            [ -z "$asset" ] && continue
+            case "$asset" in
+              dev-*) ;;
+              *) gh release delete-asset Develop "$asset" -y < /dev/null || true ;;
+            esac
+          done
+          gh release upload Develop dev-*.apk --clobber

@@ -1,5 +1,6 @@
 package com.hfut.schedule.ui.screen.home.calendar.timetable.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -22,6 +23,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,12 +42,16 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.TextUnit
 import com.hfut.schedule.R
+import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
 import com.sharednav.common.helper.NoneRoundShape
+import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.container.component.base.sharedContainer
 import com.xah.container.util.LocalSharedRegistry
+import com.xah.navigation.model.action.ActionType
+import com.xah.navigation.util.LocalNavController
 import com.xah.navigation.util.LocalNavDependencies
 import kotlin.math.roundToInt
 
@@ -69,9 +75,15 @@ fun TimeTableDragUI(
         lastScrollOffset
     }
     SideEffect {
-        if (offset != null) lastOffset = offset
-        if (time != null) lastTime = time
-        if (visible) lastScrollOffset = scrollOffset
+        if (offset != null) {
+            lastOffset = offset
+        }
+        if (time != null) {
+            lastTime = time
+        }
+        if (visible) {
+            lastScrollOffset = scrollOffset
+        }
     }
 
     val displayOffset = offset ?: lastOffset
@@ -92,10 +104,11 @@ fun TimeTableDragUI(
 
     val finalWidth = with(density) { widthPx.toDp() }
 
-    val timeTextSize = LocalNavDependencies.current.get<TextUnit>("timeTextSize")
-    val timeTextLineHeight = LocalNavDependencies.current.get<TextUnit>("timeTextLineHeight")
-    val textSize = LocalNavDependencies.current.get<TextUnit>("textSize")
-    val lineHeight = LocalNavDependencies.current.get<TextUnit>("lineHeight")
+    val dependencies = LocalNavDependencies.current
+    val timeTextSize = dependencies.get<TextUnit>("timeTextSize")
+    val timeTextLineHeight = dependencies.get<TextUnit>("timeTextLineHeight")
+    val textSize = dependencies.get<TextUnit>("textSize")
+    val lineHeight = dependencies.get<TextUnit>("lineHeight")
 
     AnimatedVisibility(
         visible = visible,
@@ -105,12 +118,20 @@ fun TimeTableDragUI(
             .offset { IntOffset(x.roundToInt(), y.roundToInt()) },
     ) {
         val sharedRegistry = LocalSharedRegistry.current
+        val navController = LocalNavController.current
         val sharedKey = remember { AddEventDestination(origin = TimeTableDragBubbleOriginKey).key }
 
         DisposableEffect(Unit) {
             // 一次性，用后（PUSH后）即可销毁
             onDispose {
                 sharedRegistry.unregister(sharedKey)
+            }
+        }
+
+        if(navController.isTransitioning) {
+            BackHandler {
+                showToast("受场景限制，此处禁止打断动画")
+                LogUtil.debug("禁止打断动画")
             }
         }
 
@@ -182,7 +203,7 @@ fun TimeTableDragUI(
                         spotColor = MaterialTheme.colorScheme.surface
                     )
                     .background(color.first, CircleShape)
-                    .padding(horizontal = CARD_NORMAL_DP*2, vertical = CARD_NORMAL_DP),
+                    .padding(horizontal = CARD_NORMAL_DP * 2, vertical = CARD_NORMAL_DP),
             )
         }
     }

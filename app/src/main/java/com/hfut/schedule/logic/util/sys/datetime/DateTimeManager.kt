@@ -283,10 +283,20 @@ object DateTimeManager {
 
     fun getMinutesBetweenDesc(time: Pair<String, String>) : String? {
         val minutes = getMinutesBetween(time) ?: return null
-        return if(minutes > 60L) {
-            "${minutes/60L}小时${minutes%60L}分钟"
+        val minute = minutes % 60L
+        val hour = minutes / 60L
+        return if(minute == 0L) {
+            if(hour == 0L) {
+                "0分钟"
+            } else {
+                "${hour}小时"
+            }
         } else {
-            "${minutes}分钟"
+            if(hour == 0L) {
+                "${minute}分钟"
+            } else {
+                "${hour}小时${minute}分钟"
+            }
         }
     }
 }

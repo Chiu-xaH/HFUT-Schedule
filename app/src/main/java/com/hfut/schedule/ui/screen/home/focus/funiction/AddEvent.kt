@@ -1125,7 +1125,7 @@ private fun AddEventUI(
                                         item.time.first + "~" + item.time.second + " (${DateTimeManager.getMinutesBetweenDesc(item.time)})"
                                     }
                                     Text(
-                                        item.date.second.ifEmpty { "----" } +  (thisWeekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + thisTimeStr
+                                        item.date.second.ifEmpty { "----" } +  (thisWeekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +"\n" + thisTimeStr
                                     )
                                 },
                                 leadingContent = {
@@ -1180,6 +1180,7 @@ private fun AddEventUI(
                 }
             } else {
                 val timePart = timeParts[0]
+                val isNew = timePart.eventId == null
                 var thisShowSelectDateDialog by remember { mutableStateOf(false) }
                 var thisShowSelectTimeDialog by remember { mutableStateOf(false) }
 
@@ -1212,7 +1213,7 @@ private fun AddEventUI(
                     var thisDisplaySelector by remember { mutableStateOf(false) }
                     CustomTextField(
                         input = timePart.description,
-                        label = { Text("备注(可为空)") },
+                        label = { Text("备注(选填)") },
                         singleLine = false,
                         shape = NoneRoundShape,
                         colors = TextFieldDefaults.colors().copy(
@@ -1257,10 +1258,18 @@ private fun AddEventUI(
                     TransplantListItem(
                         headlineContent = {
                             Text(
-                                "结束 ${timePart.date.second +  (weekInfoEnd?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + timePart.time.second}"
+                                "结束\n${timePart.date.second +  (weekInfoEnd?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + timePart.time.second}"
                             )
                         },
-                        leadingContent = { Icon(painterResource(R.drawable.schedule),null) }
+                        leadingContent = {
+                            Icon(
+                                painterResource(
+                                    if(isNew) R.drawable.more_time
+                                    else R.drawable.schedule
+                                ),
+                                null
+                            )
+                        }
                     )
                     BottomTextButtonGroup(
                         listOf(

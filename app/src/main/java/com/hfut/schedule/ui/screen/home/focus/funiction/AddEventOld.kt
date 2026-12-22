@@ -750,10 +750,10 @@ private fun AddEventUIOld(
                                     } else if(time.first == time.second) {
                                         time.first
                                     } else {
-                                        time.first + "~" + time.second + " (${DateTimeManager.getMinutesBetweenDesc(item.time)})"
+                                        time.first + "~" + time.second + " (${DateTimeManager.getMinutesBetweenDesc(time)})"
                                     }
                                     Text(
-                                        date.second.ifEmpty { "----" } +  (weekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + timeStr
+                                        date.second.ifEmpty { "----" } +  (weekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +"\n" + timeStr
                                     )
                                 },
                                 leadingContent = { Icon(painterResource(R.drawable.schedule),null) }
@@ -806,7 +806,7 @@ private fun AddEventUIOld(
                     var displaySelector by remember { mutableStateOf(false) }
                     CustomTextField(
                         input = description,
-                        label = { Text("备注(可为空)") },
+                        label = { Text("备注(选填)") },
                         singleLine = false,
                         shape = NoneRoundShape,
                         colors = TextFieldDefaults.colors().copy(
@@ -851,7 +851,7 @@ private fun AddEventUIOld(
                     TransplantListItem(
                         headlineContent = {
                             Text(
-                                "结束 ${date.second +  (weekInfoEnd?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + time.second}"
+                                "结束\n${date.second +  (weekInfoEnd?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + time.second}"
                             )
                         },
                         leadingContent = { Icon(painterResource(R.drawable.schedule),null) }
