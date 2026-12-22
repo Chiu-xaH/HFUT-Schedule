@@ -260,4 +260,33 @@ object DateTimeManager {
         }
     }
     fun isOnWeekend() = dayWeek == 6 || dayWeek == 0
+
+
+    fun addMinutes(time: String,minutesToAdd : Long = MyApplication.MINUTES_DURATION_OF_EACH_PERIOD.toLong()): String? = try {
+        val formatter = DateTimeFormatter.ofPattern("HH:mm")
+        LocalTime.parse(time, formatter).plusMinutes(minutesToAdd).format(formatter)
+    } catch (e : Exception) {
+        LogUtil.error(e)
+        null
+    }
+
+    // 计算两个HH:MM的分钟数
+    fun getMinutesBetween(time : Pair<String,String>) = try {
+        val formatter = DateTimeFormatter.ofPattern("HH:mm")
+        val first = LocalTime.parse(time.first, formatter)
+        val second = LocalTime.parse(time.second, formatter)
+        (second.hour * 60 + second.minute) - (first.hour * 60 + first.minute)
+    } catch (e : Exception) {
+        LogUtil.error(e)
+        null
+    }
+
+    fun getMinutesBetweenDesc(time: Pair<String, String>) : String? {
+        val minutes = getMinutesBetween(time) ?: return null
+        return if(minutes > 60L) {
+            "${minutes/60L}小时${minutes%60L}分钟"
+        } else {
+            "${minutes}分钟"
+        }
+    }
 }

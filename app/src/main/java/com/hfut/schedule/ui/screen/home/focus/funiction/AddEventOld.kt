@@ -392,7 +392,7 @@ private fun AddEventUIOld(
     var description by remember { mutableStateOf(EMPTY_STRING) }
     var remark by remember { mutableStateOf(EMPTY_STRING) }
 
-    var time by remember { mutableStateOf(Pair(startDateTime?.second ?: EMPTY_STRING,startDateTime?.second ?: EMPTY_STRING)) }
+    var time by remember { mutableStateOf(Pair(startDateTime?.second ?: EMPTY_STRING,startDateTime?.second?.let { DateTimeManager.addMinutes(it) } ?: EMPTY_STRING)) }
     var date by remember { mutableStateOf(Pair(startDateTime?.first ?: EMPTY_STRING,startDateTime?.first ?: EMPTY_STRING)) }
     val timeParts = remember { mutableStateListOf(TimePartOld()) }
 
@@ -750,7 +750,7 @@ private fun AddEventUIOld(
                                     } else if(time.first == time.second) {
                                         time.first
                                     } else {
-                                        time.first + "~" + time.second
+                                        time.first + "~" + time.second + " (${DateTimeManager.getMinutesBetweenDesc(item.time)})"
                                     }
                                     Text(
                                         date.second.ifEmpty { "----" } +  (weekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + timeStr

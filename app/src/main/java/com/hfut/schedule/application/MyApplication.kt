@@ -111,6 +111,8 @@ class MyApplication : Application() {
         const val DEFAULT_MAX_FREE_FLOW = 200
         // 最大周
         const val MAX_WEEK = 20
+        // 一节课时长
+        const val MINUTES_DURATION_OF_EACH_PERIOD = 45
         // 三个校区的经纬度 来自高德地图坐标拾取器
         val campusLocations by lazy {
             mapOf(

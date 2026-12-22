@@ -126,7 +126,6 @@ import com.hfut.schedule.ui.component.container.ComponentStack
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
-import com.hfut.schedule.ui.component.container.largeCardColor
 import com.hfut.schedule.ui.component.dialog.DatePickerDialog
 import com.hfut.schedule.ui.component.dialog.DateRangePickerDialog
 import com.hfut.schedule.ui.component.dialog.LittleDialog
@@ -752,7 +751,7 @@ private fun AddEventUI(
         }
         val head = timeParts[0]
         head.date = Pair(startDateTime?.first ?: EMPTY_STRING,startDateTime?.first ?: EMPTY_STRING)
-        head.time = Pair(startDateTime?.second ?: EMPTY_STRING,startDateTime?.second ?: EMPTY_STRING)
+        head.time = Pair(startDateTime?.second ?: EMPTY_STRING,startDateTime?.second?.let { DateTimeManager.addMinutes(it) } ?: EMPTY_STRING)
     }
 
     var showSupabaseDialog by remember { mutableStateOf(false) }
@@ -1123,7 +1122,7 @@ private fun AddEventUI(
                                     } else if(item.time.first == item.time.second) {
                                         item.time.first
                                     } else {
-                                        item.time.first + "~" + item.time.second
+                                        item.time.first + "~" + item.time.second + " (${DateTimeManager.getMinutesBetweenDesc(item.time)})"
                                     }
                                     Text(
                                         item.date.second.ifEmpty { "----" } +  (thisWeekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +" " + thisTimeStr
