@@ -52,7 +52,7 @@ import com.hfut.schedule.ui.screen.home.calendar.jxglstu.CourseDetailOrigin
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableItem
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
 import com.hfut.schedule.ui.screen.home.search.function.other.life.LifeBarItems
-import com.hfut.schedule.ui.util.layout.measureDpSize
+import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
@@ -252,7 +252,7 @@ data class TimeTableSquareWindow(
                                 Modifier
                                     .align(Alignment.TopEnd)
                                     .padding(APP_HORIZONTAL_DP/2)
-                                    .measureDpSize { _,h -> innerPadding = h }
+                                    .onSizeChangedDp { _, h -> innerPadding = h }
                             ,
                             onClick = {
                                 floatingController.pop()

@@ -287,7 +287,7 @@ object DateTimeManager {
         val hour = minutes / 60L
         return if(minute == 0L) {
             if(hour == 0L) {
-                "0分钟"
+                null
             } else {
                 "${hour}小时"
             }

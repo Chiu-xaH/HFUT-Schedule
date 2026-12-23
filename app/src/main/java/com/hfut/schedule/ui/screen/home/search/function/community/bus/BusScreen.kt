@@ -51,7 +51,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -90,6 +89,7 @@ import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
+import com.hfut.schedule.ui.util.layout.onSizeChangedPx
 import com.hfut.schedule.ui.util.nav2Composable
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.hfut.schedule.ui.util.navigation.currentRouteWithoutArgs
@@ -282,8 +282,8 @@ fun BusScreen(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .height(10.dp)
-                                                    .onSizeChanged {
-                                                        barWidthPx = it.width.toFloat()
+                                                    .onSizeChangedPx { width, _ ->
+                                                        barWidthPx = width.toFloat()
                                                     }
                                                     .background(
 //                                                            Brush.linearGradient(
@@ -930,8 +930,8 @@ private fun BusPathUI(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(10.dp)
-                        .onSizeChanged {
-                            barWidthPx = it.width.toFloat()
+                        .onSizeChangedPx { width, _ ->
+                            barWidthPx = width.toFloat()
                         }
                         .background(
                             Brush.linearGradient(

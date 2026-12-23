@@ -44,7 +44,7 @@ import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableItem
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableType
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.parseTimeToFloat
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.timeToY
-import com.hfut.schedule.ui.util.layout.measureDpSize
+import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.ColumnVertical
@@ -125,7 +125,7 @@ fun TimeTablePreview(
                     Modifier
                         .align(Alignment.TopEnd)
                         .padding(APP_HORIZONTAL_DP/2)
-                        .measureDpSize { _,h -> innerPadding = h }
+                        .onSizeChangedDp { _, h -> innerPadding = h }
                 ,
                 onClick = {
                     controller.pop()

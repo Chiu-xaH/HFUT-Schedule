@@ -35,11 +35,13 @@ import androidx.compose.ui.window.Dialog
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.ui.component.divider.PaddingHorizontalDivider
 import com.hfut.schedule.ui.component.input.WheelPicker
+import com.hfut.schedule.ui.component.input.rememberWheelPickerState
 import com.hfut.schedule.ui.screen.home.calendar.common.dateToWeek
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.hfut.schedule.ui.screen.home.focus.funiction.parseTimeItem
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.logic.util.isNotNullAndEmptyAndBlank
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -241,7 +243,7 @@ fun TimeRangePicker(
     LaunchedEffect(startTime,endTime) {
         // 判定时间合法性
         enabled = if(isSchedule) {
-            endTime != null && startTime <= endTime!!
+            startTime.isNotNullAndEmptyAndBlank() && endTime.isNotNullAndEmptyAndBlank() && startTime <= endTime!!
         } else {
             endTime != null
         }
@@ -322,8 +324,17 @@ fun TimePicker(
     var hour by remember { mutableStateOf(init[0]) }
     var min by remember { mutableStateOf(init[1]) }
 
-    LaunchedEffect(hour,min) {
-        onSelected(parseTimeItem(hour) + ":" + parseTimeItem(min))
+    // 滚动时不返回数据
+    val hourPickerState = rememberWheelPickerState()
+    val minutePickerState = rememberWheelPickerState()
+    val canReturnData = !hourPickerState.isScrolling && !minutePickerState.isScrolling
+
+    LaunchedEffect(hour,min,canReturnData) {
+        if(canReturnData) {
+            onSelected(parseTimeItem(hour) + ":" + parseTimeItem(min))
+        } else {
+            onSelected(EMPTY_STRING)
+        }
     }
 
     val hours = remember { (0..23).toList() }
@@ -338,11 +349,11 @@ fun TimePicker(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
     ) {
-
         // 小时
         WheelPicker(
             data = hours,
             initialSelectedIndex = init[0],
+            state = hourPickerState,
             modifier = Modifier.weight(1f),
             onSelect = { _, h ->
                 hour = h
@@ -365,6 +376,7 @@ fun TimePicker(
         WheelPicker(
             data = minutes,
             initialSelectedIndex = minutes.indexOf(init[1]).coerceAtLeast(0),
+            state = minutePickerState,
             modifier = Modifier.weight(1f),
             onSelect = { _, m ->
                 min = m

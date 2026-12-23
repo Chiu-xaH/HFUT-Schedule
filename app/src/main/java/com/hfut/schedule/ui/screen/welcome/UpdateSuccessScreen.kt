@@ -65,7 +65,7 @@ import com.hfut.schedule.ui.component.text.AnimatedTextCarousel
 import com.hfut.schedule.ui.nav.destination.HomeDestination
 import com.hfut.schedule.ui.nav.destination.VersionInfoDestination
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
-import com.hfut.schedule.ui.util.layout.measureDpSize
+import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.EMPTY_STRING
@@ -252,7 +252,7 @@ private fun PhoneFrame(modifier: Modifier = Modifier,cornerRadius : Float,stroke
     var width by remember { mutableStateOf(0.dp) }
 
     Box(
-        modifier = modifier.measureDpSize { w,_ -> width = w },
+        modifier = modifier.onSizeChangedDp { w, _ -> width = w },
         contentAlignment = Alignment.Center
     ) {
         val height = width*2

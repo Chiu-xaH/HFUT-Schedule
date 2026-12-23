@@ -89,7 +89,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -191,6 +190,7 @@ import com.hfut.schedule.ui.style.special.topBarBlur
 import com.hfut.schedule.ui.theme.Theme
 import com.hfut.schedule.ui.theme.warnColor
 import com.hfut.schedule.ui.util.isThemeDark
+import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.hfut.schedule.ui.util.loadBitmap
 import com.hfut.schedule.ui.util.nav2Composable
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
@@ -1366,10 +1366,11 @@ fun SearchEditScreen() {
         .hazeSource(hazeState)) {
         MediumTopAppBar(
             modifier = Modifier.let {
-                if(show) it
-                else {
-                    it.onSizeChanged {
-                        if(it.height != 0) {
+                if(show) {
+                    it
+                } else {
+                    it.onSizeChangedDp { _, height ->
+                        if(height != 0.dp) {
                             show = true
                         }
                     }

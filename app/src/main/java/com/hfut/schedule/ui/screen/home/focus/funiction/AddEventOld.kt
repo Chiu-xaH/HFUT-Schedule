@@ -133,7 +133,7 @@ import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
-import com.hfut.schedule.ui.util.layout.measureDpSize
+import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.sharednav.common.helper.NoneRoundShape
@@ -152,8 +152,10 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.common.ui.util.text
 import com.xah.container.component.base.SharedContainer
+import com.xah.container.util.LocalSharedRegistry
 import com.xah.navigation.model.action.LaunchMode
 import com.xah.navigation.util.LocalNavController
+import com.xah.navigation.util.LocalNavStackEntry
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -183,6 +185,8 @@ fun AddEventScreenOld(
     val context = LocalContext.current
     val backDrop = rememberLayerBackdrop()
     val hazeState = rememberHazeBlur()
+    val sharedRegistry = LocalSharedRegistry.current
+    val sharedContainerKey = LocalNavStackEntry.current?.destination?.key
 
     if(showDialog) {
         LittleDialog(
@@ -193,6 +197,9 @@ fun AddEventScreenOld(
                         async { DataBaseManager.customEventDao.del(eventId) }.await()
                         launch { showDialog = false }
                         launch(Dispatchers.Main) {
+                            sharedContainerKey?.let {
+                                sharedRegistry.unregister(it)
+                            }
                             navController.pop()
                         }
                     }
@@ -555,7 +562,7 @@ private fun AddEventUIOld(
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .measureDpSize { _, h ->
+                .onSizeChangedDp { _, h ->
                     bottomHeight = h
                 }
                 .align(Alignment.BottomCenter)
@@ -750,7 +757,7 @@ private fun AddEventUIOld(
                                     } else if(time.first == time.second) {
                                         time.first
                                     } else {
-                                        time.first + "~" + time.second + " (${DateTimeManager.getMinutesBetweenDesc(time)})"
+                                        time.first + "~" + time.second + (DateTimeManager.getMinutesBetweenDesc(time)?.let { " ($it)" } ?: EMPTY_STRING)
                                     }
                                     Text(
                                         date.second.ifEmpty { "----" } +  (weekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +"\n" + timeStr
@@ -760,18 +767,12 @@ private fun AddEventUIOld(
                             )
                             BottomTextButtonGroup(
                                 listOf(
-//                            CardBottomButton("清空",isScheduleType && dates.isNotEmpty(), errorColor = true) {
-//                                dates.clear()
-//                            },
                                     CardBottomButton("选择日期") {
                                         showSelectDateDialog = true
                                     },
                                     CardBottomButton("选择时间") {
                                         showSelectTimeDialog = true
                                     },
-//                                CardBottomButton("复制", show = false) {
-//                                    showDevelopingToast()
-//                                },
                                     CardBottomButton("删除", errorColor = true, show = timeParts.size != 1) {
                                         timeParts.removeAt(index)
                                     }

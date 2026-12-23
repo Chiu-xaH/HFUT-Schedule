@@ -58,7 +58,7 @@ import com.hfut.schedule.ui.nav.destination.HomeDestination
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
 import com.hfut.schedule.ui.nav.effect.CONTROL_CENTER_ALPHA
 import com.hfut.schedule.ui.screen.home.cube.screen.SharedAppearanceSettingsScreen
-import com.hfut.schedule.ui.util.layout.measureDpSize
+import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
@@ -144,7 +144,7 @@ fun ControlCenterScreen() {
                                             showToast("已回到首页")
                                         }
                                     },
-                                    modifier = Modifier.measureDpSize { _,h -> height = h },
+                                    modifier = Modifier.onSizeChangedDp { _, h -> height = h },
                                     colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor =  MaterialTheme.colorScheme.errorContainer.copy(.75f))
                                 ) {
                                     Icon(

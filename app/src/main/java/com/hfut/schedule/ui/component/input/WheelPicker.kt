@@ -14,11 +14,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -40,6 +45,15 @@ import kotlin.math.roundToInt
 private const val visibleCount = 3
 private const val height = 120
 
+@Stable
+class WheelPickerState {
+    var isScrolling by mutableStateOf(false)
+        internal set
+}
+
+@Composable
+fun rememberWheelPickerState(): WheelPickerState = remember { WheelPickerState() }
+
 /**
  * 通用滚轮组件
  */
@@ -53,6 +67,7 @@ fun <T> WheelPicker(
     selectedColor : Color = MaterialTheme.colorScheme.surfaceContainer,
     selectedShape : Shape = MaterialTheme.shapes.medium,
     enableInfiniteScroll : Boolean? = null,
+    state: WheelPickerState = rememberWheelPickerState(),
     onSelect: (index: Int, item: T) -> Unit,
     content: @Composable (item: T) -> Unit,
 ) {
@@ -85,6 +100,13 @@ fun <T> WheelPicker(
             initialFirstVisibleItemScrollOffset = ((itemHeightPx - pickerHeightPx) / 2).roundToInt(),
         )
         val layoutInfo by remember { derivedStateOf { listState.layoutInfo } }
+
+        // 将内部滚动状态同步给外部
+        LaunchedEffect(listState, state) {
+            snapshotFlow { listState.isScrollInProgress }.collect {
+                state.isScrolling = it
+            }
+        }
 
         // 手势处理
         val nestedScrollConnection = remember(listState, finalEnableInfinite) {

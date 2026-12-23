@@ -73,7 +73,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.SubcomposeLayout
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -89,6 +88,7 @@ import androidx.compose.ui.unit.dp
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.style.special.canLayerBlur
 import com.hfut.schedule.ui.util.ICON_DEFAULT_SIZE
+import com.hfut.schedule.ui.util.layout.onSizeChangedPx
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
@@ -464,7 +464,7 @@ fun NavigationBar(
             Box(
                 modifier = hazeModifier
                     .fillMaxSize()
-                    .onSizeChanged { measuredWidth = it.width }
+                    .onSizeChangedPx { width, _ -> measuredWidth = width }
                     .pointerInput(
                         geometry,
                         hapticsEnabled,
@@ -995,7 +995,7 @@ private fun NavigationBarItemCell(
             .fillMaxHeight()
             .then(
                 if (onWidthChanged != null) {
-                    Modifier.onSizeChanged { onWidthChanged(index, it.width) }
+                    Modifier.onSizeChangedPx { width, _ -> onWidthChanged(index, width) }
                 } else {
                     Modifier
                 },

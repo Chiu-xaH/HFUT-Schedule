@@ -42,7 +42,7 @@ import com.hfut.schedule.ui.nav.window.base.FloatingWindow
 import com.hfut.schedule.ui.theme.errorColor
 import com.hfut.schedule.ui.theme.greenColor
 import com.hfut.schedule.ui.theme.warnColor
-import com.hfut.schedule.ui.util.layout.measureDpSize
+import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.hjq.device.compat.DeviceOs
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.sharednav.common.helper.NoneRoundShape
@@ -222,7 +222,7 @@ object AppEnvWarningWindow: FloatingWindow() {
                                 Modifier
                                     .align(Alignment.TopEnd)
                                     .padding(APP_HORIZONTAL_DP/2)
-                                    .measureDpSize { _,h -> innerPadding = h }
+                                    .onSizeChangedDp { _, h -> innerPadding = h }
                             ,
                             onClick = {
                                 controller.pop()

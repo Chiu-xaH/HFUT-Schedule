@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +24,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,24 +33,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
+import com.hfut.schedule.ui.util.layout.onSizeChangedPx
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.container.component.base.sharedContainer
 import com.xah.container.util.LocalSharedRegistry
-import com.xah.navigation.model.action.ActionType
 import com.xah.navigation.util.LocalNavController
 import com.xah.navigation.util.LocalNavDependencies
 import kotlin.math.roundToInt
@@ -113,15 +115,17 @@ fun TimeTableDragUI(
     AnimatedVisibility(
         visible = visible,
         enter = scaleIn() + fadeIn(),
-        exit = scaleOut() + fadeOut(),
+        exit = scaleOut(targetScale = 1.5f) + fadeOut(),
         modifier = Modifier
             .offset { IntOffset(x.roundToInt(), y.roundToInt()) },
     ) {
         val sharedRegistry = LocalSharedRegistry.current
         val navController = LocalNavController.current
         val sharedKey = remember { AddEventDestination(origin = TimeTableDragBubbleOriginKey).key }
+        val hapticFeedback = LocalHapticFeedback.current
 
         DisposableEffect(Unit) {
+            hapticFeedback.performHapticFeedback(HapticFeedbackType.Confirm)
             // 一次性，用后（PUSH后）即可销毁
             onDispose {
                 sharedRegistry.unregister(sharedKey)
@@ -138,7 +142,9 @@ fun TimeTableDragUI(
         Surface(
             modifier = Modifier
                 .width(finalWidth)
-                .onSizeChanged { bubbleSize = it }
+                .onSizeChangedPx {
+                    bubbleSize = it
+                }
                 .shadow(
                     elevation = APP_HORIZONTAL_DP,
                     shape = MaterialTheme.shapes.extraSmall,
@@ -183,12 +189,14 @@ fun TimeTableDragUI(
         // 时间气泡 顶部中央
         AnimatedVisibility(
             visible = visible,
-            enter = scaleIn() + fadeIn(),
-            exit = scaleOut() + fadeOut(),
+            enter = slideInVertically { height -> height }  + fadeIn(),
+            exit = scaleOut(targetScale = 1.5f) + fadeOut(),
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .offset { IntOffset(0, scrollOffset.roundToInt()) },
         ) {
+            val isAnimating = this.transition.isRunning
+
             Text(
                 text = displayTime,
                 fontSize = textSize,
@@ -197,7 +205,7 @@ fun TimeTableDragUI(
                 color = color.second,
                 modifier = Modifier
                     .shadow(
-                        elevation = APP_HORIZONTAL_DP,
+                        elevation = if(isAnimating) 0.dp else APP_HORIZONTAL_DP,
                         shape = CircleShape,
                         ambientColor = MaterialTheme.colorScheme.surface,
                         spotColor = MaterialTheme.colorScheme.surface

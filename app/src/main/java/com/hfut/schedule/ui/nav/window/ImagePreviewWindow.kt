@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,17 +29,17 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.toSize
-import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.PermissionSet
 import com.hfut.schedule.ui.component.dialog.LittleDialog
 import com.hfut.schedule.ui.nav.window.base.FloatingWindow
 import com.hfut.schedule.ui.screen.xwx.saveImageToFile
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
+import com.hfut.schedule.ui.util.layout.onSizeChangedPx
+import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.ui.style.align.CenterScreen
 import com.xah.common.ui.util.text
 import com.xah.container.component.base.SharedContent
 import com.xah.container.model.ContentStrategy
-import com.sharednav.common.helper.NoneRoundShape
 import com.xah.floating.util.LocalFloatingController
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
@@ -133,7 +132,9 @@ private fun ZoomableImage(
         modifier = modifier
             .hazeSource(hazeState)
             .fillMaxSize()
-            .onSizeChanged { containerSize = it }
+            .onSizeChangedPx {
+                containerSize = it
+            }
             .pointerInput(Unit) {
                 detectTapGestures(
                     onTap = { tap ->
@@ -228,7 +229,7 @@ private fun ZoomableImage(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(aspectRatio)
-                .onSizeChanged {
+                .onSizeChangedPx {
                     baseImageSize = it
                 }
 //                .onGloballyPositioned {

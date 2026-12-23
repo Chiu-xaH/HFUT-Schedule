@@ -32,7 +32,7 @@ import com.hfut.schedule.ui.component.container.cardNormalColor
 import com.hfut.schedule.ui.component.status.DevelopingIcon
 import com.hfut.schedule.ui.component.text.AutoSizeText
 import com.hfut.schedule.ui.nav.window.base.FloatingWindow
-import com.hfut.schedule.ui.util.layout.measureDpSize
+import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
@@ -104,7 +104,7 @@ data class PlaceAppointmentOccupiedDetailWindow(
                                 Modifier
                                     .align(Alignment.TopEnd)
                                     .padding(APP_HORIZONTAL_DP / 2)
-                                    .measureDpSize { _, h -> innerPadding = h }
+                                    .onSizeChangedDp { _, h -> innerPadding = h }
                             ,
                             onClick = {
                                 floatingController.pop()

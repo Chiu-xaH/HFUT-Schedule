@@ -154,7 +154,7 @@ import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
-import com.hfut.schedule.ui.util.layout.measureDpSize
+import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -162,6 +162,7 @@ import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.model.Campus
 import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.isNotEmptyAndBlank
 import com.xah.common.logic.util.isNotNullAndEmptyAndBlank
 import com.xah.common.logic.util.isNullOrEmptyOrBlank
@@ -177,8 +178,10 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.common.ui.style.padding.navigationBarHeightPadding
 import com.xah.common.ui.util.text
+import com.xah.container.util.LocalSharedRegistry
 import com.xah.navigation.model.action.LaunchMode
 import com.xah.navigation.util.LocalNavController
+import com.xah.navigation.util.LocalNavStackEntry
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -305,6 +308,8 @@ fun AddEventScreen(
     val backDrop = rememberLayerBackdrop()
     val hazeState = rememberHazeBlur()
     var searchedIds by remember { mutableStateOf(emptyList<Int>()) }
+    val sharedRegistry = LocalSharedRegistry.current
+    val sharedContainerKey = LocalNavStackEntry.current?.destination?.key
 
     if(showDialog) {
         LittleDialog(
@@ -316,6 +321,9 @@ fun AddEventScreen(
                             async { DataBaseManager.customEventDao.del(id) }.await()
                             launch { showDialog = false }
                             launch(Dispatchers.Main) {
+                                sharedContainerKey?.let {
+                                    sharedRegistry.unregister(it)
+                                }
                                 navController.pop()
                             }
                         }
@@ -914,7 +922,7 @@ private fun AddEventUI(
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .measureDpSize { _, h ->
+                .onSizeChangedDp { _, h ->
                     bottomHeight = h
                 }
                 .align(Alignment.BottomCenter)
@@ -1122,7 +1130,7 @@ private fun AddEventUI(
                                     } else if(item.time.first == item.time.second) {
                                         item.time.first
                                     } else {
-                                        item.time.first + "~" + item.time.second + " (${DateTimeManager.getMinutesBetweenDesc(item.time)})"
+                                        item.time.first + "~" + item.time.second + (DateTimeManager.getMinutesBetweenDesc(item.time)?.let { " ($it)" } ?: EMPTY_STRING)
                                     }
                                     Text(
                                         item.date.second.ifEmpty { "----" } +  (thisWeekInfoStart?.let { " (第${it.first}周 周${numToChinese(it.second)})" } ?: EMPTY_STRING) +"\n" + thisTimeStr
