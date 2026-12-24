@@ -121,6 +121,11 @@ fun MainHost(
 
     LaunchedEffect(transition) {
         navigationController.transitionLevel = transitionLevels.find { it.levelNum == transition } ?: EffectLevel.LOW
+        if(navigationController.transitionLevel == EffectLevel.HIGH) {
+            navigationController.blurSamplingRate = 1/2f
+        } else {
+            navigationController.blurSamplingRate = 1f
+        }
     }
 
     LaunchedEffect(motionBlur) {

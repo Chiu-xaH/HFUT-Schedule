@@ -66,8 +66,7 @@ fun VersionInfo() {
 //        UpdateItems("新增 为Android 12设备适配课程表使用背景时的组件模糊效果")
 //        UpdateItems("新增 添加时间段日程支持多选日期")
 //        UpdateItems("新增 使用提示","位于 选项-维护与关于",to = To.Screen(TipsDestination))//
-        UpdateItems("新增 在课程表空白区域长按可拖拽添加日程")//
-        UpdateItems("修复 切换城市未重新获取气象预警的Bug")//
+        UpdateItems("优化 转场动画特效等级最高时的性能","降低了背景模糊时采样的分辨率,以画面质量换取性能开销", type = UpdateType.PERFORMANCE)
         UpdateItems("优化 部分界面的显示")//
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
 //        UpdateItems("新增 语言切换功能","位于 选项-偏好与配置-语言，支持中英文",to = To.Screen(SettingsConfigurationDestination))

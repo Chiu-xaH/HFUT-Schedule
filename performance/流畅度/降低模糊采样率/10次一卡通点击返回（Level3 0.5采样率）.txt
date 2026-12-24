@@ -1,0 +1,166 @@
+PS C:\Users\赵思涵> adb shell dumpsys gfxinfo com.hfut.schedule
+Applications Graphics Acceleration Info:
+Uptime: 3236434 Realtime: 3236434
+
+** Graphics info for pid 19417 [com.hfut.schedule] **
+
+Stats since: 3215084908408ns
+Total frames rendered: 2170
+Janky frames: 0 (0.00%)
+Janky frames (legacy): 1548 (71.34%)
+50th percentile: 20ms
+90th percentile: 38ms
+95th percentile: 53ms
+99th percentile: 125ms
+Number Missed Vsync: 0
+Number High input latency: 4340
+Number Slow UI thread: 0
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 0
+Number Frame deadline missed: 0
+Number Frame deadline missed (legacy): 0
+HISTOGRAM: 5ms=0 6ms=0 7ms=2 8ms=16 9ms=26 10ms=16 11ms=68 12ms=42 13ms=74 14ms=56 15ms=58 16ms=72 17ms=140 18ms=250 19ms=252 20ms=224 21ms=114 22ms=66 23ms=24 24ms=24 25ms=30 26ms=18 27ms=28 28ms=34 29ms=44 30ms=48 31ms=46 32ms=70 34ms=62 36ms=42 38ms=20 40ms=24 42ms=20 44ms=14 46ms=8 48ms=14 53ms=16 57ms=12 61ms=6 65ms=10 69ms=16 73ms=8 77ms=10 81ms=2 85ms=2 89ms=2 93ms=0 97ms=0 101ms=6 105ms=4 109ms=4 113ms=0 117ms=2 121ms=0 125ms=6 129ms=4 133ms=0 150ms=14 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 9ms
+90th gpu percentile: 16ms
+95th gpu percentile: 17ms
+99th gpu percentile: 19ms
+GPU HISTOGRAM: 1ms=0 2ms=0 3ms=18 4ms=46 5ms=66 6ms=56 7ms=196 8ms=386 9ms=420 10ms=270 11ms=122 12ms=160 13ms=84 14ms=52 15ms=60 16ms=84 17ms=62 18ms=52 19ms=18 20ms=14 21ms=4 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0
+
+Pipeline=Skia (OpenGL)
+Memory policy:
+  Max surface area: 2527200
+  Max resource usage: 363.92MB (x48)
+  Background retention: 50% (altUiHidden = true)
+  GPU Context timeout: 10
+Contexts: 1 (stopped = 0)
+CPU Caches:
+  Glyph Cache: 13.28 MB (1 entry)
+  Glyph Count: 632
+Total CPU memory usage:
+  13920492 bytes, 13.28 MB (0.00 bytes is purgeable)
+GPU Caches:
+  Other:
+    Other: 30.02 KB (1 entry)
+    StencilAttachment: 4.27 MB (8 entries)
+    Buffer Object: 38.94 KB (7 entries)
+  Image:
+    Texture: 2.73 MB (424 entries)
+  Scratch:
+    Texture: 14.58 MB (142 entries)
+    Buffer Object: 78.00 KB (2 entries)
+    RenderTarget: 131.48 MB (109 entries)
+Total GPU memory usage:
+  160646496 bytes, 153.20 MB (136.14 MB is purgeable)
+Pipeline Cache: inactiveDetail dimensions:
+RenderTarget:                           131072          {512x256}       19
+RenderTarget:                           65536           {256x256}       14
+RenderTarget:                           786432          {1024x192}      6
+RenderTarget:                           131072          {1024x128}      1
+RenderTarget:                           131072          {256x512}       14
+RenderTarget:                           262144          {1024x256}      2
+Buffer Object:                          30720           {0x0}   1
+RenderTarget:                           65536           {128x128}       12
+Texture:                                128             {128x1} 1
+Buffer Object:                          49152           {0x0}   1
+Texture:                                2097152         {2048x1024}     3
+RenderTarget:                           16384           {128x128}       2
+Texture:                                4356            {66x66} 504
+RenderTarget:                           3145728         {1536x512}      2
+RenderTarget:                           32768           {256x128}       4
+Texture:                                3025            {55x55} 7
+RenderTarget:                           1048576         {1024x256}      2
+Texture:                                3364            {58x58} 7
+Texture:                                4900            {70x70} 8
+RenderTarget:                           2359296         {1152x512}      1
+Texture:                                2704            {52x52} 2
+Buffer Object:                          36864           {0x0}   1
+StencilAttachment:                              524288          {512x256}       1
+StencilAttachment:                              262144          {512x128}       1
+StencilAttachment:                              131072          {256x128}       1
+StencilAttachment:                              262144          {256x256}       1
+StencilAttachment:                              131072          {128x256}       1
+StencilAttachment:                              16384           {64x64} 1
+StencilAttachment:                              1048576         {512x512}       1
+Buffer Object:                          186             {0x0}   1
+Buffer Object:                          264             {0x0}   1
+Buffer Object:                          192             {0x0}   1
+Buffer Object:                          272             {0x0}   1
+Texture:                                1048576         {512x512}       1
+Texture:                                2500            {50x50} 4
+Texture:                                5476            {74x74} 1
+StencilAttachment:                              2097152         {512x1024}      1
+Texture:                                2048            {128x16}        1
+Texture:                                4096            {256x16}        1
+Texture:                                32768           {1024x32}       2
+RenderTarget:                           32768           {64x128}        1
+RenderTarget:                           32768           {128x64}        2
+Texture:                                8192            {256x32}        1
+Texture:                                65536           {256x256}       1
+Texture:                                4096            {64x64} 1
+Texture:                                65536           {1024x64}       2
+Texture:                                8192            {128x64}        2
+Texture:                                2048            {64x32} 1
+Texture:                                16384           {1024x16}       2
+Texture:                                16384           {128x128}       3
+Texture:                                4096            {128x32}        1
+Texture:                                2097152         {1024x2048}     2
+RenderTarget:                           16384           {64x64} 2
+Texture:                                1572864         {1024x1536}     1
+RenderTarget:                           131072          {128x256}       2
+RenderTarget:                           262144          {128x512}       2
+RenderTarget:                           4194304         {1024x1024}     1
+RenderTarget:                           2097152         {1024x512}      1
+Texture:                                1048576         {1024x1024}     1
+RenderTarget:                           524288          {256x512}       2
+RenderTarget:                           1048576         {256x1024}      2
+Texture:                                262144          {1024x256}      1
+Texture:                                524288          {1024x512}      1
+Texture:                                262144          {512x512}       1
+RenderTarget:                           1048576         {512x512}       1
+RenderTarget:                           2097152         {512x1024}      2
+RenderTarget:                           3145728         {512x1536}      2
+Texture:                                131072          {512x256}       2
+RenderTarget:                           6291456         {1024x1536}     2
+RenderTarget:                           2801664         {576x1216}      1
+RenderTarget:                           18874368                {1536x3072}     3
+RenderTarget:                           10305536                {1088x2368}     2
+RenderTarget:                           524288          {512x256}       2
+Buffer Object:                          180             {0x0}   1
+Buffer Object:                          1920            {0x0}   1
+Texture:                                64              {8x8}   1
+
+GraphicBufferAllocator buffers:
+            Handle |         Size |     W (Stride) x H | Layers |   Format |      Usage | Requestor
+0xb40000781088dfc0 |  9945.00 KiB | 1080 (1088) x 2340 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+0xb40000781089a890 |  9945.00 KiB | 1080 (1088) x 2340 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+0xb40000781089e9d0 |  9945.00 KiB | 1080 (1088) x 2340 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+0xb4000078108a0200 |  9945.00 KiB | 1080 (1088) x 2340 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+0xb4000078108c8100 |  9945.00 KiB | 1080 (1088) x 2340 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+Total allocated by GraphicBufferAllocator (estimate): 49725.00 KB
+Imported gralloc buffers:
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:97407, size:10072.00KiB, w/h:1080x2340, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+        planes: R/G/B/A:         w/h:1080x2340, stride:4352 bytes, size:10313728
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:97405, size:10072.00KiB, w/h:1080x2340, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+        planes: R/G/B/A:         w/h:1080x2340, stride:4352 bytes, size:10313728
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:97494, size:10072.00KiB, w/h:1080x2340, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+        planes: R/G/B/A:         w/h:1080x2340, stride:4352 bytes, size:10313728
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:97406, size:10072.00KiB, w/h:1080x2340, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+        planes: R/G/B/A:         w/h:1080x2340, stride:4352 bytes, size:10313728
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:97404, size:10072.00KiB, w/h:1080x2340, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+        planes: R/G/B/A:         w/h:1080x2340, stride:4352 bytes, size:10313728
+Total imported by gralloc: 50360.00KiB
+
+Profile data in ms:
+
+        com.hfut.schedule/com.hfut.schedule.activity.MainActivity/android.view.ViewRootImpl@85e9ccd (visibility=0)
+View hierarchy:
+
+  com.hfut.schedule/com.hfut.schedule.activity.MainActivity/android.view.ViewRootImpl@85e9ccd
+  9 views, 17.79 kB of render nodes
+
+
+  Dynamic VRI BBQ Log.  render_draw: false  hdr_dimmer: false  blur_blend: false  hwui_window_decor: false  sync_barrier: false
+
+Total ViewRootImpl   : 1
+Total attached Views : 9
+Total RenderNode     : 17.79 kB (used) / 41.84 kB (capacity)

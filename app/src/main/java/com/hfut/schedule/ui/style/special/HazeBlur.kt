@@ -52,6 +52,7 @@ import com.xah.container.util.LocalSharedRegistrySafely
 import com.xah.floating.util.LocalFloatingControllerSafely
 import com.xah.navigation.util.LocalNavControllerSafely
 import com.xah.navigation.util.LocalNavStackEntry
+import com.xah.navigation.util.shouldFrozenRecordEffect
 import dev.chrisbanes.haze.HazeEffectScope
 import dev.chrisbanes.haze.HazeProgressive
 import dev.chrisbanes.haze.HazeState
@@ -69,29 +70,9 @@ fun rememberHazeBlur(): HazeState {
 
 val progressiveBarBlur = 8.75.dp
 
+// fixme:转场时保证动画流畅，必须关闭一些录制的特效（即使画面不动，只要它还留存，就会导致缓存失效,就特别吃性能）
 @Composable
-fun enableEffect() : Boolean {
-    val navController = LocalNavControllerSafely.current
-    val floatingController = LocalFloatingControllerSafely.current
-    val registry = LocalSharedRegistrySafely.current
-    val destination = LocalNavStackEntry.current
-    if(navController?.previousIsAlive == true && navController.current != destination) {
-        return false
-    }
-    if(navController?.isTransitioning == true) {
-        return false
-    }
-    if(floatingController?.isRunning == true) {
-        return false
-    }
-    if(registry?.isRunning == true) {
-        return false
-    }
-    return true
-    // fixme:转场时保证动画流畅，必须关闭Haze库的特效（即使画面不动，只要它还留存，就特别吃性能）
-}
-
-
+fun enableEffect() : Boolean = !shouldFrozenRecordEffect()
 
 @OptIn(ExperimentalHazeMaterialsApi::class)
 @Composable

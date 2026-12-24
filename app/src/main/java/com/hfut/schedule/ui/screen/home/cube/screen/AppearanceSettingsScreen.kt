@@ -788,6 +788,27 @@ fun SharedAppearanceSettingsScreen(
                     },
                     leadingContent = { Icon(painterResource(R.drawable.resize), contentDescription = "Localized description") },
                 )
+                if(AppVersion.isDev) {
+                    PaddingHorizontalDivider()
+                    TransplantListItem(
+                        headlineContent = { Text(text = "模糊特效采样率 ${navController.blurSamplingRate}") },
+                        leadingContent = {
+                            Icon(
+                                painterResource(R.drawable.deblur),
+                                contentDescription = "Localized description"
+                            )
+                        },
+                    )
+                    CustomSlider(
+                        value = navController.blurSamplingRate,
+                        onValueChange = {
+                            navController.blurSamplingRate = it
+                        },
+                        modifier = Modifier.padding(bottom = APP_HORIZONTAL_DP),
+                        valueRange = 0f..1f,
+                        processText = navController.blurSamplingRate.toString()
+                    )
+                }
                 if(transition != EffectLevel.NONE.levelNum) {
                     /*
                     PaddingHorizontalDivider()

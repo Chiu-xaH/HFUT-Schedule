@@ -127,16 +127,19 @@ fun FailRateDetailScreen(
                 TransplantListItem(
                     headlineContent = {
                         Text( "${dataItem.termYear}年 第${dataItem.termPeriod}学期")
+                    },
+                    trailingContent = {
+                        Text("${String.format("%.2f", rate)}%")
                     }
                 )
                 PaddingHorizontalDivider()
                 Row {
                     TransplantListItem(
                         headlineContent = {
-                            ScrollText("${dataItem.failCount}/${dataItem.totalCount} (${String.format("%.2f", rate)}%)")
+                            ScrollText("${dataItem.failCount}/${dataItem.totalCount}")
                         },
                         overlineContent = {
-                            Text("挂科")
+                            Text("挂科人数")
                         },
                         leadingContent = {
                             Icon(
