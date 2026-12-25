@@ -1715,7 +1715,8 @@ private fun ShaderIcon(shader : Boolean) {
             modifier = Modifier
                 .align(Alignment.Center)
                 .fillMaxSize()
-                .scaleMirror(scale, clipShape = CircleShape)
+                .clip(CircleShape)
+                .scaleMirror(scale)
                 .mask(
                     color = MaterialTheme.colorScheme.onSurface,
                     targetAlpha = 0.1f,
