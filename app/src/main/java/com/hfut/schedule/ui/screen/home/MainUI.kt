@@ -246,7 +246,7 @@ fun smoothToOne(scaleFactor: MutableState<Float>) {
     animator.start()
 }
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@RequiresApi(33)
 @SuppressLint("SuspiciousIndentation", "CoroutineCreationDuringComposition",
     "UnusedMaterial3ScaffoldPaddingParameter"
 )

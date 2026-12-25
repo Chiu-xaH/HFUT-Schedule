@@ -33,7 +33,7 @@ object AppDownloadManager {
 
     val dlManager = MyApplication.context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    @RequiresApi(33)
     fun downloadManage(fileName: String, url: String, destinationDir: String, dlId: DownloadIds, onDownloadComplete: (Uri?) -> Unit) {
         val request = DownloadManager.Request(url.toUri())
         request.setTitle("下载 $fileName 中")
@@ -69,7 +69,7 @@ object AppDownloadManager {
         }, IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE), Context.RECEIVER_NOT_EXPORTED)
     }
 //
-//    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+//    @RequiresApi(33)
 //    fun downloadPatch(filename: String,activity: Activity) {
 //        PermissionSet.checkAndRequestNotificationPermission(activity)
 //        downloadManage(
@@ -80,7 +80,7 @@ object AppDownloadManager {
 //        ) { _ -> }
 //    }
 
-//    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+//    @RequiresApi(33)
 //    fun update(version: String,activity: Activity) {
 //        PermissionSet.checkAndRequestNotificationPermission(activity)
 //        downloadManage(
@@ -143,7 +143,7 @@ object AppDownloadManager {
         return null
     }
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    @RequiresApi(33)
     fun downloadMl() {
         val filename = TesseractUtils.filename
         downloadManage(

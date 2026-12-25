@@ -1,29 +1,23 @@
 package com.hfut.schedule.logic.util.shortcut
 
-import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.graphics.drawable.Icon
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.core.net.toUri
 import com.hfut.schedule.BuildConfig
 import com.hfut.schedule.R
 import com.hfut.schedule.activity.MainActivity
 import com.hfut.schedule.activity.util.WebViewActivity
-import com.hfut.schedule.application.MyApplication
-import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.ui.nav.destination.ScanQrCodeDestination
 import com.hfut.schedule.ui.nav.destination.SchoolCardDestination
+import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.model.text.UiText
 import com.xah.common.ui.util.text
-import com.xah.common.logic.util.LogUtil
 
 /**
  * 桌面长按图标快捷菜单

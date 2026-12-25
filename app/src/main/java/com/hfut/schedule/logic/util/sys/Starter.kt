@@ -356,7 +356,7 @@ object Starter {
 
     @JvmStatic
     fun TileService.startActivitySafely(intent : Intent) {
-        if (AppVersion.sdkInt >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        if (AppVersion.sdkInt >= 34) {
             val pendingIntent = PendingIntent.getActivity(
                 this,
                 0,

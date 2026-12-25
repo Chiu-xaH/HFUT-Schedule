@@ -394,7 +394,7 @@ object CourseLiveUpdateScheduler {
                     alarmClockInfo,
                     pendingIntent
                 )
-            } else if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && alarmManager.canScheduleExactAlarms()) {
+            } else if(AppVersion.sdkInt >= 31 && alarmManager.canScheduleExactAlarms()) {
                 alarmManager.setExactAndAllowWhileIdle(
                     AlarmManager.RTC_WAKEUP,
                     triggerMillis,
@@ -452,7 +452,7 @@ object CourseLiveUpdateScheduler {
     }
 
     fun canPostNotification(context: Context): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        AppVersion.sdkInt < 33 ||
                 ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     private suspend fun getRemindBeforeMinutes(): Int =

@@ -69,7 +69,7 @@ class QRCodeAnalyzer(private val listener: (com.google.zxing.Result?) -> Unit) :
 suspend fun parseQRCode(uri: Uri): String? = withContext(Dispatchers.IO) {
     try {
         // 从 Uri 获取 Bitmap
-        val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        val bitmap = if (AppVersion.sdkInt >= 28) {
             val source = ImageDecoder.createSource(MyApplication.context.contentResolver, uri)
             ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
                 decoder.isMutableRequired = true

@@ -120,7 +120,7 @@ fun LiquidButton(
     val offsetAnimation = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
 
     val interactiveHighlightShader = remember {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        if (AppVersion.CAN_SHADER) {
             RuntimeShader(SHADER)
         } else {
             Unit
@@ -186,7 +186,7 @@ fun LiquidButton(
                     if (enabled) {
                         val progress = progressAnimation.value.fastCoerceIn(0f, 1f)
                         if (progress > 0f) {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && interactiveHighlightShader is RuntimeShader) {
+                            if (AppVersion.CAN_SHADER && interactiveHighlightShader is RuntimeShader) {
                                 drawRect(
                                     Color.White.copy(0.1f * progress),
                                     blendMode = BlendMode.Plus

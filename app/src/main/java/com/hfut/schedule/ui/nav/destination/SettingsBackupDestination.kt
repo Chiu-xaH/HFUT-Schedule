@@ -30,7 +30,7 @@ object SettingsBackupDestination : NavDestination() {
     override val title: UiText = text("备份与恢复")
     override val icon = R.drawable.database
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @RequiresApi(35)
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {

@@ -263,7 +263,7 @@ private const val TAB_LOGIN = 0
 private const val TAB_SETTRINGS = 1
 
 private data class CheckResult(val can : Boolean?,val text : String,val code : Int?)
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@RequiresApi(33)
 @SuppressLint("SuspiciousIndentation")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
@@ -652,7 +652,7 @@ private suspend fun refresh(vm: LoginViewModel) = withContext(Dispatchers.IO) {
     launch { GlobalEventHolder.captchaRefreshCallback.emit(Unit) }
 }
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@RequiresApi(33)
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
 private fun TwoTextField(

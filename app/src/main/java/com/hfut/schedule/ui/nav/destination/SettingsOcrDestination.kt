@@ -30,7 +30,7 @@ object SettingsOcrDestination : NavDestination() {
     override val title: UiText = text("图片验证码自动填充")
     override val icon = R.drawable.center_focus_strong
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @RequiresApi(35)
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {

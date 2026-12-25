@@ -17,7 +17,7 @@ object LoginDestination : NavDestination() {
     override val title: UiText = res(R.string.navigation_label_login)
     override val icon = R.drawable.login
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    @RequiresApi(33)
     @Composable
     override fun Content() {
         val vm = LocalNavDependencies.current.get<NetWorkViewModel>()

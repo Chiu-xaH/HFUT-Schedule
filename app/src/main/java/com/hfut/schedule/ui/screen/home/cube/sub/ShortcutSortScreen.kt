@@ -85,7 +85,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@RequiresApi(33)
 @Composable
 fun ShortcutSortScreen() {
     val hapticFeedback = LocalHapticFeedback.current

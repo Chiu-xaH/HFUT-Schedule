@@ -50,6 +50,7 @@ import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
 import com.hfut.schedule.ui.util.layout.onSizeChangedPx
 import com.sharednav.common.helper.NoneRoundShape
+import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.container.component.base.sharedContainer
@@ -70,7 +71,7 @@ fun TimeTableDragUI(
     val visible = offset != null && time != null
     // 保留最后一次非空值，fadeOut期间继续用旧位置和时间绘制
     var lastOffset by remember { mutableStateOf(Offset.Zero) }
-    var lastTime by remember { mutableStateOf("") }
+    var lastTime by remember { mutableStateOf(EMPTY_STRING) }
     var lastScrollOffset by remember { mutableStateOf(0f) }
     val scrollOffset = if (visible) {
         (scrollState?.value ?: 0).toFloat()

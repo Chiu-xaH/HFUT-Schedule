@@ -30,7 +30,7 @@ object SettingsAiApiKeyDestination : NavDestination() {
     override val title: UiText = text("设置: 大模型")
     override val icon = R.drawable.wand_stars
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @RequiresApi(35)
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {

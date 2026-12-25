@@ -6,7 +6,7 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import org.intellij.lang.annotations.Language
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@RequiresApi(33)
 fun enhanceColorShader(
     enabled : Boolean
 ): RenderEffect {

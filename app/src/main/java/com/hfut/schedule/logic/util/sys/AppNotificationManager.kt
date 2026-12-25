@@ -100,7 +100,7 @@ object AppNotificationManager {
     private fun isChannelCreated(channelId: String): Boolean = manager.getNotificationChannel(channelId) != null
 
     private fun canPostNotification(): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        AppVersion.sdkInt < 33 ||
                 ContextCompat.checkSelfPermission(
                     MyApplication.context,
                     Manifest.permission.POST_NOTIFICATIONS

@@ -39,7 +39,7 @@ object SettingsAboutDestination : NavDestination() {
     override val title: UiText = res(R.string.navigation_label_settings_about)
     override val icon = R.drawable.partner_exchange
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @RequiresApi(35)
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {

@@ -200,7 +200,7 @@ fun SettingsItemsUI() {
 
 
 @OptIn(ExperimentalSharedTransitionApi::class)
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@RequiresApi(33)
 @Composable
 fun HomeSettingScreen(innerPaddings : PaddingValues, vm : NetWorkViewModel, ) {
     val currentVersion = remember { AppVersion.getVersionName() }

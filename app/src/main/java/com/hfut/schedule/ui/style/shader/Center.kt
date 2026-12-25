@@ -16,6 +16,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.graphicsLayer
+import com.hfut.schedule.logic.util.other.AppVersion
 import com.xah.shader.state.recordPosition
 import org.intellij.lang.annotations.Language
 import kotlin.math.abs
@@ -49,7 +50,7 @@ fun Modifier.centerSelf(
     dispersion : Float = 0f,
     anchor : Offset = Offset(0.5f,0.5f)
 ): Modifier =
-    if(Build.VERSION.SDK_INT < 33 || distortFactor == 0f) {
+    if(!AppVersion.CAN_SHADER || distortFactor == 0f) {
         this
     } else {
         composed {

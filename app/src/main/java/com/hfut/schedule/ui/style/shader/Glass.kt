@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.hfut.schedule.logic.util.other.AppVersion
 import com.xah.shader.state.ShaderState
 import com.xah.shader.state.recordPosition
 import org.intellij.lang.annotations.Language
@@ -64,7 +65,7 @@ fun Modifier.glassLayer(
     style: GlassStyle = largeStyle,
     enabled : Boolean = true,
 ) : Modifier =
-    if(!enabled || style.overlayColor.alpha == 1f || Build.VERSION.SDK_INT < 31) {
+    if(!enabled || style.overlayColor.alpha == 1f || !AppVersion.CAN_MOTION_BLUR) {
         // 只有蒙版
         this.background(style.overlayColor)
     } else {
@@ -73,7 +74,7 @@ fun Modifier.glassLayer(
             val localLayer = rememberGraphicsLayer()
             val density = LocalDensity.current
             val customRenderEffect =
-            if(Build.VERSION.SDK_INT in 31 until 33) {
+            if(AppVersion.sdkInt in 31 until 33) {
                 // 只有模糊
                 remember(style) {
                     val blurDp = with(density) { style.blur.toPx() }

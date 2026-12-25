@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.content.FileProvider
 import androidx.core.graphics.createBitmap
+import com.hfut.schedule.logic.util.other.AppVersion
 import com.hfut.schedule.logic.util.parse.SemesterParser
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.theme.AppTheme
@@ -243,7 +244,7 @@ fun saveBitmapToGallery(
         put(MediaStore.Images.Media.DISPLAY_NAME, "$name.png")
         put(MediaStore.Images.Media.MIME_TYPE, "image/png")
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        if (AppVersion.sdkInt >= 29) {
             put(
                 MediaStore.Images.Media.RELATIVE_PATH,
                 "${Environment.DIRECTORY_PICTURES}/HFUT-Schedule"
@@ -261,7 +262,7 @@ fun saveBitmapToGallery(
         bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
     } ?: return false
 
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+    if (AppVersion.sdkInt >= 29) {
         values.clear()
         values.put(MediaStore.Images.Media.IS_PENDING, 0)
         resolver.update(uri, values, null, null)

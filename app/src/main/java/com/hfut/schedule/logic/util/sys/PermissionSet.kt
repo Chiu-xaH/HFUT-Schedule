@@ -10,13 +10,14 @@ import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import com.hfut.schedule.logic.util.other.AppVersion
 import com.xah.common.logic.util.MainThreadHandler
 import com.xah.common.logic.util.LogUtil
 
 object PermissionSet {
     @JvmStatic
     fun checkAndRequestStoragePermission(activity: Activity) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        if (AppVersion.sdkInt >= 30) {
             if (!Environment.isExternalStorageManager()) {
                 try {
                     val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
@@ -76,7 +77,7 @@ object PermissionSet {
     @JvmStatic
     fun checkAndRequestNotificationPermission(activity: Activity) {
         MainThreadHandler().post {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) { // Android 13需要通知权限
+            if (AppVersion.sdkInt >= 33) { // Android 13需要通知权限
                 if (ContextCompat.checkSelfPermission(activity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                     ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
                 }

@@ -510,48 +510,40 @@ fun CustomItemUI(
         },
         trailingContent = {
             ColumnVertical {
-                if(isOutOfDate) {
-                    FilledTonalIconButton(
-                        onClick = {
-                            id = item.id
-                            showDialog = true
-                        }
-                    ) { Icon(painterResource(R.drawable.delete), null) }
-                } else {
-                    if(isFuture) {
-                        FilledTonalIconButton(
-                            onClick = {
-                                scope.launch {
-                                    addToCalendars(
-                                        dateTime,
-                                        description,
-                                        title,
-                                        null,
-                                        activity,
-                                        item.type == CustomEventType.SCHEDULE
-                                    )
-                                }
-                            }
-                        ) { Icon(painterResource(R.drawable.event_upcoming), null) }
-                    } else {
-                        if(item.type == CustomEventType.NET_COURSE) {
-                            val deadTime = item.dateTime.end.toLocalDateTime()
-                            val nowTime = DateTimeManager.currentTime
-                            val duration = Duration.between(nowTime, deadTime)
-                            val hours = duration.toHours()
-
-                            val text = when {
-                                duration.isNegative -> "已截止"
-                                hours > 0 -> "剩余${hours}h"
-                                else -> "不足1h"
-                            }
-
-                            Text(text)
+                FilledTonalIconButton(
+                    onClick = {
+                        scope.launch {
+                            addToCalendars(
+                                dateTime,
+                                description,
+                                title,
+                                null,
+                                activity,
+                                item.type == CustomEventType.SCHEDULE
+                            )
                         }
                     }
+                ) {
+                    Icon(
+                        painterResource(R.drawable.event_upcoming),
+                        null
+                    )
                 }
-                if(isTomorrow) {
-                    Text("明日")
+                if(!isFuture) {
+                    if(item.type == CustomEventType.NET_COURSE) {
+                        val deadTime = item.dateTime.end.toLocalDateTime()
+                        val nowTime = DateTimeManager.currentTime
+                        val duration = Duration.between(nowTime, deadTime)
+                        val hours = duration.toHours()
+
+                        val text = when {
+                            duration.isNegative -> "已截止"
+                            hours > 0 -> "剩余${hours}h"
+                            else -> "不足1h"
+                        }
+
+                        Text(text)
+                    }
                 }
             }
         },

@@ -30,7 +30,7 @@ object SettingsHuiXinPasswordDestination : NavDestination() {
     override val title: UiText = text("一卡通密码")
     override val icon = R.drawable.lock
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @RequiresApi(35)
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {

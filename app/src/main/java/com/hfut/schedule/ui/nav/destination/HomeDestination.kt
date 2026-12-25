@@ -28,7 +28,7 @@ data class HomeDestination(
         val ICON = R.drawable.home
     }
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    @RequiresApi(33)
     @Composable
     override fun Content() {
         val networkVm = LocalNavDependencies.current.get<NetWorkViewModel>()

@@ -30,7 +30,7 @@ object SettingsFocusWidgetDestination : NavDestination() {
     override val title: UiText = text("聚焦课程小组件")
     override val icon = R.drawable.widgets
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @RequiresApi(35)
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {

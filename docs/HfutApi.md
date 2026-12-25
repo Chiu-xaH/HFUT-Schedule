@@ -1670,7 +1670,6 @@ Body(Raw)(JSON)
 加密函数，直接上代码
 ```Kotlin
 //微信小程序校务行逆向，提取JavaScript代码中的密钥和偏移
-@RequiresApi(Build.VERSION_CODES.O)
 fun encryptXiaoWuXing(plainText: String): String {
   val key = "JL$<&*l9~67?:#5p" //密钥
   val iv = "{g;,9~l4'/sw`885" //偏移

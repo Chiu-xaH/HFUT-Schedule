@@ -165,7 +165,7 @@ import java.io.FileOutputStream
 
 /* 本kt文件已完成多语言文案适配 */
 @OptIn(ExperimentalMaterial3Api::class)
-@RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+@RequiresApi(35)
 @Composable
 fun AppearanceSettingsScreen(innerPaddings : PaddingValues,) {
     val navController = LocalNavController.current

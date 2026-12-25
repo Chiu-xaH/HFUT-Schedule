@@ -27,7 +27,7 @@ object TipsDestination : NavDestination() {
     override val title: UiText = text("使用提示")
     override val icon = R.drawable.lightbulb
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @RequiresApi(35)
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {

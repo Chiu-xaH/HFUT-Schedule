@@ -88,7 +88,7 @@ object AppVersion {
             val pm = MyApplication.context.packageManager
 
             @Suppress("DEPRECATION")
-            val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val signatures = if (sdkInt >= 28) {
                 val info = pm.getPackageInfo(appPackageName, PackageManager.GET_SIGNING_CERTIFICATES)
                 info.signingInfo?.run {
                     if (hasMultipleSigners()) apkContentsSigners else signingCertificateHistory
@@ -149,7 +149,7 @@ object AppVersion {
 
     private fun Context.getSignature(): X509Certificate? {
         return try {
-            val packageInfo = if (sdkInt >= Build.VERSION_CODES.P) {
+            val packageInfo = if (sdkInt >= 28) {
                 packageManager.getPackageInfo(
                     packageName,
                     PackageManager.GET_SIGNING_CERTIFICATES
@@ -161,7 +161,7 @@ object AppVersion {
                 )
             }
 
-            val signatureBytes = if (sdkInt >= Build.VERSION_CODES.P) {
+            val signatureBytes = if (sdkInt >= 28) {
                 packageInfo.signingInfo?.apkContentsSigners?.firstOrNull()?.toByteArray()
             } else {
                 packageInfo.signatures?.firstOrNull()?.toByteArray()

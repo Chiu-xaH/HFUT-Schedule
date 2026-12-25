@@ -12,7 +12,7 @@ import com.hfut.schedule.ui.util.getPureUrl
 import com.hfut.schedule.ui.theme.AppTheme
 
 class WebViewActivity : ComponentActivity() {
-    @RequiresApi(Build.VERSION_CODES.S)
+    @RequiresApi(31)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)

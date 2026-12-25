@@ -40,10 +40,10 @@ fun longToHexColor(colorLong: Long): String {
     return String.format("#%08X", colorInt)
 }
 
-@RequiresApi(Build.VERSION_CODES.P)
+@RequiresApi(28)
 fun uriToImageBitmap(uri: Uri): ImageBitmap? {
     return try {
-        val bitmap = if (AppVersion.sdkInt >= Build.VERSION_CODES.P) {
+        val bitmap = if (AppVersion.sdkInt >= 28) {
             // Android 9+
             val source = ImageDecoder.createSource(MyApplication.context.contentResolver, uri)
             ImageDecoder.decodeBitmap(source)

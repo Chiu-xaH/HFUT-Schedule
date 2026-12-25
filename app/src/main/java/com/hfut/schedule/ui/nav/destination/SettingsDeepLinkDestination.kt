@@ -35,7 +35,7 @@ object SettingsDeepLinkDestination : NavDestination() {
     override val title: UiText = text("深度链接")
     override val icon = R.drawable.link_2
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @RequiresApi(35)
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {

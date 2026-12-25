@@ -30,7 +30,7 @@ object SettingsCalendarDestination : NavDestination() {
     override val title: UiText = text("默认日历账户")
     override val icon = R.drawable.calendar_add_on
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @RequiresApi(35)
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {
