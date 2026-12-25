@@ -40,16 +40,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.hfut.schedule.R
-import com.hfut.schedule.logic.util.helper.getCampusRegion
-
 import com.hfut.schedule.logic.util.parse.roundOffString
 import com.hfut.schedule.logic.util.storage.file.LargeStringDataManager
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.ClipBoardHelper
-import com.hfut.schedule.logic.util.sys.JumpTransitionEffectWallpaper
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
-import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.ui.component.button.BUTTON_END_PADDING
 import com.hfut.schedule.ui.component.button.LiquidButton
@@ -64,11 +60,9 @@ import com.hfut.schedule.ui.component.icon.filterDepartmentName
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.nav.destination.ClassmatesDestination
 import com.hfut.schedule.ui.nav.destination.PersonInfoDestination
-import com.hfut.schedule.ui.nav.destination.ProgramDestination
 import com.hfut.schedule.ui.nav.destination.SettingsHuiXinPasswordDestination
 import com.hfut.schedule.ui.nav.destination.SettingsJxglstuPasswordDestination
 import com.hfut.schedule.ui.screen.home.cube.sub.getJxglstuPassword
-
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getHuiXinPsk
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getSchoolNetPsk
@@ -79,23 +73,21 @@ import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
-
-import com.xah.navigation.util.LocalNavController
+import com.sharednav.common.helper.NoneRoundShape
+import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.component.status.LoadingScreen
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.container.component.base.SharedContainer
 import com.xah.container.component.base.sharedContainer
-import com.sharednav.common.helper.NoneRoundShape
-import com.xah.common.logic.model.CampusRegion
-import com.xah.common.logic.util.EMPTY_STRING
-import com.xah.common.logic.util.LogUtil
+import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import org.jsoup.Jsoup
-
 
 @OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -169,17 +161,14 @@ fun PersonScreen(
             }
         }
     }
-//    }
 }
+
 @SuppressLint("SuspiciousIndentation")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class,
     ExperimentalSharedTransitionApi::class
 )
 @Composable
-private fun PersonItems(
-//    vm : NetWorkViewModel,
-//    navController : NavHostController,
-) {
+private fun PersonItems() {
     val scope = rememberCoroutineScope()
     val navController = LocalNavController.current
     val photo by produceState<String?>(initialValue = null) {
@@ -219,7 +208,7 @@ private fun PersonItems(
     }
     val context = LocalContext.current
 
-    Column() {
+    Column {
         DividerTextExpandedWith(text = "账号信息") {
             CustomCard(color = cardNormalColor()) {
                 TransplantListItem(
@@ -387,63 +376,83 @@ private fun PersonItems(
                             },
                         )
                     }
-                    jxglstuPwd.let {
-                        TransplantListItem(
-                            headlineContent = {
-                                Text(text = it,modifier = Modifier.coverBlur(!show))
-                            },
-                            trailingContent = {
-                                FilledTonalIconButton(
-                                    onClick = {
-                                        navController.push(SettingsJxglstuPasswordDestination, effect = JumpTransitionEffectWallpaper())
+                    SharedContainer(
+                        SettingsJxglstuPasswordDestination.key,
+                        NoneRoundShape,
+                        cardNormalColor()
+                    ) {
+                        jxglstuPwd.let {
+                            TransplantListItem(
+                                headlineContent = {
+                                    Text(text = it,modifier = Modifier.coverBlur(!show))
+                                },
+                                trailingContent = {
+                                    FilledTonalIconButton(
+                                        onClick = {
+                                            navController.push(SettingsJxglstuPasswordDestination)
+                                        }
+                                    ) {
+                                        Icon(painterResource(R.drawable.edit),null)
                                     }
-                                ) {
-                                    Icon(painterResource(R.drawable.edit),null)
-                                }
-                            },
-                            overlineContent = { Text(text = "教务系统与合工大教务密码")},
-                            modifier = Modifier.clickable {
-                                ClipBoardHelper.copy(it)
-                            }
-                        )
+                                },
+                                overlineContent = { Text(text = "教务系统与合工大教务密码")},
+                                modifier = Modifier.clickable {
+                                    ClipBoardHelper.copy(it)
+                                },
+                                color = cardNormalColor()
+                            )
+                        }
                     }
-                    cardPsk.let {
-                        TransplantListItem(
-                            headlineContent = {  Text(text = it,modifier = Modifier.coverBlur(!show)) },
-                            overlineContent = {
-                                Text("一卡通密码")
-                            },
-                            trailingContent = {
-                                FilledTonalIconButton(
-                                    onClick = {
-                                        navController.push(SettingsHuiXinPasswordDestination, effect = JumpTransitionEffectWallpaper())
-                                    }
-                                ) {
-                                    Icon(painterResource(R.drawable.edit),null)
-                                }
-                            },
-                            modifier = Modifier.clickable {
-                                ClipBoardHelper.copy(it)
+                    SharedContainer(
+                        SettingsHuiXinPasswordDestination.key,
+                        MaterialTheme.shapes.medium.copy(
+                            topStart = NoneRoundShape.topStart,
+                            topEnd = NoneRoundShape.topEnd
+                        ),
+                        cardNormalColor()
+                    ) {
+                        Column {
+                            cardPsk.let {
+                                TransplantListItem(
+                                    headlineContent = {  Text(text = it,modifier = Modifier.coverBlur(!show)) },
+                                    overlineContent = {
+                                        Text("一卡通密码")
+                                    },
+                                    trailingContent = {
+                                        FilledTonalIconButton(
+                                            onClick = {
+                                                navController.push(SettingsHuiXinPasswordDestination)
+                                            }
+                                        ) {
+                                            Icon(painterResource(R.drawable.edit),null)
+                                        }
+                                    },
+                                    modifier = Modifier.clickable {
+                                        ClipBoardHelper.copy(it)
+                                    },
+                                    color = cardNormalColor()
+                                )
                             }
-                        )
-                    }
-                    schoolNetPsk.let {
-                        TransplantListItem(
-                            headlineContent = {  Text(text = it,modifier = Modifier.coverBlur(!show)) },
-                            overlineContent = { Text(text = "校园网密码")},
-                            trailingContent = {
-                                FilledTonalIconButton(
-                                    onClick = {
-                                        navController.push(SettingsHuiXinPasswordDestination, effect = JumpTransitionEffectWallpaper())
-                                    }
-                                ) {
-                                    Icon(painterResource(R.drawable.edit),null)
-                                }
-                            },
-                            modifier = Modifier.clickable {
-                                ClipBoardHelper.copy(it)
+                            schoolNetPsk.let {
+                                TransplantListItem(
+                                    headlineContent = {  Text(text = it,modifier = Modifier.coverBlur(!show)) },
+                                    overlineContent = { Text(text = "校园网密码")},
+                                    trailingContent = {
+                                        FilledTonalIconButton(
+                                            onClick = {
+                                                navController.push(SettingsHuiXinPasswordDestination)
+                                            }
+                                        ) {
+                                            Icon(painterResource(R.drawable.edit),null)
+                                        }
+                                    },
+                                    modifier = Modifier.clickable {
+                                        ClipBoardHelper.copy(it)
+                                    },
+                                    color = cardNormalColor()
+                                )
                             }
-                        )
+                        }
                     }
                 }
             }

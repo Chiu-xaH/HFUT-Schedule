@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -64,12 +65,14 @@ import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.datetime.SpecialDay
 import com.hfut.schedule.logic.util.sys.datetime.isHolidayOrSpecificWorkDay
+import com.hfut.schedule.logic.util.sys.showDevelopingToast
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.network.api.model.response.html.Bus
 import com.hfut.schedule.ui.component.button.BUTTON_END_PADDING
 import com.hfut.schedule.ui.component.button.BUTTON_PADDING
 import com.hfut.schedule.ui.component.button.HazeBottomBarV2
 import com.hfut.schedule.ui.component.button.LiquidButton
+import com.hfut.schedule.ui.component.button.NoPadding
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
 import com.hfut.schedule.ui.component.button.containerBackDrop
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
@@ -99,6 +102,7 @@ import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.CenterScreen
 import com.xah.common.ui.style.color.topBarTransplantColor
@@ -804,16 +808,28 @@ private fun BusNowScreen(
                         CustomCard(color = cardNormalColor()) {
                             TransplantListItem(
                                 headlineContent = {
-                                    Text("$from → $to")
+                                    ScrollText("$from → $to")
                                 },
                                 overlineContent = {
-                                    Text("$place | $time | ${count}辆")
+                                    ScrollText("$place $time 发车${count}辆")
                                 },
-//                                trailingContent = {
-//                                    // 不足30min时显示 X分钟后发车
-//                                    // 否则不显示内容
+                                trailingContent = {
+                                    // 不足30min时显示 X分钟后发车
+                                    // 否则不显示内容
 //                                    Text("10分钟后发车")
-//                                },
+                                    NoPadding {
+                                        FilledTonalIconButton(
+                                            onClick = {
+                                                showDevelopingToast()
+                                            }
+                                        ) {
+                                            Icon(
+                                                painterResource(R.drawable.event_upcoming),
+                                                null
+                                            )
+                                        }
+                                    }
+                                },
                                 leadingContent = {
                                     Icon(painterResource(R.drawable.directions_bus),null)
                                 },

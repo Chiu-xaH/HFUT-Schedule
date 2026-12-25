@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -114,8 +115,8 @@ fun TimeTableDragUI(
 
     AnimatedVisibility(
         visible = visible,
-        enter = scaleIn() + fadeIn(),
-        exit = scaleOut(targetScale = 1.5f) + fadeOut(),
+        enter = scaleIn(transformOrigin = TransformOrigin(0.5f,0f)) + fadeIn(),
+        exit = scaleOut(targetScale = 1.5f,transformOrigin = TransformOrigin(0.5f,0f)) + fadeOut(),
         modifier = Modifier
             .offset { IntOffset(x.roundToInt(), y.roundToInt()) },
     ) {
