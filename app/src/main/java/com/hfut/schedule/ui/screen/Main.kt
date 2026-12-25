@@ -26,11 +26,14 @@ import com.hfut.schedule.ui.model.choice.SharedContainerFilledStrategy
 import com.hfut.schedule.ui.model.choice.SharedNavEffect
 import com.hfut.schedule.ui.model.choice.SharedNavTilt
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
+import com.hfut.schedule.ui.nav.effect.ControlCenterTransitionEffect
+import com.hfut.schedule.ui.style.special.enableEffect
 import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.hfut.schedule.viewmodel.network.LoginViewModel
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.sharednav.common.helper.ScreenCornerHelper
 import com.sharednav.common.manager.AnimationSpecManager
+import com.sharednav.common.modifier.ScaleMirrorLowerStrategy
 import com.xah.common.logic.state.NetworkUiState
 import com.xah.container.model.TiltEffect
 import com.xah.container.util.LocalSharedRegistry
@@ -126,6 +129,23 @@ fun MainHost(
             navigationController.blurSamplingRate = 1/2f
         } else {
             navigationController.blurSamplingRate = 1f
+        }
+    }
+
+    // 性能表现不好，暂时关掉LAYERS缩放作为背景动效，启动台、其他组件保留
+    val transitionEntry = navigationController.transitionEntry
+    LaunchedEffect(transitionEntry) {
+        if(transitionEntry == null) {
+            return@LaunchedEffect
+        }
+        if(GlobalUiStateHolder.ab) {
+            AnimationSpecManager.scaleMirrorLowerStrategy = ScaleMirrorLowerStrategy.LAYERS
+            return@LaunchedEffect
+        }
+        if (transitionEntry.effect is ControlCenterTransitionEffect) {
+            AnimationSpecManager.scaleMirrorLowerStrategy = ScaleMirrorLowerStrategy.LAYERS
+        } else {
+            AnimationSpecManager.scaleMirrorLowerStrategy = ScaleMirrorLowerStrategy.SCALE
         }
     }
 
