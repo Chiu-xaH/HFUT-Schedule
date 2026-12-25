@@ -26,6 +26,7 @@ import com.hfut.schedule.ui.model.choice.SharedContainerFilledStrategy
 import com.hfut.schedule.ui.model.choice.SharedNavEffect
 import com.hfut.schedule.ui.model.choice.SharedNavTilt
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
+import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
 import com.hfut.schedule.viewmodel.network.LoginViewModel
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.sharednav.common.helper.ScreenCornerHelper
@@ -152,7 +153,7 @@ fun MainHost(
         SharedNavHost(
             navController = navigationController,
             dependencies = dependencies,
-            modifier = Modifier.background(MaterialTheme.colorScheme.surface)
+            modifier = Modifier.background(GlobalUiStateHolder.backgroundColor ?: MaterialTheme.colorScheme.surface)
         ) {
             val registry = LocalSharedRegistry.current
 

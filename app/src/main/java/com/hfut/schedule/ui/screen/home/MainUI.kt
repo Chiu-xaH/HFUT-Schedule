@@ -383,6 +383,12 @@ fun MainScreen(
     var drag by remember { mutableFloatStateOf(0f) }
     val surfaceColor = MaterialTheme.colorScheme.surface
 
+//    LaunchedEffect(inCustomBackgroundCalendar) {
+//        if(inCustomBackgroundCalendar) {
+//            GlobalUiStateHolder.backgroundColor = Color.Black
+//        }
+//    }
+
     fun Modifier.controlCenterDrag() : Modifier = this.pointerInput(Unit) {
         detectVerticalDragGestures(
             onVerticalDrag = { _, dragAmount ->

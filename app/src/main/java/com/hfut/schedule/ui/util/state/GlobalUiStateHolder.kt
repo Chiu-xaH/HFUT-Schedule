@@ -1,11 +1,13 @@
 package com.hfut.schedule.ui.util.state
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.MutableLiveData
 import com.hfut.schedule.R
@@ -64,6 +66,8 @@ object GlobalUiStateHolder {
     var shaderState by mutableStateOf<ShaderState?>(null)
 
     var historyDestinations = mutableStateListOf<DestinationTrack>()
+
+    var backgroundColor by mutableStateOf<Color?>(null)
 
     var globalWebVpn by mutableStateOf(false)
     var webVpn by mutableStateOf(false)

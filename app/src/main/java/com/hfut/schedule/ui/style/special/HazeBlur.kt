@@ -17,13 +17,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
@@ -33,7 +33,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.other.AppVersion
 import com.hfut.schedule.logic.util.other.AppVersion.CAN_MOTION_BLUR
@@ -44,12 +43,10 @@ import com.hfut.schedule.ui.style.corner.bottomSheetRound
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
-import com.xah.shader.state.ShaderState
-import com.hfut.schedule.ui.style.shader.GlassStyle
-import com.hfut.schedule.ui.style.shader.glassLayer
-import com.hfut.schedule.ui.style.shader.largeStyle
-import com.xah.container.util.LocalSharedRegistrySafely
-import com.xah.floating.util.LocalFloatingControllerSafely
+import com.hfut.schedule.ui.util.state.GlobalUiStateHolder
+import com.xah.common.logic.util.LogUtil
+import com.xah.navigation.model.action.ActionType
+import com.xah.navigation.model.anim.EffectLevel
 import com.xah.navigation.util.LocalNavControllerSafely
 import com.xah.navigation.util.LocalNavStackEntry
 import com.xah.navigation.util.shouldFrozenRecordEffect
@@ -171,11 +168,43 @@ fun canLayerBlur(): Boolean {
 }
 
 @Composable
+private fun ChangeNavBgColorEffect(
+    backgroundColor : Color
+) {
+    val currentNavEntry = LocalNavStackEntry.current ?: return
+    val navController = LocalNavControllerSafely.current ?: return
+    val transitionEntry = navController.transitionEntry
+    val surfaceColor = MaterialTheme.colorScheme.surface
+    LaunchedEffect(transitionEntry,backgroundColor) {
+        when(transitionEntry?.type) {
+            ActionType.PUSH -> {
+                // PUSH的时候使用from的颜色
+                if(transitionEntry.from == currentNavEntry) {
+                    GlobalUiStateHolder.backgroundColor = backgroundColor
+                }
+            }
+            ActionType.POP -> {
+                // POP的时候使用to的颜色
+                if(transitionEntry.to == currentNavEntry) {
+                    GlobalUiStateHolder.backgroundColor = backgroundColor
+                }
+            }
+            null -> {
+                GlobalUiStateHolder.backgroundColor = backgroundColor
+            }
+        }
+    }
+}
+
+@Composable
 fun Modifier.topBarBlur(
     hazeState : HazeState,
     backgroundColor : Color = MaterialTheme.colorScheme.surface,
     color : Color = backgroundColor
 ) : Modifier {
+    // 挂载到这里，是因为所有页面都会有顶栏、返回图标，当然
+    ChangeNavBgColorEffect(backgroundColor)
+
     return if(canLayerBlur()) {
         this.hazeEffect(
             state = hazeState,
@@ -302,7 +331,7 @@ fun Modifier.coverBlur(
     radius: Dp = 10.dp,
     tweenDuration: Int = AppAnimationManager.ANIMATION_SPEED / 2
 ): Modifier {
-    val motionBlur by DataStoreManager.enableMotionBlur.collectAsState(initial = AppVersion.CAN_MOTION_BLUR)
+    val motionBlur by DataStoreManager.enableMotionBlur.collectAsState(initial = CAN_MOTION_BLUR)
 
     val blurRadius by animateDpAsState(
         targetValue = if (showBlur && motionBlur) radius else 0.dp,
