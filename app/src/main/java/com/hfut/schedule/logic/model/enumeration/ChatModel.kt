@@ -2,7 +2,7 @@ package com.hfut.schedule.logic.model.enumeration
 
 enum class ChatModel(val url : String) {
     DeepSeek("https://api.deepseek.com/"),
-    ChatAnywhere("https://api.chatanywhere.tech/v1/"),
+    Hfut("http://172.31.243.207/v1"),
 }
 
 
