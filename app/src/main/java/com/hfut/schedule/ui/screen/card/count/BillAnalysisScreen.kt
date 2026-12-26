@@ -145,7 +145,7 @@ private fun MonthBillNewScreen(vm : NetWorkViewModel,innerPadding: PaddingValues
         val dayList = day.analyzeData.statisticalData.toList()
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
-            modifier = Modifier.padding(horizontal = 11.dp),
+            modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP-CARD_NORMAL_DP*2),
         ) {
             items(2) {
                 InnerPaddingHeight(innerPadding,true)
@@ -154,12 +154,11 @@ private fun MonthBillNewScreen(vm : NetWorkViewModel,innerPadding: PaddingValues
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding( bottom = CARD_NORMAL_DP),
+                        .padding(CARD_NORMAL_DP),
                     shape = MaterialTheme.shapes.medium,
                     colors = CardDefaults.cardColors(containerColor = cardNormalColor())
                 ){
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Row(modifier = Modifier.padding(14.dp,6.dp)){
+                    Row(modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP).padding(top = APP_HORIZONTAL_DP).padding(bottom = APP_HORIZONTAL_DP/2)){
                         drawLineChart(
                             dayList.reversed().map { HuiXinMonthBill(it.first,it.second) }
                         )
@@ -210,7 +209,7 @@ private fun YearBillNewScreen(vm : NetWorkViewModel,innerPadding: PaddingValues)
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
-            modifier = Modifier.padding(horizontal = 11.dp),
+            modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP-CARD_NORMAL_DP*2),
         ) {
             items(2) {
                 InnerPaddingHeight(innerPadding,true)
@@ -219,12 +218,11 @@ private fun YearBillNewScreen(vm : NetWorkViewModel,innerPadding: PaddingValues)
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding( bottom = CARD_NORMAL_DP),
+                        .padding(CARD_NORMAL_DP),
                     shape = MaterialTheme.shapes.medium,
                     colors = CardDefaults.cardColors(containerColor = cardNormalColor())
                 ){
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Row(modifier = Modifier.padding(14.dp,6.dp)){
+                    Row(modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP).padding(top = APP_HORIZONTAL_DP).padding(bottom = APP_HORIZONTAL_DP/2)) {
                         drawLineChart(
                             monthList.reversed().map { HuiXinMonthBill(it.first,it.second) }
                         )
