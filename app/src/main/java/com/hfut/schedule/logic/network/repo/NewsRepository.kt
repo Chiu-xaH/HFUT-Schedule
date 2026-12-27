@@ -186,7 +186,7 @@ object NewsRepository : NewsRepositoryInf {
             newsList.add(News(title, date, links))
         }
         // 去重
-        newsList = newsList.distinctBy { it.title + it.link + it.date }.toMutableList()
+        newsList = newsList.distinctBy { it.link }.toMutableList()
         newsList
     } catch (e : Exception) { throw e }
 
