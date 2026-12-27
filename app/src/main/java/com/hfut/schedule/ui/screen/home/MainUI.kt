@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -215,6 +216,7 @@ import com.xah.common.ui.style.color.TransparentSystemBars
 import com.xah.common.ui.style.color.shimmerEffect
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.mask
+import com.xah.common.ui.style.padding.navigationBarHeightPadding
 import com.xah.container.component.base.SharedContainer
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.anim.effect.Direction
@@ -413,6 +415,7 @@ fun MainScreen(
         )
     }
 
+    val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
     val currentColorModeIndex by DataStoreManager.colorModeForCalendar.collectAsState(initial = ColorMode.AUTO.code)
     Theme(
         if(inCustomBackgroundCalendar) {
@@ -435,10 +438,21 @@ fun MainScreen(
             },
             floatingActionButton = {
                 val dest = AddEventDestination(origin = HomeDestination(FOCUS).key)
+                // Scaffold 会在 FAB 与 bottomBar 之间强制留 16.dp，抵消他
                 AnimatedVisibility(
                     enter = scaleIn(),
                     exit = scaleOut(),
-                    visible = isNavigationIconVisible && (targetPage == FOCUS)
+                    visible = isNavigationIconVisible && (targetPage == FOCUS),
+                    modifier = Modifier
+                        .offset(y = 16.dp)
+                        .padding(bottom = APP_HORIZONTAL_DP)
+                        .let {
+                            if(enableNewBottomBar) {
+                                it
+                            } else {
+                                it.offset(y = navigationBarHeightPadding)
+                            }
+                        }
                 ) {
                     SharedContainer(
                         key = dest.key,
@@ -970,7 +984,6 @@ fun MainScreen(
                         }
                     )
                 )
-                val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
                 val color = if(targetPage == SETTINGS) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surface
                 if (enableNewBottomBar){
                     val paddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = true)

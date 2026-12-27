@@ -68,6 +68,7 @@ fun VersionInfo() {
 //        UpdateItems("新增 使用提示","位于 选项-维护与关于",to = To.Screen(TipsDestination))//
         UpdateItems("新增 校车支持添加为日程","位于 查询中心-校车-出行，每个项目右上角的按钮",to = To.Screen(BusDestination))//
         UpdateItems("新增 Android 12及以下设备支持启动台的镜像缩放效果","本来也想推全到页面开合动画背景的，但性能不符合预期就没上")//
+        UpdateItems("修复 部分场景下的底部边距问题")
         UpdateItems("优化 转场动画特效等级最高时的性能", type = UpdateType.PERFORMANCE)//
         UpdateItems("优化 打开外观设置、添加日程页面时的动画掉帧", type = UpdateType.PERFORMANCE)
         UpdateItems("优化 通知公告存在部分重复项目的问题")//
