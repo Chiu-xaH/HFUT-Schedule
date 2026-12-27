@@ -140,6 +140,7 @@ import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.status.StatusIcon
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
+import com.hfut.schedule.ui.nav.destination.AddEventDestination.Companion.NewEventParams
 import com.hfut.schedule.ui.nav.destination.SupabaseDestination
 import com.hfut.schedule.ui.nav.destination.SupabaseLoginDestination
 import com.hfut.schedule.ui.screen.home.calendar.common.dateToWeek
@@ -293,7 +294,7 @@ fun AddEventFloatButton(
 fun AddEventScreen(
     vm : NetWorkViewModel,
     eventId : Int = -1,
-    startDateTime : Pair<String?, String?>? = null,
+    newEventParams : NewEventParams? = null,
     enableCopy : Boolean = false,
     isSupabase : Boolean = false
 ) {
@@ -483,7 +484,7 @@ fun AddEventScreen(
                 }
                 true -> {
                     AddEventUI(
-                        vm,isSupabase,eventId,enableCopy,startDateTime,innerPadding,
+                        vm,isSupabase,eventId,enableCopy,newEventParams,innerPadding,
                         onSearchedIds = {
                             searchedIds = it
                         }
@@ -699,7 +700,7 @@ private fun AddEventUI(
     isSupabase : Boolean,
     eventId: Int = -1,
     enableCopy : Boolean = false,
-    startDateTime : Pair<String?, String?>? = null,
+    newEventParams : NewEventParams? = null,
     innerPadding : PaddingValues,
     onSearchedIds: (List<Int>) -> Unit = {},
     showChange: (Boolean) -> Unit,
@@ -753,13 +754,16 @@ private fun AddEventUI(
     }
 
     // startDateTime填入
-    LaunchedEffect(startDateTime) {
+    LaunchedEffect(newEventParams) {
         if(timeParts.isEmpty()) {
             return@LaunchedEffect
         }
         val head = timeParts[0]
-        head.date = Pair(startDateTime?.first ?: EMPTY_STRING,startDateTime?.first ?: EMPTY_STRING)
-        head.time = Pair(startDateTime?.second ?: EMPTY_STRING,startDateTime?.second?.let { DateTimeManager.addMinutes(it) } ?: EMPTY_STRING)
+        head.date = Pair(newEventParams?.date ?: head.date.first,newEventParams?.date ?: head.date.second)
+        head.time = Pair(newEventParams?.startTime ?: head.time.first,newEventParams?.endTime ?: head.time.second)
+        head.description = newEventParams?.desc ?: head.description
+        title = newEventParams?.title ?: title
+        isScheduleType = newEventParams?.isSchedule ?: isScheduleType
     }
 
     var showSupabaseDialog by remember { mutableStateOf(false) }

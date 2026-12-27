@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.ContentUris
 import android.content.ContentValues
 import android.provider.CalendarContract
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuCourseTableResponse
 import com.hfut.schedule.logic.util.parse.SemesterParser
@@ -72,7 +74,7 @@ private suspend fun checkExistEvent(dateTime: DateTime, title: String, activity:
         null
     }
 }
-private const val CALENDAR_COURSE_TAG = MyApplication.APP_NAME
+const val CALENDAR_COURSE_TAG = MyApplication.APP_NAME
 
 suspend fun delAllCourseEvent(activity: Activity) = withContext(Dispatchers.IO) {
     checkAndRequestCalendarPermission(activity)
@@ -174,7 +176,7 @@ private suspend fun addEvent(
                 put(CalendarContract.Reminders.METHOD, CalendarContract.Reminders.METHOD_ALERT) // 提醒方式：通知
             }
             resolver.insert(CalendarContract.Reminders.CONTENT_URI, reminderValues)
-            if(showToast) showToast("添加成功(日程开始前的${reminderMinutes}分钟后提醒)")
+            if(showToast) showToast("添加成功(日程开始前的${reminderMinutes}分钟提醒)")
             true
         } else {
             if(showToast) showToast("添加成功(无提醒)")
@@ -201,7 +203,8 @@ suspend fun addToCalendars(
         if (checkExistEvent(it, title,activity) != null) {
             return
         }
-        addEvent(dateTime = it, title = title,place = place, remark = remark, reminderMinutes = if(remind) 15 else null)
+        val reminderMinutes = DataStoreManager.liveCourseReminderMinutes.first()
+        addEvent(dateTime = it, title = title,place = place, remark = remark, reminderMinutes = if(remind) reminderMinutes else null)
     }
 }
 // 传入标准格式化的YYYY-MM-DD与HH:SS
@@ -243,7 +246,8 @@ suspend fun addToCalendars(
         if (checkExistEvent(it, title,activity) != null) {
             return
         }
-        addEvent(dateTime = it, title = title,place = place, remark = remark, reminderMinutes = if(remind) 15 else null)
+        val reminderMinutes = DataStoreManager.liveCourseReminderMinutes.first()
+        addEvent(dateTime = it, title = title,place = place, remark = remark, reminderMinutes = if(remind) reminderMinutes else null)
     } ?: showToast("解析日期时间错误")
 }
 

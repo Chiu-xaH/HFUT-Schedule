@@ -117,6 +117,7 @@ import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.status.StatusIcon
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
+import com.hfut.schedule.ui.nav.destination.AddEventDestination.Companion.NewEventParams
 import com.hfut.schedule.ui.nav.destination.SettingsLabDestination
 import com.hfut.schedule.ui.nav.destination.SupabaseDestination
 import com.hfut.schedule.ui.nav.destination.SupabaseLoginDestination
@@ -171,7 +172,7 @@ import java.util.UUID
 fun AddEventScreenOld(
     vm : NetWorkViewModel,
     eventId : Int = -1,
-    startDateTime : Pair<String?, String?>? = null,
+    newEventParams : NewEventParams? = null,
     enableCopy : Boolean = false,
     isSupabase : Boolean = false
 ) {
@@ -351,7 +352,7 @@ fun AddEventScreenOld(
                     }
                 }
                 true -> {
-                    AddEventUIOld(vm,isSupabase,eventId,enableCopy,startDateTime,innerPadding) {
+                    AddEventUIOld(vm,isSupabase,eventId,enableCopy,newEventParams,innerPadding) {
                         navController.pop()
                     }
                 }
@@ -380,7 +381,7 @@ private fun AddEventUIOld(
     isSupabase : Boolean,
     eventId: Int = -1,
     enableCopy : Boolean = false,
-    startDateTime : Pair<String?, String?>? = null,
+    newEventParams : NewEventParams? = null,
     innerPadding : PaddingValues,
     showChange: (Boolean) -> Unit
 ) {
@@ -394,13 +395,13 @@ private fun AddEventUIOld(
             CustomEventMapper.entityToDto(it)
         }
     }
-    var isScheduleType by remember { mutableStateOf(true) }
-    var title by remember { mutableStateOf(EMPTY_STRING) }
-    var description by remember { mutableStateOf(EMPTY_STRING) }
+    var isScheduleType by remember { mutableStateOf(newEventParams?.isSchedule ?: true) }
+    var title by remember { mutableStateOf(newEventParams?.title ?: EMPTY_STRING) }
+    var description by remember { mutableStateOf(newEventParams?.desc ?: EMPTY_STRING) }
     var remark by remember { mutableStateOf(EMPTY_STRING) }
 
-    var time by remember { mutableStateOf(Pair(startDateTime?.second ?: EMPTY_STRING,startDateTime?.second?.let { DateTimeManager.addMinutes(it) } ?: EMPTY_STRING)) }
-    var date by remember { mutableStateOf(Pair(startDateTime?.first ?: EMPTY_STRING,startDateTime?.first ?: EMPTY_STRING)) }
+    var time by remember { mutableStateOf(Pair(newEventParams?.startTime ?: EMPTY_STRING,newEventParams?.endTime ?: EMPTY_STRING)) }
+    var date by remember { mutableStateOf(Pair(newEventParams?.date ?: EMPTY_STRING,newEventParams?.date ?: EMPTY_STRING)) }
     val timeParts = remember { mutableStateListOf(TimePartOld()) }
 
     LaunchedEffect(editedData) {

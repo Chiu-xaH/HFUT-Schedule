@@ -213,9 +213,20 @@ suspend fun initNetworkRefresh(vm : NetWorkViewModel, ifSaved : Boolean) = withC
                 vm.getWeatherWarn(getCampusRegion())
             }
         }
-        // 更新节假日信息
-        if(DateTimeManager.Date_yyyy != getHolidayYear()) {
-            launch { vm.downloadHoliday() }
+        // 更新节假日信息 如果最后一个已经过去，那么就下载下一年的。如果从没下载过，直接下载今年的。
+        if(DateTimeManager.Date_yyyy_MM_dd > getHolidays().last().date) {
+            launch {
+                val willDownloadYear = getHolidayYear()?.let { nowYear ->
+                    try {
+                        (nowYear.toInt() + 1).toString()
+                    } catch (e : Exception) {
+                        LogUtil.error(e)
+                        null
+                    }
+                } ?: DateTimeManager.Date_yyyy
+                LogUtil.debug("将要下载${willDownloadYear}年法定假日数据")
+                vm.downloadHoliday(willDownloadYear)
+            }
         }
         launch {
             if(vm.wxPersonInfoResponse.state.first() is NetworkUiState.Success) {

@@ -124,8 +124,8 @@ object GithubRepository : GithubRepositoryInf {
         data
     } catch (e : Exception) { throw e }
 
-    override fun downloadHoliday()  {
-        val call = githubRaw.getYearHoliday(DateTimeManager.Date_yyyy)
+    override fun downloadHoliday(year : String)  {
+        val call = githubRaw.getYearHoliday(year)
 
         call.enqueue(object : Callback<ResponseBody> {
             override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {

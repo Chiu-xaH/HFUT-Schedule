@@ -216,7 +216,11 @@ fun UniAppCoursesScreen(
             onLongTapBlankRegion = { bean ->
                 navController.push(
                     AddEventDestination(
-                        startDateTime = Pair(bean.columnIndexToDate(todayRef), bean.time),
+                        newEventParams = AddEventDestination.Companion.NewEventParams(
+                            date = bean.columnIndexToDate(todayRef),
+                            startTime = bean.time,
+                            endTime = bean.time?.let { DateTimeManager.addMinutes(it) }
+                        ),
                         origin = TimeTableDragBubbleOriginKey
                     )
                 )
@@ -224,7 +228,11 @@ fun UniAppCoursesScreen(
             onDoubleTapBlankRegion = { bean ->
                 navController.push(
                     AddEventDestination(
-                        startDateTime = Pair(bean.columnIndexToDate(todayRef), bean.time)
+                        newEventParams = AddEventDestination.Companion.NewEventParams(
+                            date = bean.columnIndexToDate(todayRef),
+                            startTime = bean.time,
+                            endTime = bean.time?.let { DateTimeManager.addMinutes(it) }
+                        )
                     )
                 )
             }

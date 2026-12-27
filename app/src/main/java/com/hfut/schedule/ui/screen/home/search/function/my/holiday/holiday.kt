@@ -52,6 +52,7 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
 import com.hfut.schedule.ui.nav.destination.HolidayDestination
 import com.hfut.schedule.ui.nav.destination.NewsApiDestination
+import com.hfut.schedule.ui.screen.home.getHolidayYear
 import com.hfut.schedule.ui.screen.news.home.TotalNewsScreen
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.backDropSource
@@ -100,7 +101,7 @@ fun HolidayScreen(
             MediumTopAppBar(
                 scrollBehavior = scrollBehavior,
                 colors = topBarTransplantColor(),
-                title = { Text("${DateTimeManager.Date_yyyy}年 ${HolidayDestination.title.asString()}", style = topBarTitleStyle()) },
+                title = { Text("${getHolidayYear()}年 ${HolidayDestination.title.asString()}", style = topBarTitleStyle()) },
                 navigationIcon = {
                     TopBarNavigationIcon()
                 },

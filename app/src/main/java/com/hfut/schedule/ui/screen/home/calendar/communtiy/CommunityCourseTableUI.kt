@@ -216,7 +216,11 @@ fun CommunityCourseTableUI(
                 if(!isFriend) {
                     navController.push(
                         AddEventDestination(
-                            startDateTime = Pair(bean.columnIndexToDate(todayRef), bean.time),
+                            newEventParams = AddEventDestination.Companion.NewEventParams(
+                                date = bean.columnIndexToDate(todayRef),
+                                startTime = bean.time,
+                                endTime = bean.time?.let { DateTimeManager.addMinutes(it) }
+                            ),
                             origin = TimeTableDragBubbleOriginKey
                         )
                     )
@@ -228,7 +232,11 @@ fun CommunityCourseTableUI(
                 if(!isFriend) {
                     navController.push(
                         AddEventDestination(
-                            startDateTime = Pair(bean.columnIndexToDate(todayRef), bean.time)
+                            newEventParams = AddEventDestination.Companion.NewEventParams(
+                                date = bean.columnIndexToDate(todayRef),
+                                startTime = bean.time,
+                                endTime = bean.time?.let { DateTimeManager.addMinutes(it) }
+                            )
                         )
                     )
                 }

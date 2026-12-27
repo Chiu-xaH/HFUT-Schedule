@@ -16,7 +16,7 @@ interface GithubRepositoryInf {
     suspend fun getProgramList(campus : CampusRegion,holder : UiStateHolder<List<GithubProgramSearchResponse>>)
     suspend fun getStarNum(githubStarsData : UiStateHolder<Int>)
     suspend fun getUpdateContents(holder : UiStateHolder<List<GithubFolderResponse>>)
-    fun downloadHoliday()
+    fun downloadHoliday(year: String)
     suspend fun getUpdateFileSize(fileName : String,holder : UiStateHolder<Double>)
     suspend fun getUpdate(token : String?, holder : UiStateHolder<GiteeReleaseResponse>)
     suspend fun getIssues(page : Int,holder : UiStateHolder<List<GithubIssueResponse>>)

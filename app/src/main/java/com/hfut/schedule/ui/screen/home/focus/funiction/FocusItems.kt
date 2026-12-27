@@ -48,6 +48,7 @@ import com.hfut.schedule.logic.util.parse.SemesterParser.getSemester
 import com.hfut.schedule.logic.util.parse.SemesterParser.parseSemester
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
+import com.hfut.schedule.logic.util.sys.CALENDAR_COURSE_TAG
 import com.hfut.schedule.logic.util.sys.DateTime
 import com.hfut.schedule.logic.util.sys.DateTimeBean
 import com.hfut.schedule.logic.util.sys.JxglstuCourseSchedule
@@ -517,7 +518,7 @@ fun CustomItemUI(
                                 dateTime,
                                 description,
                                 title,
-                                null,
+                                CALENDAR_COURSE_TAG + "_${item.id}",
                                 activity,
                                 item.type == CustomEventType.SCHEDULE
                             )
@@ -530,7 +531,7 @@ fun CustomItemUI(
                     )
                 }
                 if(!isFuture) {
-                    if(item.type == CustomEventType.NET_COURSE) {
+                    if(item.type == CustomEventType.NET_COURSE || item.dateTime.start == item.dateTime.end) {
                         val deadTime = item.dateTime.end.toLocalDateTime()
                         val nowTime = DateTimeManager.currentTime
                         val duration = Duration.between(nowTime, deadTime)

@@ -33,6 +33,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextDecoration
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
+import com.hfut.schedule.logic.util.sys.CALENDAR_COURSE_TAG
 import com.hfut.schedule.logic.util.sys.addToCalendars
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.network.api.model.response.html.JxglstuExam
@@ -299,7 +300,15 @@ fun JxglstuExamUI(item : JxglstuExam, status : Boolean) {
                                                 activity?.let { it0 ->
                                                     course.let {
                                                         place?.let { it1 ->
-                                                            addToCalendars(startDateList, endDateList, it1, it,"考试", it0, remind = true)
+                                                            addToCalendars(
+                                                                startDateList,
+                                                                endDateList,
+                                                                it1,
+                                                                it,
+                                                                CALENDAR_COURSE_TAG + "_考试",
+                                                                it0,
+                                                                remind = true
+                                                            )
                                                         }
                                                     }
                                                 }

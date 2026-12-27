@@ -8,7 +8,7 @@ import retrofit2.http.Path
 
 interface GithubRawService {
     // 获取某年的节假日
-    @GET("Chiu-xaH/holiday-cn/master/{year}.json")
+    @GET("${Constant.GITHUB_DEVELOPER_NAME}/holiday-cn/master/{year}.json")
     fun getYearHoliday(
         @Path("year") year : String
     ) : Call<ResponseBody>

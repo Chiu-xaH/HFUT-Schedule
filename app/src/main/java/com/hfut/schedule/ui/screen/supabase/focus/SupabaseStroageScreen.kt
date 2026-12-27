@@ -28,6 +28,7 @@ import com.hfut.schedule.logic.database.core.DataBaseManager
 import com.hfut.schedule.logic.database.entity.CustomEventDTO
 import com.hfut.schedule.logic.database.entity.CustomEventType
 import com.hfut.schedule.logic.util.network.MyApiParse.getCustomEvent
+import com.hfut.schedule.logic.util.sys.CALENDAR_COURSE_TAG
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.addToCalendars
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
@@ -136,30 +137,21 @@ private fun CustomItemUI(item: CustomEventDTO,activity: Activity,hazeState: Haze
         },
         trailingContent = {
             ColumnVertical {
-                if(isOutOfDate) {
-                    FilledTonalIconButton(
-                        onClick = {
-                            id = item.id
-                            showDialog = true
+                FilledTonalIconButton(
+                    onClick = {
+                        scope.launch {
+                            addToCalendars(
+                                dateTime,
+                                description,
+                                title,
+                                CALENDAR_COURSE_TAG + "_${item.id}",
+                                activity,
+                                item.type == CustomEventType.SCHEDULE
+                            )
                         }
-                    ) { Icon(painterResource(R.drawable.delete), null) }
-                } else {
-                    FilledTonalIconButton(
-                        onClick = {
-                            scope.launch {
-                                addToCalendars(
-                                    dateTime,
-                                    description,
-                                    title,
-                                    null,
-                                    activity,
-                                    item.type == CustomEventType.SCHEDULE
-                                )
-                            }
 
-                        }
-                    ) { Icon(painterResource(R.drawable.event_upcoming), null) }
-                }
+                    }
+                ) { Icon(painterResource(R.drawable.event_upcoming), null) }
             }
         },
         modifier = Modifier.combinedClickable(

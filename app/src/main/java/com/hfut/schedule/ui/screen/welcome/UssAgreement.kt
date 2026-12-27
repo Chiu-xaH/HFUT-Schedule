@@ -34,6 +34,7 @@ import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.logic.util.sys.Starter.backToHome
 import com.hfut.schedule.logic.util.sys.showToast
+import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.ui.component.button.NoPadding
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.TransplantListItem
@@ -57,7 +58,7 @@ val arguments = listOf(
     "本应用不代表学校官方，若因使用本应用而造成实际损失，开发者概不负责；",
     "本应用存在托管的服务端，用于及时发布信息、埋点统计等帮助改善本应用，不会收集和泄露敏感的数据；",
     "欢迎用户向开发者反馈、建议或寻求帮助，也欢迎其他的开发者借鉴、指正或参与开发。",
-    "最后编辑于 2026-03-21 13:40 第9版 by Chiu-xaH 2023-2026"
+    "最后编辑于 2026-03-21 13:40 第9版 by ${Constant.GITHUB_DEVELOPER_NAME} 2023-2026"
 )
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)

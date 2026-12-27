@@ -264,7 +264,7 @@ class NetWorkViewModel : ViewModel() {
     val programSearchData = UiStateHolder<UniAppProgramData>()
     suspend fun getProgramListInfo(id : Int,campus : CampusRegion) = GithubRepository.getProgramListInfo(id,campus,programSearchData)
 
-    fun downloadHoliday()  = GithubRepository.downloadHoliday()
+    fun downloadHoliday(year: String)  = GithubRepository.downloadHoliday(year)
 
     val postTransferResponse = UiStateHolder<String>()
     suspend fun postTransfer(cookie: String, batchId: String, id : String, phoneNumber : String) = JxglstuRepository.postTransfer(cookie,batchId,id,phoneNumber,studentId,postTransferResponse)

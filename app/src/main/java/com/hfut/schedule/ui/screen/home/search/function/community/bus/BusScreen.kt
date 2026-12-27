@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
@@ -84,6 +85,7 @@ import com.hfut.schedule.ui.component.dialog.DatePickerDialog
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.ui.component.status.EmptyIcon
 import com.hfut.schedule.ui.model.NavigationBarItemData
+import com.hfut.schedule.ui.nav.destination.AddEventDestination
 import com.hfut.schedule.ui.nav.destination.BusDestination
 import com.hfut.schedule.ui.nav.destination.NewsApiDestination
 import com.hfut.schedule.ui.nav.window.BusDestinationSelectWindow
@@ -409,6 +411,7 @@ fun BusScreenV2(
     val hazeState = rememberHazeBlur()
     var startInput by rememberSaveable() { mutableStateOf<String?>(null) }
     var endInput by rememberSaveable() { mutableStateOf<String?>(null) }
+    var used by rememberSaveable { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val backdrop = rememberLayerBackdrop()
     val context = LocalContext.current
@@ -435,8 +438,12 @@ fun BusScreenV2(
     LaunchedEffect(targetPage) {
         when(targetPage) {
             BusBarItems.NOW -> {
+                if(used) {
+                    return@LaunchedEffect
+                }
                 if(startInput == null && endInput == null) {
                     startInput = getCampus()?.description
+                    used = true
                 }
             }
             BusBarItems.SEARCH -> {
@@ -736,6 +743,7 @@ private fun BusNowScreen(
     date : String,
     refreshNetwork : suspend () -> Unit
 ) {
+    val navController = LocalNavController.current
     val uiState by vm.busResponseV2.state.collectAsState()
     Column(modifier = Modifier.fillMaxSize()) {
         CommonNetworkScreen(uiState, onReload = refreshNetwork) {
@@ -805,6 +813,17 @@ private fun BusNowScreen(
                 items(list.size, key = { it }) { index ->
                     val item = list[index]
                     with(item) {
+                        val dest = AddEventDestination(
+                            newEventParams = AddEventDestination.Companion.NewEventParams(
+                                title = "乘坐校车(终到:$to)",
+                                desc = place,
+                                isSchedule = false,
+                                date = date,
+                                startTime = time,
+                                endTime = time
+                            ),
+                            origin = "${BusDestination.key}_$index"
+                        )
                         CustomCard(color = cardNormalColor()) {
                             TransplantListItem(
                                 headlineContent = {
@@ -817,16 +836,23 @@ private fun BusNowScreen(
                                     // 不足30min时显示 X分钟后发车
                                     // 否则不显示内容
 //                                    Text("10分钟后发车")
-                                    NoPadding {
-                                        FilledTonalIconButton(
-                                            onClick = {
-                                                showDevelopingToast()
+                                    SharedContainer(
+                                        dest.key,
+                                        CircleShape,
+                                        IconButtonDefaults.filledTonalIconButtonColors().containerColor
+                                    ) {
+                                        NoPadding {
+                                            FilledTonalIconButton(
+                                                onClick = {
+                                                    navController.push(dest)
+                                                },
+                                                shape = NoneRoundShape
+                                            ) {
+                                                Icon(
+                                                    painterResource(R.drawable.event_upcoming),
+                                                    null
+                                                )
                                             }
-                                        ) {
-                                            Icon(
-                                                painterResource(R.drawable.event_upcoming),
-                                                null
-                                            )
                                         }
                                     }
                                 },
