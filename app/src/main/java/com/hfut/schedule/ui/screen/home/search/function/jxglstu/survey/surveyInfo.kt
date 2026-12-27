@@ -44,10 +44,12 @@ import com.hfut.schedule.ui.component.dialog.LittleDialog
 import com.hfut.schedule.ui.component.input.CustomTextField
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.RowHorizontal
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -109,7 +111,7 @@ private fun SurveyList(
         )
     }
 
-    Column (modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP).navigationBarsPadding()) {
+    Column (modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP).appNavigationBarPadding()) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
             Icon(
                 painterResource(R.drawable.arrow_upward),
@@ -199,7 +201,7 @@ private fun SurveyList(
                 containerColor = MaterialTheme.colorScheme.error
             )
         }
-        Spacer(Modifier.height(APP_HORIZONTAL_DP))
+        NavigationBarPaddingSpacer()
     }
 }
 

@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import kotlinx.coroutines.delay
@@ -50,9 +51,9 @@ fun AnimationSetting(speed : Int = AppAnimationManager.ANIMATION_SPEED) {
     val currentAnimationIndex by DataStoreManager.animationType.collectAsState(initial = 1)
 
     LazyRow() {
-        item { Spacer(Modifier.width(10.dp)) }
+        item { Spacer(Modifier.width(CARD_NORMAL_DP*4)) }
         items(lists.size) { index ->
-            Spacer(Modifier.width(5.dp))
+            Spacer(Modifier.width(CARD_NORMAL_DP*2))
             AnimationCard(lists[index],currentAnimationIndex,index,speed)
         }
         item {

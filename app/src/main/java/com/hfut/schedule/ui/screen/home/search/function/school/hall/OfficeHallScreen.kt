@@ -68,6 +68,7 @@ import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.launch
@@ -103,7 +104,7 @@ fun OfficeHallScreen(
     }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val scope = rememberCoroutineScope()
-    val imageSize = remember { 25.dp }
+    val imageSize = remember { CARD_NORMAL_DP*10 }
     val backdrop = rememberLayerBackdrop()
     Scaffold (
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -219,7 +220,13 @@ fun OfficeHallScreen(
                         item { PaddingForPageControllerButton() }
                         item { InnerPaddingHeight(innerPadding,false) }
                     }
-                    PageController(listState,page, onNextPage = { page = it }, onPreviousPage = { page = it })
+                    PageController(
+                        listState,
+                        page,
+                        onNextPage = { page = it },
+                        onPreviousPage = { page = it },
+                        modifier = Modifier.appNavigationBarPadding()
+                    )
                 }
             }
         }

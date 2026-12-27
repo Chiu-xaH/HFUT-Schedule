@@ -69,6 +69,7 @@ import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.nav.destination.CourseSearchApiDestination
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
@@ -82,6 +83,7 @@ import com.xah.navigation.util.LocalNavController
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.component.chart.StackedBarChart
 import com.xah.common.ui.component.chart.StackedBarData
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -185,7 +187,7 @@ fun ProgramScreenMini(vm: NetWorkViewModel, ifSaved: Boolean, hazeState: HazeSta
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        Spacer(modifier = Modifier.height(5.dp))
+                        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*2))
                         LoadingUI()
                     }
                 }
@@ -312,7 +314,7 @@ fun ProgramChildrenUI(entity : JxglstuProgramResponse?, hazeState : HazeState, v
         var bean by remember { mutableStateOf<JxglstuProgramResponse?>(null) }
         bean?.let {
             if (showBottomSheet_Program) {
-                HazeBottomSheet (
+                HazeBottomSheet(
                     onDismissRequest = { showBottomSheet_Program = false },
                     showBottomSheet = showBottomSheet_Program
                 ) {
@@ -328,7 +330,6 @@ fun ProgramChildrenUI(entity : JxglstuProgramResponse?, hazeState : HazeState, v
                                 .fillMaxSize()
                         ){
                             ProgramChildrenUI(it, hazeState = hazeState,vm,ifSaved)
-                            Spacer(modifier = Modifier.height(20.dp))
                         }
                     }
                 }
@@ -377,6 +378,7 @@ fun ProgramChildrenUI(entity : JxglstuProgramResponse?, hazeState : HazeState, v
                     },
                 )
             }
+            item { NavigationBarPaddingSpacer() }
         }
     }
     if(planCourses.isNotEmpty()) {
@@ -498,7 +500,7 @@ fun ProgramDetailInfo(courseInfo : JxglstuProgramItemDto, ifSaved: Boolean, onDi
         showBottomSheet = true,
         onDismissRequest = onDismissRequest
     ){
-        Column(modifier = Modifier.navigationBarsPadding()) {
+        Column(modifier = Modifier.appNavigationBarPadding()) {
             HazeBottomSheetTopBar(courseInfo.name , isPaddingStatusBar = false) {
                 FilledTonalButton(
                     onClick = {
@@ -604,7 +606,7 @@ fun ProgramDetailInfo(courseInfo : JxglstuProgramItemDto, ifSaved: Boolean, onDi
                     overlineContent = { Text("备注") },
                 )
             }
-            Spacer(Modifier.height(APP_HORIZONTAL_DP))
+            NavigationBarPaddingSpacer()
         }
     }
 

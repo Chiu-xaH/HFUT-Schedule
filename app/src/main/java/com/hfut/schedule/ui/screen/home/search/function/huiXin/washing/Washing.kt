@@ -35,6 +35,7 @@ import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.ui.component.button.NoPadding
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.screen.pager.CustomTabRow
@@ -51,6 +52,7 @@ import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.launch
 
@@ -63,7 +65,7 @@ fun Washing(
     var showBottomSheet by remember { mutableStateOf(false) }
 
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
 //            isFullScreen = false,
             showBottomSheet = showBottomSheet,
@@ -92,7 +94,7 @@ fun Washing(
                     Icon(
                         painterResource(R.drawable.search),
                         contentDescription = null,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(CARD_NORMAL_DP*8)
                     )
                 }
             }
@@ -156,7 +158,7 @@ fun WashingUI() {
                         EmptyIcon("请使用${HaiLeWashingDestination.title.asString()}")
                     }
                 }
-                Spacer(Modifier.height(APP_HORIZONTAL_DP*3))
+                NavigationBarPaddingSpacer()
             }
         }
     }

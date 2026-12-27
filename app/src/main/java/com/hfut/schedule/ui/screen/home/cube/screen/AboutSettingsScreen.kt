@@ -67,6 +67,7 @@ import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.container.component.base.SharedContainer
 import com.xah.navigation.util.LocalNavController
 import kotlinx.coroutines.launch
@@ -86,11 +87,11 @@ fun AboutSettingsScreen(innerPadding : PaddingValues,) {
         .verticalScroll(rememberScrollState())
         .padding(innerPadding)
     ){
-        Spacer(modifier = Modifier.height(5.dp))
+        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*2))
 
         var showBottomSheet by remember { mutableStateOf(false) }
         if (showBottomSheet) {
-            HazeBottomSheet (
+            HazeBottomSheet(
                 onDismissRequest = { showBottomSheet = false },
                 showBottomSheet = showBottomSheet,
 //                isFullScreen = false
@@ -98,11 +99,11 @@ fun AboutSettingsScreen(innerPadding : PaddingValues,) {
                 Column {
                     Row(modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = APP_HORIZONTAL_DP, vertical = 5.dp), horizontalArrangement = Arrangement.Center) {
+                        .padding(horizontal = APP_HORIZONTAL_DP, vertical = CARD_NORMAL_DP*2), horizontalArrangement = Arrangement.Center) {
                         val qrPainter = rememberCreateQrCode(Constant.GITEE_UPDATE_URL + "releases/tag/Android")
                         qrPainter?.let { Image(it.asImageBitmap(), contentDescription = EMPTY_STRING) }
                     }
-                    Spacer(modifier = Modifier.height(APP_HORIZONTAL_DP))
+                    NavigationBarPaddingSpacer()
                 }
             }
         }

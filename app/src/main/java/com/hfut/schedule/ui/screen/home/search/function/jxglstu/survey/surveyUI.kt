@@ -49,6 +49,8 @@ import com.hfut.schedule.ui.component.screen.pager.PageController
 import com.hfut.schedule.ui.component.status.EmptyIcon
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
@@ -100,7 +102,8 @@ fun SurveyUI(vm : NetWorkViewModel, hazeState: HazeState,refresh : Boolean,inner
                     gap = SemesterParser.GAP,
                     text = parseSemester(page) ?: "未知学期",
                     range = Pair(null,null),
-                    resetPage = currentSemester ?: -1
+                    resetPage = currentSemester ?: -1,
+                    modifier = Modifier.appNavigationBarPadding()
                 )
             }
         }
@@ -286,13 +289,12 @@ private fun TeacherSurveyListUI(data : JxglstuSurveyLesson, vm : NetWorkViewMode
                     },
                 )
             }
-            item {
-                Spacer(Modifier.height(APP_HORIZONTAL_DP).navigationBarsPadding())
-            }
+            item { NavigationBarPaddingSpacer() }
         }
     else {
         Column {
             EmptyIcon()
+            NavigationBarPaddingSpacer()
         }
     }
 }

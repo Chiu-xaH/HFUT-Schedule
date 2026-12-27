@@ -50,6 +50,7 @@ import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.ui.component.button.BUTTON_END_PADDING
 import com.hfut.schedule.ui.component.button.LiquidButton
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
@@ -575,7 +576,7 @@ private fun PersonItems() {
                                     contentDescription = "Displayed image",
                                     modifier = Modifier
                                         .size(130.dp)
-                                        .padding(10.dp))
+                                        .padding(CARD_NORMAL_DP*4))
                             } else {
                                 FilledTonalButton(
                                     onClick = { showPhoto = !showPhoto },

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
 import com.xah.common.logic.state.NetworkUiState
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
@@ -43,7 +44,7 @@ fun GradeCountUI(vm : NetWorkViewModel, innerPadding : PaddingValues) {
 
     Column (modifier =   Modifier.verticalScroll(rememberScrollState())){
         InnerPaddingHeight(innerPadding,true)
-        Spacer(modifier = Modifier.height(5.dp))
+        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*2))
 
 
         DividerTextExpandedWith(text = "总成绩 (整个大学阶段)") {

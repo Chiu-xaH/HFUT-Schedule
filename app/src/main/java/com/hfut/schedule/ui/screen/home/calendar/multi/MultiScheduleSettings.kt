@@ -70,6 +70,7 @@ import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.ColumnVertical
 import com.xah.common.ui.model.BaseChoice
 import com.xah.common.ui.model.text.UiText
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.common.ui.util.res
 import com.xah.navigation.anim.effect.ScaleTransitionEffect
 import com.xah.navigation.util.LocalNavController
@@ -101,7 +102,7 @@ fun MultiScheduleSettings(
     val scope = rememberCoroutineScope()
 
     if (showBottomSheet_add) {
-        HazeBottomSheet (onDismissRequest = { showBottomSheet_add = false },
+        HazeBottomSheet(onDismissRequest = { showBottomSheet_add = false },
             showBottomSheet = showBottomSheet_add,
 //            expandFully = false,
 //            isFullScreen = false
@@ -109,8 +110,7 @@ fun MultiScheduleSettings(
             Column(modifier = Modifier) {
                 HazeBottomSheetTopBar("添加课程表", isPaddingStatusBar = false)
                 AddCourseUI(vm)
-                Spacer(modifier = Modifier.height(20.dp))
-
+                NavigationBarPaddingSpacer()
             }
         }
     }
@@ -118,7 +118,7 @@ fun MultiScheduleSettings(
     var showBottomSheet_loading by remember { mutableStateOf(false) }
 
     if (showBottomSheet_loading) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet_loading = false },
             showBottomSheet = showBottomSheet_loading,
         ) {
@@ -127,7 +127,7 @@ fun MultiScheduleSettings(
             ) {
                 HazeBottomSheetTopBar("上课提醒(以教务课表为数据源)", isPaddingStatusBar = false)
                 EventUI()
-                Spacer(modifier = Modifier.height(APP_HORIZONTAL_DP))
+                NavigationBarPaddingSpacer()
             }
         }
     }
@@ -324,6 +324,7 @@ fun MultiScheduleSettings(
 //                }
             }
         }
+        NavigationBarPaddingSpacer()
     }
 }
 

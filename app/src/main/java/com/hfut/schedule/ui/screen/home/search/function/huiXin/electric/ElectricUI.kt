@@ -93,6 +93,8 @@ import com.hfut.schedule.ui.component.screen.pager.CustomTabRow
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
@@ -162,7 +164,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
     var json by remember { mutableStateOf(EMPTY_STRING) }
     if (showBottomSheet) {
 
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
         ) {
@@ -196,11 +198,11 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                     horizontalArrangement = Arrangement.Center
                 ) {
                     OutlinedCard {
-                        LazyColumn(modifier = Modifier.padding(horizontal = 10.dp)) {
+                        LazyColumn(modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*4)) {
                             item {
                                 Text(
                                     text = "选取金额 ￥${payNumber}",
-                                    modifier = Modifier.padding(10.dp)
+                                    modifier = Modifier.padding(CARD_NORMAL_DP*4)
                                 )
                             }
                             item {
@@ -231,10 +233,10 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                 }
                             }
                         }
-                        Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
                     }
                 }
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Center
@@ -255,7 +257,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                             if (payNumber != EMPTY_STRING && payNumber != "0" && payNumber != "00" && payNumber != "000")
                                 showBottomSheet = true
                         },
-                        modifier = Modifier.padding(horizontal = 5.dp)
+                        modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*2)
                     ) {
                         Icon(painterResource(R.drawable.check), contentDescription = "description")
                     }
@@ -266,7 +268,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                             payNumber = "0.01"
                             showBottomSheet = true
                         },
-                        modifier = Modifier.padding(horizontal = 5.dp)
+                        modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*2)
                     ) {
                         Text("尝试充值0.01")
                     }
@@ -461,7 +463,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                     showitem = true
                                 }
 
-                                Spacer(modifier = Modifier.width(10.dp))
+                                Spacer(modifier = Modifier.width(CARD_NORMAL_DP*4))
 
                                 MenuChip(
                                     label = { Text(text = region) },
@@ -479,7 +481,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                     }
                                 }
 
-                                Spacer(modifier = Modifier.width(10.dp))
+                                Spacer(modifier = Modifier.width(CARD_NORMAL_DP*4))
                                 AssistChip(
                                     onClick = { showitem4 = !showitem4 },
                                     label = { Text(text = "寝室 ${RoomNumber}") },
@@ -504,9 +506,9 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                             ){
                                 Row (modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP)){
                                     OutlinedCard{
-                                        LazyColumn(modifier = Modifier.padding(horizontal = 10.dp)) {
+                                        LazyColumn(modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*4)) {
                                             item {
-                                                Text(text = " 选取寝室号", modifier = Modifier.padding(10.dp))
+                                                Text(text = " 选取寝室号", modifier = Modifier.padding(CARD_NORMAL_DP*4))
                                             }
                                             item {
                                                 LazyRow {
@@ -536,7 +538,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                                                 }
                                             }
                                         }
-                                        Spacer(modifier = Modifier.height(10.dp))
+                                        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
                                     }
                                 }
                             }
@@ -614,9 +616,7 @@ fun EleUI(vm : NetWorkViewModel, hazeState: HazeState) {
                     }
                 }
             }
-            Spacer(modifier = Modifier
-                .height(APP_HORIZONTAL_DP)
-                .navigationBarsPadding())
+            NavigationBarPaddingSpacer()
         }
     }
 }

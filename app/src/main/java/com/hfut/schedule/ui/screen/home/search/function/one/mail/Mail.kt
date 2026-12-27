@@ -48,6 +48,7 @@ import com.hfut.schedule.ui.util.state.GlobalUiStateHolder.isSupabaseRegistering
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.ScrollText
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.launch
 
@@ -69,7 +70,7 @@ fun Mail(
     )
 
     if (showBottomSheet ) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
 //            isFullScreen = false,
 //            expandFully = true,
@@ -78,7 +79,7 @@ fun Mail(
             Column{
                 HazeBottomSheetTopBar("校园邮箱", isPaddingStatusBar = false)
                 MailUI(vm)
-                Spacer(modifier = Modifier.height(20.dp))
+                NavigationBarPaddingSpacer()
             }
         }
     }

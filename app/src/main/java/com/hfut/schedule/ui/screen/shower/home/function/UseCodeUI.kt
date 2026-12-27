@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.sys.JumpTransitionEffectWallpaper
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.largeCardColor
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
@@ -59,6 +60,7 @@ import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.BottomTip
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.RowHorizontal
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.common.ui.util.text
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
@@ -87,7 +89,7 @@ fun UseCodeUI(vm: NetWorkViewModel, hazeState: HazeState) {
     var showBottomSheet by remember { mutableStateOf(false) }
 
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
         ) { ReSetUseCodeUI(vm) }
@@ -117,7 +119,7 @@ fun UseCodeUI(vm: NetWorkViewModel, hazeState: HazeState) {
 //        elevation = CardDefaults.cardElevation(defaultElevation = APP_HORIZONTAL_DP),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = APP_HORIZONTAL_DP, vertical = 5.dp)
+            .padding(horizontal = APP_HORIZONTAL_DP, vertical = CARD_NORMAL_DP*2)
             .scale(scale2.value),
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = largeCardColor())
@@ -196,7 +198,7 @@ fun ReSetUseCodeUI(vm: NetWorkViewModel) {
         Column {
             Spacer(Modifier.height(APP_HORIZONTAL_DP*1.5f))
             CirclePoint(text = passwordStatus, password = password, num = 5)
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
             KeyBoard(
                 modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP),
                 onKeyClick = { num ->
@@ -210,6 +212,7 @@ fun ReSetUseCodeUI(vm: NetWorkViewModel) {
                     }
                 }
             )
+            NavigationBarPaddingSpacer()
         }
     } else {
         val uiState by vm.resetCodeResp.state.collectAsState()
@@ -229,7 +232,7 @@ fun ReSetUseCodeUI(vm: NetWorkViewModel) {
                     StatusIcon(R.drawable.check,text("成功修改为 $password"))
                 } else if(msg == "密码错误")  {
                     StatusIcon(R.drawable.login,text("您从未使用密码登录过 需要重新用密码登录"))
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(CARD_NORMAL_DP*4))
                     RowHorizontal {
                         Button(
                             onClick = {
@@ -243,6 +246,7 @@ fun ReSetUseCodeUI(vm: NetWorkViewModel) {
                     ErrorIcon(msg)
                 }
             }
+            NavigationBarPaddingSpacer()
         }
     }
 }

@@ -57,6 +57,7 @@ import com.hfut.schedule.ui.nav.destination.ProgramCompetitionDestination
 import com.hfut.schedule.ui.nav.destination.ProgramConfirmationDestination
 import com.hfut.schedule.ui.nav.destination.ProgramDestination
 import com.hfut.schedule.ui.screen.home.search.QuickButtonForSearchScreen
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.bottomBarBlur
@@ -104,7 +105,7 @@ fun Program(
                         navController.push(dest)
                     }
                 ) {
-                    Icon(painterResource(R.drawable.search),null, modifier = Modifier.size(20.dp))
+                    Icon(painterResource(R.drawable.search),null, modifier = Modifier.size(CARD_NORMAL_DP*8))
                 }
             }
         },
@@ -152,10 +153,10 @@ fun ProgramScreen(
                 val dest = ProgramCompetitionDestination(ifSaved)
                 Column (modifier = Modifier
                     .bottomBarBlur(hazeState)
-                    .navigationBarsPadding()) {
+                    .appNavigationBarPadding()) {
                     NoPadding {
                         Row(
-                            modifier = Modifier.padding(APP_HORIZONTAL_DP)
+                            modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP)
                         ) {
                             LargeButton(
                                 modifier = Modifier

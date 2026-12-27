@@ -103,6 +103,8 @@ import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.Dispatchers
@@ -908,7 +910,7 @@ fun TermReportScreen(vm: NetWorkViewModel) {
                         }
                     }
 
-                    Spacer(Modifier.height(APP_HORIZONTAL_DP))
+                    NavigationBarPaddingSpacer()
                 }
             }
         }
@@ -996,17 +998,13 @@ fun TermReportScreen(vm: NetWorkViewModel) {
 
                 if (!isGraduating && !showPreparation) {
                     PageController(
-                        modifier = Modifier
-                            .padding(innerPadding)
-                            .zIndex(2f)
-                        ,
+                        modifier = Modifier.appNavigationBarPadding(),
                         listState = listState,
                         currentPage = semester!!,
                         onNextPage = { semester = it },
                         onPreviousPage = { semester = it },
                         gap = SemesterParser.GAP,
                         text = SemesterParser.parseSemester(semester!!) ?: "未知学期",
-                        paddingBottom = false,
                         resetPage = initialSemester
                     )
                 }

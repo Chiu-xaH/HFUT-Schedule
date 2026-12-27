@@ -86,6 +86,8 @@ import com.hfut.schedule.ui.nav.destination.LifeDestination
 import com.hfut.schedule.ui.nav.destination.TeacherSearchApiDestination
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
 import com.hfut.schedule.ui.screen.home.search.function.other.life.LifeBarItems
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledAllTransplant
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.backDropSource
@@ -942,9 +944,7 @@ fun ClassmatesScreen(
                         item(span = { GridItemSpan(maxLineSpan) }) {
                             InnerPaddingHeight(innerPadding,false)
                         }
-                        item { Spacer(Modifier
-                            .height(APP_HORIZONTAL_DP)
-                            .navigationBarsPadding()) }
+                        item { NavigationBarPaddingSpacer() }
                     }
                 }
             }

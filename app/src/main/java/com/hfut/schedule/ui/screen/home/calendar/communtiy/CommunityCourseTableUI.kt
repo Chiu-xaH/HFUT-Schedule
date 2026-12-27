@@ -30,6 +30,8 @@ import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.showToast
+import com.hfut.schedule.ui.component.button.bottomBarPadding
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
 import com.hfut.schedule.ui.nav.destination.CourseDetailApiDestination
 import com.hfut.schedule.ui.nav.destination.ExamDestination
@@ -49,7 +51,6 @@ import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.kyant.backdrop.Backdrop
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
-import com.xah.common.ui.style.padding.navigationBarHeightPadding
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
@@ -156,7 +157,7 @@ fun CommunityCourseTableUI(
     var showBottomSheetDetail by remember { mutableStateOf(false) }
 
     if (showBottomSheetDetail) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = {
                 showBottomSheetDetail = false
             },
@@ -200,7 +201,7 @@ fun CommunityCourseTableUI(
             currentWeek.toInt(),
             showAll,
             modifier = Modifier
-                .padding(horizontal = APP_HORIZONTAL_DP-(if (showAll) 1.75.dp else 2.5.dp)-1.dp)
+                .padding(horizontal = APP_HORIZONTAL_DP-(if (showAll) 1.75.dp else CARD_NORMAL_DP)-1.dp)
                 .verticalScroll(scrollState)
             ,
             scaleFactor = scaleFactor,
@@ -267,13 +268,12 @@ fun CommunityCourseTableUI(
                 floatingController.push(TimeTableSquareWindow(list))
             }
         }
-        val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
 
         DraggableWeekButton(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(bottom = innerPaddings.calculateBottomPadding() - if(enableNewBottomBar) 0.dp else navigationBarHeightPadding)
-                .padding(horizontal = APP_HORIZONTAL_DP, vertical = APP_HORIZONTAL_DP),
+                .bottomBarPadding(innerPaddings)
+                .padding(horizontal = APP_HORIZONTAL_DP),
             containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(.5f).compositeOver(MaterialTheme.colorScheme.surface),
             shaderState = backGroundHaze,
             expanded = shouldShowAddButton,

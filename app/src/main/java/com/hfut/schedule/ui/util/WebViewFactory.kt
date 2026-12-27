@@ -81,6 +81,8 @@ import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.model.choice.ColorMode
 import com.hfut.schedule.ui.nav.destination.AiDestination
 import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.materialkolor.ktx.darken
 import com.xah.common.logic.util.EMPTY_STRING
@@ -160,7 +162,7 @@ fun WebViewTools(
                 }
                 click = !click
             }
-            HazeBottomSheet (
+            HazeBottomSheet(
                 onDismissRequest = { showBottomSheet = false },
                 showBottomSheet = showBottomSheet,
 //                isFullScreen = false
@@ -195,16 +197,14 @@ fun WebViewTools(
                             }
                         }
                     )
-                    Spacer(Modifier
-                        .height(APP_HORIZONTAL_DP)
-                        .navigationBarsPadding())
+                    NavigationBarPaddingSpacer()
                 }
             }
         } else {
             if(currentUrl == url) {
                 on(url)
             } else {
-                HazeBottomSheet (
+                HazeBottomSheet(
                     onDismissRequest = { showBottomSheet = false },
                     showBottomSheet = showBottomSheet,
 //                    isFullScreen = false
@@ -227,9 +227,7 @@ fun WebViewTools(
                                 showBottomSheet = false
                             }
                         )
-                        Spacer(Modifier
-                            .height(APP_HORIZONTAL_DP)
-                            .navigationBarsPadding())
+                        NavigationBarPaddingSpacer()
                     }
                 }
             }

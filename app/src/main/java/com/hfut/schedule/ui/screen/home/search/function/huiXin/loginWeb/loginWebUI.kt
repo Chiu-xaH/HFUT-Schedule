@@ -80,6 +80,7 @@ import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.safeDiv
 import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.util.LocalNavController
 import com.xah.navigation.util.windowToDestination
@@ -103,7 +104,7 @@ fun LoginWebScaUI(vm : NetWorkViewModel) {
             .fillMaxSize()
     ) {
         LoginWebUI(vm,)
-        Spacer(modifier = Modifier.height(20.dp))
+        NavigationBarPaddingSpacer()
     }
 }
 
@@ -229,9 +230,9 @@ fun LoginWebUI(vm : NetWorkViewModel) {
             Column {
                 Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
                     OutlinedCard{
-                        LazyColumn(modifier = Modifier.padding(horizontal = 10.dp)) {
+                        LazyColumn(modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*4)) {
                             item {
-                                Text(text = "选取金额 ￥${payNumber}", modifier = Modifier.padding(10.dp))
+                                Text(text = "选取金额 ￥${payNumber}", modifier = Modifier.padding(CARD_NORMAL_DP*4))
                             }
                             item {
                                 LazyRow {
@@ -261,14 +262,14 @@ fun LoginWebUI(vm : NetWorkViewModel) {
                                 }
                             }
                         }
-                        Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
                     }
                 }
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
                 Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
                     FilledTonalIconButton(
                         onClick = {payNumber = payNumber.replaceFirst(".$".toRegex(), EMPTY_STRING)},
-                        modifier = Modifier.padding(horizontal = 5.dp)
+                        modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*2)
                     ) {
                         Icon(painter = painterResource(R.drawable.backspace), contentDescription = "description")
                     }
@@ -279,7 +280,7 @@ fun LoginWebUI(vm : NetWorkViewModel) {
                             if(payNumber != EMPTY_STRING && payNumber != "0" && payNumber != "00" && payNumber != "000")
                                 showBottomSheet = true
                         },
-                        modifier = Modifier.padding(horizontal = 5.dp)
+                        modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*2)
                     ) {
                         Icon(painterResource(R.drawable.check), contentDescription = "description")
                     }
@@ -290,7 +291,7 @@ fun LoginWebUI(vm : NetWorkViewModel) {
                             payNumber = "0.01"
                             showBottomSheet = true
                         },
-                        modifier = Modifier.padding(horizontal = 5.dp)
+                        modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*2)
                     ) {
                         Text("尝试充值0.01")
                     }
@@ -299,8 +300,7 @@ fun LoginWebUI(vm : NetWorkViewModel) {
         }
 
     if (showBottomSheet) {
-
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet
         ) {
@@ -313,7 +313,6 @@ fun LoginWebUI(vm : NetWorkViewModel) {
                     PayFor(vm,int,"学号 ${getPersonInfo().getStudentIdFinally()}",json, HuiXinFeeType.NET_XUANCHENG)
                 } else showToast("输入数值")
             }
-
         }
     }
     val loginUi = @Composable { campus : CampusRegion ->

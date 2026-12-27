@@ -31,12 +31,14 @@ import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.saveString
 import com.hfut.schedule.logic.util.sys.showToast
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import dev.chrisbanes.haze.HazeState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -82,7 +84,7 @@ fun LockUI(innerPadding : PaddingValues,hazeState: HazeState) {
     }
 
     if (showDialog) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showDialog = false },
 //            isFullScreen = false,
             showBottomSheet = showDialog
@@ -90,7 +92,7 @@ fun LockUI(innerPadding : PaddingValues,hazeState: HazeState) {
             Column {
                 Spacer(Modifier.height(APP_HORIZONTAL_DP*1.5f))
                 CirclePoint(text = if(!pin)"录入新密码" else "请输入密码", password = input)
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
                 KeyBoard(
                     modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP),
                     onKeyClick = { num ->
@@ -123,6 +125,7 @@ fun LockUI(innerPadding : PaddingValues,hazeState: HazeState) {
                         }
                     }
                 )
+                NavigationBarPaddingSpacer()
             }
         }
     }
@@ -182,7 +185,7 @@ fun CirclePoint(modifier: Modifier = Modifier, text : String, password : String,
         Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
             Text(text = text)
         }
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
         Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
             for(i in 0 until num) {
                 Icon(painter = painterResource(id = if(i < password.length) R.drawable.circle_filled else R.drawable.circle), contentDescription = EMPTY_STRING,modifier = Modifier.padding(7.dp).size(17.dp),tint = MaterialTheme.colorScheme.primary)

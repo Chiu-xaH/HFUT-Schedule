@@ -58,6 +58,7 @@ import com.hfut.schedule.logic.util.sys.Starter.refreshLogin
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.network.api.model.Constant
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
@@ -79,6 +80,8 @@ import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.LoginWeb
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.shower.ShowerUI
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.washing.WashingUI
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.style.special.coverBlur
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
@@ -186,7 +189,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
     }
 
     if(showBottomSheet_Fee) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = {
                 showBottomSheet_Fee = false
             },
@@ -245,15 +248,13 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
                         }
                     }
                 )
-                Spacer(Modifier
-                    .height(APP_HORIZONTAL_DP)
-                    .navigationBarsPadding())
+                NavigationBarPaddingSpacer()
             }
         }
     }
 
     if (showBottomSheet_ELectric) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = {
                 showBottomSheet_ELectric = false
             },
@@ -264,7 +265,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
     }
 
     if (showBottomSheet_Web) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = {
                 showBottomSheet_Web = false
             },
@@ -297,7 +298,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
     }
 
     if(showBottomSheet_Range) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = {
                 showBottomSheet_Range = false
             },
@@ -308,7 +309,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
     }
 
     if (showBottomSheet_Settings) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = {
                 showBottomSheet_Settings = false
             },
@@ -320,7 +321,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
     }
 
     if(showBottomSheet_Toady) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet_Toady = false },
 //            sheetState = sheetState_Today,
 //            shape = bottomSheetRound(sheetState_Today),
@@ -331,7 +332,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
         }
     }
     if(showBottomSheet_Lost) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet_Lost = false },
             showBottomSheet = showBottomSheet_Lost,
         ){
@@ -359,7 +360,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
             item {
                 //////////////////////////////////////////////////////////////////////////////
                 InnerPaddingHeight(innerPadding,true)
-                Spacer(modifier = Modifier.height(5.dp))
+                Spacer(modifier = Modifier.height(CARD_NORMAL_DP*2))
 
                 DividerTextExpandedWith(text = "校园卡") {
                     Card(
@@ -367,7 +368,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
                         modifier = Modifier
                             .fillMaxWidth()
                             .scale(scale2.value)
-                            .padding(horizontal = APP_HORIZONTAL_DP, vertical = 5.dp),
+                            .padding(horizontal = APP_HORIZONTAL_DP, vertical = CARD_NORMAL_DP*2),
                         shape = MaterialTheme.shapes.medium,
                         colors = CardDefaults.cardColors(largeCardColor(MaterialTheme.colorScheme.surfaceContainer))
                     ) {
@@ -525,6 +526,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
                                 }
                             }
                         )
+                        /*
                         PaddingHorizontalDivider()
                         TransplantListItem(
                             headlineContent = { Text(text = "限额(接口废弃)") },
@@ -539,6 +541,7 @@ fun CardHomeScreen(innerPadding : PaddingValues, vm : NetWorkViewModel, navContr
                             leadingContent = { Icon(painter = painterResource(id = R.drawable.arrow_range), contentDescription = EMPTY_STRING)},
                             modifier = Modifier.clickable { showBottomSheet_Range = true }
                         )
+                         */
                     }
                 }
                 InnerPaddingHeight(innerPadding,false)

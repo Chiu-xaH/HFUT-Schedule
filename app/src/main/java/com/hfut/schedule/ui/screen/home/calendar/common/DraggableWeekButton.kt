@@ -208,7 +208,7 @@ fun DraggableWeekButton(
                             modifier =
                                 Modifier
                                     .sizeIn(minWidth = 80.dp)
-                                    .padding(horizontal = 20.dp),
+                                    .padding(horizontal = CARD_NORMAL_DP*8),
                             horizontalArrangement = Arrangement.Center,
                             verticalAlignment = Alignment.CenterVertically,
 //                        content = content,

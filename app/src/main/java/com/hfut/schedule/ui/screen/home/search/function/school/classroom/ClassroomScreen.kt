@@ -93,6 +93,7 @@ import com.hfut.schedule.ui.component.button.BUTTON_PADDING
 import com.hfut.schedule.ui.component.button.HazeBottomBarV2
 import com.hfut.schedule.ui.component.button.LiquidButton
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.button.bottomBarPadding
 import com.hfut.schedule.ui.component.button.containerBackDrop
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
@@ -143,6 +144,7 @@ import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.util.LocalNavController
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -479,7 +481,6 @@ private fun EmptyClassroomScreen(
             currentTime = currentTimeInMinutes()
         }
     }
-    val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
 
     val listState = rememberLazyListState()
     val scheduleModifier =  Modifier
@@ -590,9 +591,7 @@ private fun EmptyClassroomScreen(
                     page,
                     onNextPage = { page = it },
                     onPreviousPage = { page = it },
-                    paddingBottom = false,
-                    paddingSafely = enableNewBottomBar,
-                    modifier = Modifier.padding(innerPadding)
+                    modifier = Modifier.bottomBarPadding(innerPadding)
                 )
             }
         }
@@ -1093,7 +1092,7 @@ fun ClassroomLessonsScreen(
                         currentWeek.toInt(),
                         showAll,
                         modifier = Modifier
-                            .padding(horizontal = APP_HORIZONTAL_DP - (if (showAll) 1.75.dp else 2.5.dp) - 1.dp)
+                            .padding(horizontal = APP_HORIZONTAL_DP - (if (showAll) 1.75.dp else CARD_NORMAL_DP) - 1.dp)
                             .verticalScroll(scrollState)
                         ,
                         innerPadding = innerPadding,

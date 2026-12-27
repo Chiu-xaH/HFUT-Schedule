@@ -72,6 +72,8 @@ import com.hfut.schedule.ui.component.text.DividerText
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.nav.destination.SettingsShortcutEditDestination
 import com.hfut.schedule.ui.screen.home.swap
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.xah.common.ui.component.text.BottomTip
@@ -300,7 +302,7 @@ fun ShortcutSortScreen() {
                     }
                 }
             }
-            items(2) { Spacer(Modifier.navigationBarsPadding().height(APP_HORIZONTAL_DP)) }
+            items(2) { NavigationBarPaddingSpacer() }
         }
     }
 }

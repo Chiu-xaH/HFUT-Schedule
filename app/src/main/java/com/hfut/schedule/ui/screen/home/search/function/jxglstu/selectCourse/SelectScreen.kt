@@ -100,6 +100,8 @@ import com.hfut.schedule.ui.screen.home.getJxglstuCookie
 import com.hfut.schedule.ui.screen.home.search.function.community.failRate.ApiToFailRate
 import com.hfut.schedule.ui.screen.home.search.function.school.teacherSearch.ApiToTeacherSearch
 import com.hfut.schedule.ui.screen.home.updateCourses
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledAllTransplant
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
@@ -595,20 +597,20 @@ private fun SelectCourseInfo(vm: NetWorkViewModel,courseId : Int, search : Strin
     val state = rememberLazyListState()
 
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet
         ) {
             Column() {
                 HazeBottomSheetTopBar("选课结果", isPaddingStatusBar = false)
                 SelectCourseResultLoad(vm,courseId,lessonId, SelectType.add.name)
-                Spacer(modifier = Modifier.height(20.dp))
+                NavigationBarPaddingSpacer()
             }
         }
     }
 
     if (showBottomSheet_info) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet_info = false },
             showBottomSheet = showBottomSheet_info,
         ) {
@@ -621,7 +623,7 @@ private fun SelectCourseInfo(vm: NetWorkViewModel,courseId : Int, search : Strin
                     }
                 }
                 CourseInfo(num,list,vm, hazeState =hazeState )
-                Spacer(modifier = Modifier.height(20.dp))
+                NavigationBarPaddingSpacer()
             }
         }
     }
@@ -763,11 +765,10 @@ private fun CourseInfo(num : Int, lists : List<JxglstuSelectCourseDetailResponse
     var teacherTitle by remember { mutableStateOf(EMPTY_STRING) }
 
     if (showBottomSheet_Teacher) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet_Teacher = false },
             showBottomSheet = showBottomSheet_Teacher,
         ) {
-
             Scaffold(
                 modifier = Modifier.fillMaxSize(),
                 containerColor = Color.Transparent,
@@ -900,7 +901,7 @@ private fun HaveSelectedCourseLoad(vm: NetWorkViewModel, courseId: Int, hazeStat
     }
 
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             showBottomSheet = showBottomSheet,
 //            isFullScreen = false,
             onDismissRequest = { showBottomSheet = false },
@@ -908,9 +909,7 @@ private fun HaveSelectedCourseLoad(vm: NetWorkViewModel, courseId: Int, hazeStat
             Column(modifier = Modifier) {
                 HazeBottomSheetTopBar("调课结果", isPaddingStatusBar = false)
                 SelectCourseResultLoad(vm,courseId,lessonId, SelectType.drop.name)
-                Spacer(modifier = Modifier
-                    .height(APP_HORIZONTAL_DP)
-                    .navigationBarsPadding())
+                NavigationBarPaddingSpacer()
             }
         }
     }
@@ -932,7 +931,7 @@ private fun HaveSelectedCourseLoad(vm: NetWorkViewModel, courseId: Int, hazeStat
         val lists = (uiState as NetworkUiState.Success).data
         var showBottomSheet_info by remember { mutableStateOf(false) }
         if (showBottomSheet_info) {
-            HazeBottomSheet (
+            HazeBottomSheet(
                 showBottomSheet = showBottomSheet_info,
 //                isFullScreen = false,
                 onDismissRequest = { showBottomSheet_info = false },
@@ -944,9 +943,7 @@ private fun HaveSelectedCourseLoad(vm: NetWorkViewModel, courseId: Int, hazeStat
                         }
                     }
                     CourseInfo(num,lists,vm, hazeState = hazeState)
-                    Spacer(modifier = Modifier
-                        .height(APP_HORIZONTAL_DP)
-                        .navigationBarsPadding())
+                    NavigationBarPaddingSpacer()
                 }
             }
         }

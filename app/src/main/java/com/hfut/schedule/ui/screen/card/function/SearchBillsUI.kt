@@ -56,6 +56,7 @@ import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.CenterScreen
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 
@@ -92,7 +93,7 @@ fun SearchBillsUI(vm : NetWorkViewModel) {
     var infoNum by remember { mutableStateOf<HuiXinBillRecord?>(null) }
 
     if(showBottomSheet && infoNum != null) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
         ){
@@ -178,7 +179,13 @@ fun SearchBillsUI(vm : NetWorkViewModel) {
                             item { PaddingForPageControllerButton() }
                             item { InnerPaddingHeight(innerPadding,false) }
                         }
-                        PageController(listState,currentPage, onNextPage = { currentPage = it }, onPreviousPage = { currentPage = it })
+                        PageController(
+                            listState,
+                            currentPage,
+                            onNextPage = { currentPage = it },
+                            onPreviousPage = { currentPage = it },
+                            modifier = Modifier.appNavigationBarPadding()
+                        )
                     }
                 }
             }

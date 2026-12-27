@@ -43,6 +43,7 @@ import com.hfut.schedule.ui.component.dialog.LittleDialog
 import com.hfut.schedule.ui.component.status.StatusIcon
  
 import com.hfut.schedule.logic.util.sys.showToast
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.cube.sub.CirclePoint
 import com.hfut.schedule.ui.screen.home.cube.sub.KeyBoard
@@ -52,6 +53,7 @@ import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.isNullOrEmptyOrBlank
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.common.ui.util.text
 import dev.chrisbanes.haze.HazeState
 import kotlin.collections.iterator
@@ -91,7 +93,7 @@ fun PayFor(vm : NetWorkViewModel, payNumber : Float, tipInfo : String, json : St
 
     if (showBottomSheet_pin) {
         if(password.length != 6) {
-            HazeBottomSheet (
+            HazeBottomSheet(
                 onDismissRequest = {
                     showBottomSheet_pin = false
                 },
@@ -100,7 +102,7 @@ fun PayFor(vm : NetWorkViewModel, payNumber : Float, tipInfo : String, json : St
                 Column {
                     Spacer(Modifier.height(APP_HORIZONTAL_DP*1.5f))
                     CirclePoint(text = passwordStatus, password = password)
-                    Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
                     KeyBoard(
                         modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP),
                         onKeyClick = { num ->
@@ -114,6 +116,7 @@ fun PayFor(vm : NetWorkViewModel, payNumber : Float, tipInfo : String, json : St
                             }
                         }
                     )
+                    NavigationBarPaddingSpacer()
                 }
             }
         } else {
@@ -129,7 +132,6 @@ fun PayFor(vm : NetWorkViewModel, payNumber : Float, tipInfo : String, json : St
     }
 
     if (showBottomSheet) {
-
         HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
@@ -139,7 +141,7 @@ fun PayFor(vm : NetWorkViewModel, payNumber : Float, tipInfo : String, json : St
             ) {
                 HazeBottomSheetTopBar("支付结果", isPaddingStatusBar = false)
                 PayStatusUI(vm,payNumber,json,type)
-                Spacer(modifier = Modifier.height(20.dp))
+                NavigationBarPaddingSpacer()
             }
         }
     }
@@ -157,11 +159,11 @@ fun PayFor(vm : NetWorkViewModel, payNumber : Float, tipInfo : String, json : St
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
         Text(text = "￥${payNumber}", fontSize = 48.sp,)
     }
-    Spacer(modifier = Modifier.height(10.dp))
+    Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
         Text(text = tipInfo,fontSize = 20.sp, fontWeight = FontWeight.Bold)
     }
-    Spacer(modifier = Modifier.height(20.dp))
+    Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
         Button(onClick = {
 //            if(!SharedPrefs.prefs.getBoolean("SWITCHPIN",false))
@@ -178,7 +180,7 @@ fun PayFor(vm : NetWorkViewModel, payNumber : Float, tipInfo : String, json : St
             Text(text = "支付")
         }
     }
-    Spacer(modifier = Modifier.height(10.dp))
+    NavigationBarPaddingSpacer()
 }
 
 @SuppressLint("CoroutineCreationDuringComposition")

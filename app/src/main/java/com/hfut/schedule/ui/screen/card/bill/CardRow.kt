@@ -44,6 +44,7 @@ import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.remove
 import com.xah.common.ui.component.text.ScrollText
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import dev.chrisbanes.haze.HazeState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -68,7 +69,7 @@ fun CardRow(vm : NetWorkViewModel, hazeState: HazeState) {
     }
 
     //添加间距
-//    Spacer(modifier = Modifier.height(5.dp))
+//    Spacer(modifier = Modifier.height(CARD_NORMAL_DP*2))
 
     CustomCard(color = cardNormalColor()) {
         Row {
@@ -101,7 +102,7 @@ fun TodayBills(vm: NetWorkViewModel) {
     var showBottomSheet by remember { mutableStateOf(false) }
 
     if(showBottomSheet && infoNum != null) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
 //            isFullScreen = false,
             showBottomSheet = showBottomSheet,
@@ -126,6 +127,7 @@ fun TodayBills(vm: NetWorkViewModel) {
                         showBottomSheet = true
                     }
                 }
+                item { NavigationBarPaddingSpacer() }
             }
         }
     }

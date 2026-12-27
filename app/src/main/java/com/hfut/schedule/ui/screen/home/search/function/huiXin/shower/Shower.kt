@@ -37,7 +37,7 @@ fun Shower(vm: NetWorkViewModel, hazeState: HazeState) {
     val navController = LocalNavController.current
 
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
 //            isFullScreen = false,
             showBottomSheet = showBottomSheet,

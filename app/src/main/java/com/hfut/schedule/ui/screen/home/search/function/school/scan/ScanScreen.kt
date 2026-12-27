@@ -58,6 +58,7 @@ import com.hfut.schedule.ui.component.container.ShareTwoContainer2D
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.screen.home.getWxAuth
 import com.hfut.schedule.ui.screen.home.search.function.my.webLab.isValidWebUrl
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
@@ -112,8 +113,7 @@ fun ScanScreen(
             }
             ShareTwoContainer2D(
                 modifier = Modifier
-                    .padding(bottom = APP_HORIZONTAL_DP)
-                    .navigationBarsPadding(),
+                    .appNavigationBarPadding(),
                 !showTip,
                 defaultContent = {
                     CardListItem(

@@ -56,8 +56,8 @@ fun StartAppIconButton(
 fun StartAppIcon(
     app : Starter.AppPackages,
     size : Dp = 33.dp,
-    shadow : Dp = 10.dp,
-    shape :  RoundedCornerShape = RoundedCornerShape(7.5.dp)
+    shadow : Dp = CARD_NORMAL_DP*4,
+    shape :  RoundedCornerShape = RoundedCornerShape(CARD_NORMAL_DP*3)
 ) {
     Image(
         painterResource(app.icon),
@@ -74,8 +74,8 @@ fun StartAppIcon(
 fun StartAppIcon(
     icon : Int,
     size : Dp = 33.dp,
-    shadow : Dp = 10.dp,
-    shape :  RoundedCornerShape = RoundedCornerShape(7.5.dp)
+    shadow : Dp = CARD_NORMAL_DP*4,
+    shape :  RoundedCornerShape = RoundedCornerShape(CARD_NORMAL_DP*3)
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surface,

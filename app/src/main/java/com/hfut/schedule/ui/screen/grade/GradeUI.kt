@@ -53,6 +53,7 @@ import com.hfut.schedule.ui.screen.grade.grade.community.GradeItemUI
 import com.hfut.schedule.ui.screen.grade.grade.jxglstu.GradeItemJxglstuUI
 import com.hfut.schedule.ui.screen.grade.grade.jxglstu.GradeItemUIUniApp
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.grade.goToXwx
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledAllTransplant
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.backDropSource
@@ -214,7 +215,7 @@ fun GradeScreen(
                 exit = AppAnimationManager.toBottomAnimation.exit,
                 enter = AppAnimationManager.toBottomAnimation.enter
             ) {
-                Column (modifier = Modifier.bottomBarBlur(hazeState).navigationBarsPadding()) {
+                Column (modifier = Modifier.bottomBarBlur(hazeState).appNavigationBarPadding()) {
                     LargeButton(
                         onClick = {
                             navTopController.push(
@@ -240,7 +241,7 @@ fun GradeScreen(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .padding(APP_HORIZONTAL_DP)
+                                .padding(horizontal = APP_HORIZONTAL_DP)
                                 .containerBackDrop(backDrop,hazeState,MaterialTheme.shapes.large),
                         containerColor = Color.Transparent,
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant

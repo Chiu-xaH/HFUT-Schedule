@@ -69,6 +69,7 @@ import com.hfut.schedule.ui.component.network.DEFAULT_IMAGE_SIZE
 import com.hfut.schedule.ui.component.network.UrlImage
 import com.hfut.schedule.ui.nav.destination.XiaoWuXingDestination
 import com.hfut.schedule.ui.screen.home.search.function.huiXin.loginWeb.getXwxPsk
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
@@ -150,7 +151,7 @@ fun XwxLoginScreen(
                 title = {
                     Text(
                         text = "校务行-登录",
-                        modifier = Modifier.padding(start = 10.dp),
+                        modifier = Modifier.padding(start = CARD_NORMAL_DP*4),
                         style = topBarTitleStyle()
                     )
                 },
@@ -175,7 +176,7 @@ fun XwxLoginScreen(
                     supportingContent = {
                         Text("校务行有时候登陆不进去并非是软件Bug，是平台本身有时候就会封网，可以稍后再试")
                     },
-                    cardModifier = Modifier.padding(bottom = APP_HORIZONTAL_DP).navigationBarsPadding(),
+                    cardModifier = Modifier.appNavigationBarPadding(),
                 )
             }
         }
@@ -307,7 +308,7 @@ private fun LoginUI(
                     onSelectSchoolUi(!selectSchoolUi)
                 },
                 cardModifier =  Modifier
-                    .padding(horizontal = 25.dp-APP_HORIZONTAL_DP)
+                    .padding(horizontal = CARD_NORMAL_DP*10-APP_HORIZONTAL_DP)
             )
 
             Spacer(modifier = Modifier.height(APP_HORIZONTAL_DP))
@@ -316,7 +317,7 @@ private fun LoginUI(
                     enabled = selectedSchool,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(horizontal = 25.dp),
+                        .padding(horizontal = CARD_NORMAL_DP*10),
                     value = username,
                     onValueChange = { username = it },
                     label = { Text("账号(学号)" ) },
@@ -333,13 +334,13 @@ private fun LoginUI(
                 )
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
             Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
                 TextField(
                     enabled = selectedSchool,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(horizontal = 25.dp),
+                        .padding(horizontal = CARD_NORMAL_DP*10),
                     value = password,
                     onValueChange = { password = it },
                     label = { Text("密码(身份证号后6位,带X也算)") },
@@ -365,7 +366,7 @@ private fun LoginUI(
             }
 
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
 
             Button(
                 enabled = selectedSchool,
@@ -402,7 +403,7 @@ private fun LoginUI(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 25.dp),
+                    .padding(horizontal = CARD_NORMAL_DP*10),
                 shape = MaterialTheme.shapes.medium
             ) {
                 Text("登录")

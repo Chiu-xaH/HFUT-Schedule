@@ -63,6 +63,7 @@ import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager.getMondayOfWeek
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.network.api.model.response.json.zhijian.ZhiJianCourseTableDto
 import com.hfut.schedule.ui.component.button.CalendarSquareBackDropSource
+import com.hfut.schedule.ui.component.button.bottomBarPadding
 import com.hfut.schedule.ui.component.button.calendarSquareBackDrop
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
@@ -85,6 +86,8 @@ import com.hfut.schedule.ui.screen.home.calendar.jxglstu.distinctUnit
 import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.placeTextFactor
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.safelySetDate
 import com.hfut.schedule.ui.style.CalendarStyle
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.Backdrop
@@ -95,7 +98,6 @@ import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.ClickScale
 import com.xah.common.ui.style.clickableWithScale
 import com.xah.common.ui.style.padding.InnerPaddingHeight
-import com.xah.common.ui.style.padding.navigationBarHeightPadding
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
 import java.time.LocalDate
@@ -196,7 +198,7 @@ fun ZhiJianCourseTableUI(
     var showBottomSheetMultiCourse by remember { mutableStateOf(false) }
     var selectedItem by remember { mutableStateOf<List<ZhiJianCourseTableDto>>(emptyList()) }
     if (showBottomSheetMultiCourse) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             showBottomSheet = showBottomSheetMultiCourse,
             onDismissRequest = {
                 showBottomSheetMultiCourse = false
@@ -207,7 +209,7 @@ fun ZhiJianCourseTableUI(
     }
     var showBottomSheetCourse by remember { mutableStateOf(false) }
     if (showBottomSheetCourse) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             showBottomSheet = showBottomSheetCourse,
             onDismissRequest = {
                 showBottomSheetCourse = false
@@ -644,8 +646,6 @@ fun ZhiJianCourseTableUI(
                     )
                 }
             }
-            val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
-            val paddingBottomValue = innerPadding.calculateBottomPadding() - if(enableNewBottomBar) 0.dp else navigationBarHeightPadding
             // 上一周
             AnimatedVisibility(
                 visible = shouldShowAddButton,
@@ -653,8 +653,8 @@ fun ZhiJianCourseTableUI(
                 exit = scaleOut(),
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(bottom = paddingBottomValue)
-                    .padding(APP_HORIZONTAL_DP)
+                    .bottomBarPadding(innerPadding)
+                    .padding(horizontal = APP_HORIZONTAL_DP)
             ) {
                 FloatingActionButton(
                     elevation =  FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
@@ -680,8 +680,8 @@ fun ZhiJianCourseTableUI(
                 exit = scaleOut(),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = paddingBottomValue)
-                    .padding(APP_HORIZONTAL_DP)
+                    .bottomBarPadding(innerPadding)
+                    .padding(horizontal = APP_HORIZONTAL_DP)
             ) {
                 ExtendedFloatingActionButton(
                     elevation =  FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
@@ -718,8 +718,8 @@ fun ZhiJianCourseTableUI(
                 exit = scaleOut(),
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(bottom = paddingBottomValue)
-                    .padding(APP_HORIZONTAL_DP)
+                    .bottomBarPadding(innerPadding)
+                    .padding(horizontal = APP_HORIZONTAL_DP)
             ) {
                 FloatingActionButton(
                     elevation =  FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
@@ -748,7 +748,7 @@ fun MultiCourseSheetUIForZhiJian(week : Int, weekday : Int, courses : List<ZhiJi
     var showBottomSheetTotalCourse by remember { mutableStateOf(false) }
     var selectedIndex by remember { mutableStateOf(-1) }
     if (showBottomSheetTotalCourse) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = {
                 showBottomSheetTotalCourse = false
             },
@@ -782,7 +782,7 @@ fun MultiCourseSheetUIForZhiJian(week : Int, weekday : Int, courses : List<ZhiJi
                 )
             }
         }
-        Spacer(Modifier.height(40.dp))
+        NavigationBarPaddingSpacer()
     }
 }
 
@@ -904,6 +904,6 @@ private fun CourseDetail(
                 Icon(painterResource(R.drawable.arrow_forward),null)
             }
         )
-        Spacer(Modifier.height(APP_HORIZONTAL_DP).navigationBarsPadding())
+        NavigationBarPaddingSpacer()
     }
 }

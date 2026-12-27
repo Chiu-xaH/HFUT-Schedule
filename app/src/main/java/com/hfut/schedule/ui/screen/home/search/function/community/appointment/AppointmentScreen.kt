@@ -59,6 +59,7 @@ import com.hfut.schedule.ui.component.button.HazeBottomBarV2
 import com.hfut.schedule.ui.component.button.LiquidButton
 import com.hfut.schedule.ui.component.button.NoPadding
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.button.bottomBarPadding
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.container.CustomCard
@@ -94,6 +95,7 @@ import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.xah.container.component.base.sharedContainer
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.util.LocalNavController
@@ -262,7 +264,6 @@ private fun AppointmentSeatsScreen(
             vm.getCommunitySeatsAppointment(it,page)
         }
     }
-    val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
     val refreshing = uiState is NetworkUiState.Loading
     val scope = rememberCoroutineScope()
     val pullRefreshState = rememberPullRefreshState(
@@ -337,9 +338,7 @@ private fun AppointmentSeatsScreen(
                             refreshNetwork(false)
                         }
                     },
-                    paddingBottom = false,
-                    paddingSafely = enableNewBottomBar,
-                    modifier = Modifier.padding(innerPadding)
+                    modifier = Modifier.bottomBarPadding(innerPadding)
                 )
             }
         }
@@ -376,7 +375,6 @@ private fun AppointmentPlacesScreen(
             vm.getCommunityPlacesAppointment(it,date,page)
         }
     }
-    val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
     val refreshing = uiState is NetworkUiState.Loading
     val scope = rememberCoroutineScope()
     val pullRefreshState = rememberPullRefreshState(
@@ -523,9 +521,7 @@ private fun AppointmentPlacesScreen(
                             refreshNetwork(false)
                         }
                     },
-                    paddingBottom = false,
-                    paddingSafely = enableNewBottomBar,
-                    modifier = Modifier.padding(innerPadding)
+                    modifier = Modifier.bottomBarPadding(innerPadding)
                 )
             }
         }

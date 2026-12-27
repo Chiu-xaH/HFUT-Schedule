@@ -6,7 +6,6 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -33,8 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.hfut.schedule.R
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
-import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import kotlinx.coroutines.launch
 
 @Composable
@@ -71,8 +70,8 @@ fun BoxScope.PageController(
     onNextPage : (Int) -> Unit,
     onPreviousPage : (Int) -> Unit,
     modifier: Modifier = Modifier,
-    paddingBottom : Boolean = true,
-    paddingSafely : Boolean = true,
+//    paddingBottom : Boolean = true,
+//    paddingSafely : Boolean = true,
     gap : Int = 1,
     range : Pair<Int?,Int?> = Pair(1,null),
     resetPage : Int = range.first ?: 1,
@@ -89,8 +88,8 @@ fun BoxScope.PageController(
         nextPage = onNextPage,
         previousPage = onPreviousPage,
         modifier = modifier,
-        paddingBottom = paddingBottom,
-        paddingSafely = paddingSafely,
+//        paddingBottom = paddingBottom,
+//        paddingSafely = paddingSafely,
         gap = gap,
         range = range,
         resetPage = resetPage,
@@ -106,8 +105,8 @@ fun BoxScope.PageController(
     onNextPage : (Int) -> Unit,
     onPreviousPage : (Int) -> Unit,
     modifier: Modifier = Modifier,
-    paddingBottom : Boolean = true,
-    paddingSafely : Boolean = true,
+//    paddingBottom : Boolean = true,
+//    paddingSafely : Boolean = true,
     gap : Int = 1,
     range : Pair<Int?,Int?> = Pair(1,null),
     resetPage : Int = range.first ?: 1,
@@ -127,8 +126,8 @@ fun BoxScope.PageController(
         nextPage = onNextPage,
         previousPage = onPreviousPage,
         modifier = modifier,
-        paddingBottom = paddingBottom,
-        paddingSafely = paddingSafely,
+//        paddingBottom = paddingBottom,
+//        paddingSafely = paddingSafely,
         gap = gap,
         range = range,
         resetPage = resetPage,
@@ -144,8 +143,8 @@ private fun BoxScope.BasePageController(
     nextPage : (Int) -> Unit,
     previousPage : (Int) -> Unit,
     modifier: Modifier = Modifier,
-    paddingBottom : Boolean = true,
-    paddingSafely : Boolean = true,
+//    paddingBottom : Boolean = true,
+//    paddingSafely : Boolean = true,
     gap : Int = 1,
     range : Pair<Int?,Int?> = Pair(1,null),
     resetPage : Int = range.first ?: 1,
@@ -164,12 +163,10 @@ private fun BoxScope.BasePageController(
 
     val paddingModifier = modifier
         .zIndex(1f)
-        .padding(horizontal = APP_HORIZONTAL_DP, vertical = if(paddingSafely) APP_HORIZONTAL_DP else 0.dp)
-        .let { if(paddingBottom) it.navigationBarsPadding() else it }
-
+        .padding(horizontal = APP_HORIZONTAL_DP)
 
     AnimatedVisibility(
-        visible = shouldShowButton == false,
+        visible = !shouldShowButton,
         modifier = paddingModifier.align(Alignment.BottomStart),
         enter = AppAnimationManager.hiddenRightAnimation.enter + AppAnimationManager.centerFadeAnimation.enter,
         exit = AppAnimationManager.hiddenRightAnimation.exit + AppAnimationManager.centerFadeAnimation.exit

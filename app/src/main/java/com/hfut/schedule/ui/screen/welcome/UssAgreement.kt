@@ -39,6 +39,7 @@ import com.hfut.schedule.ui.component.button.NoPadding
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.text.AnimatedTextCarousel
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.bottomBarBlur
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
@@ -105,8 +106,8 @@ fun UseAgreementScreen() {
                 NoPadding {
                     Box(Modifier.bottomBarBlur(hazeState)) {
                         Row(modifier = Modifier
-                            .padding(APP_HORIZONTAL_DP)
-                            .navigationBarsPadding(),horizontalArrangement = Arrangement.Center) {
+                            .padding(horizontal = APP_HORIZONTAL_DP)
+                            .appNavigationBarPadding(),horizontalArrangement = Arrangement.Center) {
                             Button(
                                 onClick = {
                                     scope.launch {

@@ -29,6 +29,7 @@ import com.hfut.schedule.logic.util.parse.roundOffString
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
 import com.hfut.schedule.ui.nav.destination.SettingsScreenCornerDestination
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.sharednav.common.helper.ScreenCornerHelper
 import com.xah.common.ui.component.slider.CustomSlider
@@ -70,8 +71,8 @@ fun CornerSettingsScreen() {
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(APP_HORIZONTAL_DP)
-                        .navigationBarsPadding()
+                        .padding(horizontal = APP_HORIZONTAL_DP)
+                        .appNavigationBarPadding()
                 ) {
                     Text("恢复默认")
                 }

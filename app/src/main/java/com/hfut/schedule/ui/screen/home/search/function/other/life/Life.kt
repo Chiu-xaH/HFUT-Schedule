@@ -36,6 +36,7 @@ import com.hfut.schedule.ui.component.button.HazeBottomBar
 import com.hfut.schedule.ui.component.button.HazeBottomBarV2
 import com.hfut.schedule.ui.component.button.NoPadding
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.icon.BrushIcon
 import com.hfut.schedule.ui.nav.destination.LifeDestination
@@ -106,7 +107,7 @@ fun Life() {
 //                            )
                     BrushIcon(
                         icon = R.drawable.kid_star,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(CARD_NORMAL_DP*8)
                     )
                 }
             }

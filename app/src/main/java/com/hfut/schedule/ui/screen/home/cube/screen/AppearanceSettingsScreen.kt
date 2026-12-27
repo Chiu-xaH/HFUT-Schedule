@@ -122,6 +122,8 @@ import com.hfut.schedule.ui.model.choice.SharedNavEffect
 import com.hfut.schedule.ui.model.choice.SharedNavTilt
 import com.hfut.schedule.ui.nav.destination.SettingsScreenCornerDestination
 import com.hfut.schedule.ui.nav.effect.CONTROL_CENTER_ALPHA
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.shader.scaleMirror
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.enableEffect
@@ -277,7 +279,7 @@ fun SharedAppearanceSettingsScreen(
         val defaultTransitionEffectIndex by DataStoreManager.defaultTransitionEffect.collectAsState(initial = SharedNavEffect.DEFAULT.code)
         val customColor by DataStoreManager.customColor.collectAsState(initial = -1L)
         val customColorStyle by DataStoreManager.customColorStyle.collectAsState(initial = ColorStyle.DEFAULT.code)
-        val showBottomBarLabel by DataStoreManager.showBottomBarLabel.collectAsState(initial = true)
+//        val showBottomBarLabel by DataStoreManager.showBottomBarLabel.collectAsState(initial = true)
         val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
         val enableCameraDynamicRecord by DataStoreManager.enableCameraDynamicRecord.collectAsState(initial = false)
         val useDoubleExtension by DataStoreManager.useDoubleExtension.collectAsState(initial = false)
@@ -972,48 +974,13 @@ fun SharedAppearanceSettingsScreen(
                         }
                     }
                 )
-                PaddingHorizontalDivider()
-                if(!enableNewBottomBar) {
-                    TransplantListItem(
-                        headlineContent = {
-                            Text(stringResource(R.string.appearance_settings_always_display_bottom_bar_labels_title))
-                        },
-                        supportingContent = {
-                            Text(stringResource(R.string.appearance_settings_always_display_bottom_bar_labels_description))
-                        },
-                        modifier = Modifier.clickable {
-                            scope.launch { DataStoreManager.saveShowBottomBarLabel(!showBottomBarLabel) }
-                        },
-                        leadingContent = {
-                            Icon(painterResource(R.drawable.label),null)
-                        },
-                        trailingContent = {  CustomSwitch(checked = showBottomBarLabel, onCheckedChange = { scope.launch { DataStoreManager.saveShowBottomBarLabel(!showBottomBarLabel) } }) },
-                    )
-                } else {
-                    val enablePaddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = false)
-                    TransplantListItem(
-                        headlineContent = {
-                            Text("底部安全边距")
-                        },
-                        supportingContent = {
-                            Text("抬高底部边距以避让导航栏")
-                        },
-                        modifier = Modifier.clickable {
-                            scope.launch { DataStoreManager.saveEnableNewBottomBarSafelyPadding(!enablePaddingSafely) }
-                        },
-                        leadingContent = {
-                            Icon(painterResource(R.drawable.height),null)
-                        },
-                        trailingContent = {  CustomSwitch(checked = enablePaddingSafely, onCheckedChange = { scope.launch { DataStoreManager.saveEnableNewBottomBarSafelyPadding(!enablePaddingSafely) } }) },
-                    )
-                }
             }
         }
 
         if(!isControlCenter) {
             InnerPaddingHeight(innerPaddings,false)
         } else {
-            Spacer(Modifier.navigationBarsPadding())
+            NavigationBarPaddingSpacer()
         }
     }
 }

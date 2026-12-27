@@ -78,6 +78,8 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.container.component.base.SharedContainer
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.EMPTY_STRING
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -365,7 +367,7 @@ fun CourseSearchScreen(
                     value = getSemester()
                 }
                 PageController(
-                    modifier = Modifier.padding(innerPadding),
+                    modifier = Modifier.appNavigationBarPadding(),
                     listState = listState,
                     currentPage = page,
                     onNextPage = {
@@ -379,7 +381,6 @@ fun CourseSearchScreen(
                     gap = SemesterParser.GAP,
                     text = parseSemester(page)  ?: "未知学期",
                     range = Pair(null,null),
-                    paddingSafely = false,
                     resetPage = currentSemester ?: -1
                 )
             }
@@ -422,10 +423,11 @@ fun ApiForCourseSearch(
 
     Box(
         modifier = Modifier
-            .padding(innerPadding)
             .fillMaxSize()
     ) {
-        Column {
+        Column(
+            modifier = Modifier.padding(innerPadding)
+        ) {
             CommonNetworkScreen(uiState, onReload = refreshNetwork) {
                 CourseTotalUI(
                     dataSource = TotalCourseDataSource.SEARCH,
@@ -435,7 +437,7 @@ fun ApiForCourseSearch(
                     listState
                 )
             }
-            Spacer(modifier = Modifier.height(20.dp))
+            NavigationBarPaddingSpacer()
         }
 
         semester?.let { page ->
@@ -443,6 +445,7 @@ fun ApiForCourseSearch(
                 value = getSemester()
             }
             PageController(
+                modifier = Modifier.appNavigationBarPadding(),
                 listState = listState,
                 currentPage = page,
                 onNextPage = {
@@ -456,7 +459,6 @@ fun ApiForCourseSearch(
                 gap = SemesterParser.GAP,
                 text = parseSemester(page) ?: "未知学期",
                 range = Pair(null,null),
-                paddingSafely = false,
                 resetPage = currentSemester ?: -1
             )
         }

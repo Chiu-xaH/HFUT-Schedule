@@ -26,6 +26,7 @@ import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.ui.component.button.BottomTextButtonGroup
 import com.hfut.schedule.ui.component.button.CardBottomButton
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
@@ -118,22 +119,22 @@ private fun SupportItem(item : SupportItemBean) {
 //                        Text("支持情况")
                         Row {
                             SupportChip("HUAWEI",isSupported = list[0])
-                            Spacer(Modifier.width(10.dp))
+                            Spacer(Modifier.width(CARD_NORMAL_DP*4))
                             SupportChip("MI",isSupported = list[1])
                         }
                         Row {
                             SupportChip("OPPO",isSupported = list[2])
-                            Spacer(Modifier.width(10.dp))
+                            Spacer(Modifier.width(CARD_NORMAL_DP*4))
                             SupportChip("vivo",isSupported = list[3])
                         }
                         Row {
                             SupportChip("HONOR",isSupported = list[4])
-                            Spacer(Modifier.width(10.dp))
+                            Spacer(Modifier.width(CARD_NORMAL_DP*4))
                             SupportChip("SAMSUNG",isSupported = list[5])
                         }
                         Row {
                             SupportChip("MEIZU",isSupported = list[6])
-                            Spacer(Modifier.width(10.dp))
+                            Spacer(Modifier.width(CARD_NORMAL_DP*4))
                             SupportChip("(类)原生",isSupported = list[7])
                         }
                         item.remark?.let { Text(it, modifier = Modifier.padding(start = 2.dp)) }

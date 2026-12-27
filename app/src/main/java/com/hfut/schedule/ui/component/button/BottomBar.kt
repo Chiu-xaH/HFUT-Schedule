@@ -8,10 +8,12 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.BadgedBox
@@ -27,6 +29,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
@@ -41,7 +44,7 @@ import com.hfut.schedule.ui.model.ExperimentalNavigationBarApi
 import com.hfut.schedule.ui.model.NavigationBarIcon
 import com.hfut.schedule.ui.model.NavigationBarItemData
 import com.hfut.schedule.ui.model.NavigationBarItemDataDynamic
-import com.hfut.schedule.ui.style.navigationBarSupplementPadding
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.bottomBarBlur
 import com.hfut.schedule.ui.style.special.bottomBarV2Blur
 import com.hfut.schedule.ui.util.isThemeDark
@@ -53,7 +56,6 @@ import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.ShimmerAngle
 import com.xah.common.ui.style.color.shimmerEffect
 import com.xah.common.ui.style.mask
-import com.xah.common.ui.style.padding.NavigationBarSpacer
 import dev.chrisbanes.haze.HazeState
 
 // 按索引顺序添加badge
@@ -63,7 +65,7 @@ private fun BottomBarContent(
     navController : NavController,
     enabled : Boolean = true,
 ) {
-    val showLabel by DataStoreManager.showBottomBarLabel.collectAsState(initial = true)
+    val showLabel = remember { true }
     Row {
         list.forEachIndexed { index,item ->
             val interactionSource = remember { MutableInteractionSource() }
@@ -130,7 +132,7 @@ private fun BottomBarContentDynamic(
     enabled : Boolean = true,
     showColor : Boolean = true,
 ) {
-    val showLabel by DataStoreManager.showBottomBarLabel.collectAsState(initial = true)
+    val showLabel = remember { true }
     Row {
         list.forEachIndexed { index,item ->
             val interactionSource = remember { MutableInteractionSource() }
@@ -203,9 +205,7 @@ fun SpecialBottomBar(
     navController : NavController,
     enabled : Boolean = true,
 ) {
-    Column(modifier = Modifier.padding(APP_HORIZONTAL_DP).navigationBarsPadding()
-
-    ) {
+    Column(modifier = Modifier.appNavigationBarPadding()) {
         Spacer(Modifier.height(CARD_NORMAL_DP))
         Box(
             modifier = Modifier
@@ -236,7 +236,6 @@ fun HazeBottomBarV2(
 ) {
     val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
     if (enableNewBottomBar){
-        val paddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = true)
         val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
         val shape = remember { CircleShape }
         Box(
@@ -274,15 +273,7 @@ fun HazeBottomBarV2(
                 shape = shape,
                 modifier = Modifier
                     .padding(horizontal = APP_HORIZONTAL_DP)
-                    .let {
-                        if (paddingSafely) {
-                            it.padding(bottom = APP_HORIZONTAL_DP)
-                        } else {
-                            // 额外垫高
-                            it.navigationBarSupplementPadding()
-                        }
-                    }
-                    .navigationBarsPadding(),
+                    .appNavigationBarPadding(false),
             ) {
                 list.forEachIndexed { _, data ->
                     val selected = navController.isCurrentRouteWithoutArgs(data.route)
@@ -320,4 +311,43 @@ fun Modifier.bottomBarV2Mask(): Modifier {
             )
         )
     )
+}
+
+/**
+ * 使用底栏BottomBar之后，需要在其上面加组件，可以用这个。如果没有底栏，用Modifier.appNavigationBarPadding
+ */
+fun Modifier.bottomBarPadding(innerPadding: PaddingValues) : Modifier = composed {
+    val enableBottomBarV2 by DataStoreManager.enableNewBottomBar.collectAsState(false)
+    val padding = innerPadding.calculateBottomPadding() + APP_HORIZONTAL_DP
+    if(enableBottomBarV2) {
+        return@composed this
+            .padding(bottom = padding)
+    } else {
+        return@composed this
+            .padding(bottom = padding-navigationBarHeightPadding)
+    }
+}
+
+fun Modifier.bottomBarPaddingForFab() : Modifier = composed {
+    val enableBottomBarV2 by DataStoreManager.enableNewBottomBar.collectAsState(false)
+    this
+        // Scaffold 会在 FAB 与 bottomBar 之间强制留 16.dp，抵消他
+        .removePaddingForFab()
+        .padding(bottom = APP_HORIZONTAL_DP)
+        .let {
+            if(enableBottomBarV2) {
+                it
+            } else {
+                it.offset(y = navigationBarHeightPadding)
+            }
+        }
+}
+
+fun Modifier.removePaddingForFab() = this.offset(y = 16.dp)
+
+private val navigationBarHeightPadding = APP_HORIZONTAL_DP/3*4
+
+@Composable
+private fun NavigationBarSpacer() {
+    Spacer(Modifier.height(navigationBarHeightPadding))
 }

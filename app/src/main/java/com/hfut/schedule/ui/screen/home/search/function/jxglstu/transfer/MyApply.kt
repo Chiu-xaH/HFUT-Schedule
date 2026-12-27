@@ -50,6 +50,8 @@ import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.screen.home.getJxglstuCookie
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
@@ -68,7 +70,7 @@ fun MyApplyListUI(vm: NetWorkViewModel, batchId : String) {
     var showBottomSheetApply by remember { mutableStateOf(false) }
 
     if (showBottomSheetApply) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheetApply = false },
             showBottomSheet = showBottomSheetApply,
         ) {
@@ -131,7 +133,7 @@ fun MyApplyListUI(vm: NetWorkViewModel, batchId : String) {
                 Column {
                     HazeBottomSheetTopBar("结果", isPaddingStatusBar = false)
                     TransferCancelStatusUI(vm,batchId, applyList[idx].id)
-                    Spacer(Modifier.height(APP_HORIZONTAL_DP).navigationBarsPadding())
+                    NavigationBarPaddingSpacer()
                 }
             }
         }
@@ -161,7 +163,7 @@ fun MyApplyListUI(vm: NetWorkViewModel, batchId : String) {
                         }
                     )
                 }
-                item { Spacer(Modifier.height(APP_HORIZONTAL_DP*2).navigationBarsPadding()) }
+                item { NavigationBarPaddingSpacer() }
             }
         } else {
             CenterScreen {
@@ -191,7 +193,7 @@ fun MyApply(vm: NetWorkViewModel, batchId : String, indexs : Int) {
 
     val uiState2 by vm.myApplyInfoData.state.collectAsState()
 
-    var successLoad = uiState1 is NetworkUiState.Success
+    val successLoad = uiState1 is NetworkUiState.Success
     val refreshNetwork2 : suspend () -> Unit = {
         onListenStateHolder(vm.myApplyData) { data ->
             val cookie = getJxglstuCookie()
@@ -348,6 +350,7 @@ fun MyApply(vm: NetWorkViewModel, batchId : String, indexs : Int) {
             }
         }
     }
+    NavigationBarPaddingSpacer()
 }
 
 

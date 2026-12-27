@@ -70,6 +70,7 @@ import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.ui.component.status.StatusIcon
 import com.hfut.schedule.ui.nav.destination.AiDestination
 import com.hfut.schedule.ui.nav.destination.SettingsAiApiKeyDestination
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledAllTransplant
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.backDropSource
@@ -333,8 +334,7 @@ fun AiScreen(
                 CustomTextField(
                     colors = textFiledAllTransplant(),
                     modifier = Modifier
-                        .navigationBarsPadding()
-                        .padding(bottom = APP_HORIZONTAL_DP)
+                        .appNavigationBarPadding()
                         .padding(horizontal = APP_HORIZONTAL_DP)
                         .containerBackDrop(backdrop,hazeState, MaterialTheme.shapes.medium),
                     input = input,

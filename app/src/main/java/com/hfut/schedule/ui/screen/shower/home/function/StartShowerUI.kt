@@ -55,11 +55,14 @@ import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.logic.util.sys.PermissionSet.checkAndRequestCameraPermission
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.ui.component.camera.ScanQrCodeView
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.dialog.LittleDialog
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.ui.component.status.StatusIcon
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.corner.bottomSheetRound
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
@@ -212,7 +215,7 @@ fun StartShowerUI(vm: NetWorkViewModel, hazeState: HazeState) {
                     ) {
                         Text(text = "取消")
                     }
-                    Spacer(modifier = Modifier.width(10.dp))
+                    Spacer(modifier = Modifier.width(CARD_NORMAL_DP*4))
                     Button(onClick = {
                         scope.launch {
                             async { DataBaseManager.showerLabelDao.insert(ShowerLabelEntity(name = inputName, mac = input)) }.await()
@@ -256,7 +259,7 @@ fun StartShowerUI(vm: NetWorkViewModel, hazeState: HazeState) {
             Column {
                 HazeBottomSheetTopBar("结果", isPaddingStatusBar = false)
                 ShowerStatusUI(vm,input)
-                Spacer(Modifier.height(APP_HORIZONTAL_DP).navigationBarsPadding())
+                NavigationBarPaddingSpacer()
             }
         }
     }
@@ -290,7 +293,7 @@ fun StartShowerUI(vm: NetWorkViewModel, hazeState: HazeState) {
             colors = textFiledTransplant(),
         )
     }
-    Spacer(modifier = Modifier.height(10.dp))
+    Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
     Row(modifier = Modifier
         .fillMaxWidth()
         .padding(horizontal = APP_HORIZONTAL_DP),horizontalArrangement = Arrangement.Center) {
@@ -308,7 +311,7 @@ fun StartShowerUI(vm: NetWorkViewModel, hazeState: HazeState) {
         ) {
             Text(text = "添加到常用标签")
         }
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(CARD_NORMAL_DP*4))
         Button(onClick = {
             if(input == EMPTY_STRING) showToast("请扫码或填写二维码贴纸下的MAC地址")
             else if(input.length != 12) {
@@ -342,7 +345,7 @@ fun StartShowerUI(vm: NetWorkViewModel, hazeState: HazeState) {
                             if(editMode)
                                 Icon(painterResource(id = R.drawable.close), contentDescription = EMPTY_STRING)
                         })
-                    Spacer(modifier = Modifier.width(10.dp))
+                    Spacer(modifier = Modifier.width(CARD_NORMAL_DP*4))
                 }
             }
             RowHorizontal {

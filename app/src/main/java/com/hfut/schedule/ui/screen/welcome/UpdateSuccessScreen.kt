@@ -64,6 +64,7 @@ import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.text.AnimatedTextCarousel
 import com.hfut.schedule.ui.nav.destination.HomeDestination
 import com.hfut.schedule.ui.nav.destination.VersionInfoDestination
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.util.layout.onSizeChangedDp
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
@@ -153,8 +154,8 @@ fun UpdateSuccessScreen() {
 //                    shape = NoneRoundShape,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(APP_HORIZONTAL_DP)
-                        .navigationBarsPadding()
+                        .padding(horizontal = APP_HORIZONTAL_DP)
+                        .appNavigationBarPadding()
                         .shimmerEffect(
                             ShimmerAngle.START_TO_END,
                             MaterialTheme.colorScheme.surface.copy(0.25f)
@@ -348,7 +349,7 @@ fun AnimatedWelcomeScreen() {
 
     Column(modifier = Modifier
         .padding(horizontal = APP_HORIZONTAL_DP)) {
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
         AnimatedContent(
             targetState = welcomeTexts[currentIndex],
             transitionSpec = {

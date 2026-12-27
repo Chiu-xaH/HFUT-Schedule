@@ -81,6 +81,7 @@ import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
@@ -106,7 +107,7 @@ fun Work() {
                 }
             ) {
                 // 特殊加大size
-                Icon(painterResource(R.drawable.person),null, modifier = Modifier.size(20.dp+2.dp))
+                Icon(painterResource(R.drawable.person),null, modifier = Modifier.size(CARD_NORMAL_DP*8+2.dp))
             }
         },
         modifier = Modifier.clickable {
@@ -305,7 +306,13 @@ private fun WorkSearchUI(
                     item { PaddingForPageControllerButton() }
                     item { InnerPaddingHeight(innerPadding,false) }
                 }
-                PageController(listState,currentPage,onNextPage = { currentPage = it }, onPreviousPage = { currentPage = it })
+                PageController(
+                    listState,
+                    currentPage,
+                    onNextPage = { currentPage = it },
+                    onPreviousPage = { currentPage = it },
+                    modifier = Modifier.appNavigationBarPadding()
+                )
             }
         }
     }

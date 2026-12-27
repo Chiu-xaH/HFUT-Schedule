@@ -9,6 +9,7 @@ import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -23,9 +24,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.navigation.NavHostController
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.network.api.model.Constant
-import com.hfut.schedule.ui.component.screen.CustomTransitionScaffold
 import com.hfut.schedule.ui.nav.destination.WebViewDestination
-import com.hfut.schedule.ui.util.WebViewBackHandler
 import com.hfut.schedule.ui.util.WebViewBackIcon
 import com.hfut.schedule.ui.util.WebViewContent
 import com.hfut.schedule.ui.util.WebViewTools
@@ -40,8 +39,8 @@ import com.hfut.schedule.ui.util.sharedInterceptRequest
 import com.hfut.schedule.ui.util.sharedOverrideUrlLoading
 import com.hfut.schedule.ui.util.updateTitle
 import com.hfut.schedule.ui.util.updateUrl
-import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -98,10 +97,7 @@ fun WebViewScreenForNavigation(
         }
     }
 
-    CustomTransitionScaffold  (
-        enablePredictive = false,
-        route = route,
-        navHostController = navController,
+    Scaffold (
         topBar = {
             WebViewTopBar(
                 webView,
@@ -120,16 +116,6 @@ fun WebViewScreenForNavigation(
                 currentUrl
             )
         },
-        backHandler = {
-            WebViewBackHandler(
-                webView,
-                fullScreen,
-                loading,
-                { fullScreen = it },
-            ) {
-                navController.popBackStack()
-            }
-        }
     ) { innerPadding ->
         val bottom = innerPadding.calculateBottomPadding().value.toInt() + APP_HORIZONTAL_DP.value.toInt()
         WebViewContent(

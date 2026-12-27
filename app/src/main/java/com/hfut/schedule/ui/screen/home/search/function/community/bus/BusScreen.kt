@@ -287,7 +287,7 @@ fun BusScreen(
                                             Box(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
-                                                    .height(10.dp)
+                                                    .height(CARD_NORMAL_DP*4)
                                                     .onSizeChangedPx { width, _ ->
                                                         barWidthPx = width.toFloat()
                                                     }
@@ -326,7 +326,7 @@ fun BusScreen(
 //                                                Box(
 //                                                    Modifier
 //                                                        .fillMaxWidth()
-//                                                        .height(10.dp)
+//                                                        .height(CARD_NORMAL_DP*4)
 //                                                        .background(MaterialTheme.colorScheme.primary.copy(alpha = .5f), shape = CircleShape)
 //                                                )
                                             Row(
@@ -338,7 +338,7 @@ fun BusScreen(
                                                     // 圆点
                                                     Box(
                                                         Modifier
-                                                            .size(10.dp)
+                                                            .size(CARD_NORMAL_DP*4)
                                                             .clip(CircleShape)
                                                             .background(MaterialTheme.colorScheme.primary)
                                                     )
@@ -971,7 +971,7 @@ private fun BusPathUI(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(10.dp)
+                        .height(CARD_NORMAL_DP*4)
                         .onSizeChangedPx { width, _ ->
                             barWidthPx = width.toFloat()
                         }
@@ -1009,7 +1009,7 @@ private fun BusPathUI(
                         // 圆点
                         Box(
                             Modifier
-                                .size(10.dp)
+                                .size(CARD_NORMAL_DP*4)
                                 .clip(CircleShape)
                                 .background(MaterialTheme.colorScheme.primary)
                         )

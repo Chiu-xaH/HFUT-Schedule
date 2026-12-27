@@ -57,6 +57,7 @@ import com.xah.common.logic.model.CampusRegion.XUANCHENG
 import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 
@@ -116,7 +117,6 @@ fun ExamNotificationsScreen(
                         TotalNewsScreen(vm, NewsApiDestination.Keyword.EXAM_SCHEDULE_HEFEI,innerPadding)
                     }
                     XUANCHENG -> {
-                        val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
                         var page by remember { mutableIntStateOf(1) }
                         val uiState by vm.academicXCResp.state.collectAsState()
                         val refreshNetwork: suspend () -> Unit = {
@@ -175,6 +175,7 @@ fun ExamNotificationsScreen(
                                     page,
                                     onNextPage = { page = it },
                                     onPreviousPage = { page = it },
+                                    modifier = Modifier.appNavigationBarPadding()
                                 )
                             }
                         }

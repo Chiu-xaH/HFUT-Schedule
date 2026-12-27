@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -52,6 +51,7 @@ import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.network.api.model.response.json.jxglstu.lesson.JxglstuLesson
 import com.hfut.schedule.ui.component.button.CalendarSquareBackDropSource
+import com.hfut.schedule.ui.component.button.bottomBarPadding
 import com.hfut.schedule.ui.component.button.calendarSquareBackDrop
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.LargeCard
@@ -69,6 +69,7 @@ import com.hfut.schedule.ui.screen.home.calendar.timetable.ui.placeTextFactor
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.TotalCourseDataSource
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.safelySetDate
 import com.hfut.schedule.ui.style.CalendarStyle
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.kyant.backdrop.Backdrop
@@ -81,7 +82,7 @@ import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.ClickScale
 import com.xah.common.ui.style.clickableWithScale
 import com.xah.common.ui.style.padding.InnerPaddingHeight
-import com.xah.common.ui.style.padding.navigationBarHeightPadding
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.container.component.base.sharedContainer
 import com.xah.container.model.ContainerFilledStrategy
 import com.xah.navigation.util.LocalNavController
@@ -132,7 +133,7 @@ private fun MultiCourseSheetUIForSearch(
                 )
             }
         }
-        Spacer(Modifier.height(40.dp))
+        NavigationBarPaddingSpacer()
     }
 
 }
@@ -201,7 +202,7 @@ fun JxglstuCourseTableSearch(
 
 
     if (showBottomSheetMultiCourse) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             showBottomSheet = showBottomSheetMultiCourse,
             onDismissRequest = {
                 showBottomSheetMultiCourse = false
@@ -754,19 +755,20 @@ fun JxglstuCourseTableSearch(
             }
             item(span = { GridItemSpan(maxLineSpan) }) { InnerPaddingHeight(innerPadding,false) }
         }
-        val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
 
         // 中间
         DraggableWeekButton(
             shaderState = backGroundHaze,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(bottom = innerPadding.calculateBottomPadding() - if (enableNewBottomBar) 0.dp else if (onDateChange != null) navigationBarHeightPadding else 0.dp)
-                .let { if (onDateChange == null) it.navigationBarsPadding() else it }
-                .padding(
-                    horizontal = APP_HORIZONTAL_DP,
-                    vertical = APP_HORIZONTAL_DP
-                ),
+                .let {
+                    if(onDateChange == null) {
+                        it.appNavigationBarPadding()
+                    } else {
+                        it.bottomBarPadding(innerPadding)
+                    }
+                }
+                .padding(horizontal = APP_HORIZONTAL_DP),
             expanded = shouldShowAddButton,
             onClick = {
                 weekSwap.backToCurrentWeek()

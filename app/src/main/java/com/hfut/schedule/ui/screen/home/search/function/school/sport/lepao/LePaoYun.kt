@@ -20,6 +20,7 @@ import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.network.api.model.Constant
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.screen.home.search.QuickButtonForSearchScreen
@@ -48,7 +49,7 @@ fun LePaoYun() {
                 onClick = {
                     Starter.startAppLaunch(Starter.AppPackages.LE_PAO, context)
                 }
-            ) { Icon( painterResource(R.drawable.directions_run), contentDescription = null, modifier = Modifier.size(20.dp)) }
+            ) { Icon( painterResource(R.drawable.directions_run), contentDescription = null, modifier = Modifier.size(CARD_NORMAL_DP*8)) }
         },
         modifier = Modifier.clickable {
             scope.launch {

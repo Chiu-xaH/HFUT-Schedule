@@ -36,6 +36,7 @@ import com.xah.common.logic.state.NetworkUiState
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.container.SmallCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
@@ -50,6 +51,7 @@ import com.hfut.schedule.ui.style.special.topBarBlur
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.text.ScrollText
+import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import dev.chrisbanes.haze.hazeSource
@@ -122,7 +124,7 @@ fun ClassroomScreen2(
                     val list = (uiState as NetworkUiState.Success).data.second
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(2),
-                        modifier = Modifier.padding(horizontal = 10.dp),
+                        modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP-CARD_NORMAL_DP*2),
                     ) {
                         items(2) {  InnerPaddingHeight(innerPadding,true) }
                         items(list.size) { index ->
@@ -130,7 +132,7 @@ fun ClassroomScreen2(
                             SmallCard (
                                 color = cardNormalColor(),
                                 modifier = Modifier
-                                    .padding(2.5.dp)
+                                    .padding(CARD_NORMAL_DP)
                             ) {
                                 TransplantListItem(
                                     headlineContent = { ScrollText(item.nameZh) },

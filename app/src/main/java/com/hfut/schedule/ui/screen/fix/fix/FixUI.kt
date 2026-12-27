@@ -61,6 +61,7 @@ import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -75,7 +76,7 @@ fun FixUI(
 
     var showBottomSheet_version by remember { mutableStateOf(false) }
     if (showBottomSheet_version) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet_version = false },
             showBottomSheet = showBottomSheet_version
         ) {
@@ -93,6 +94,7 @@ fun FixUI(
                         .fillMaxSize()
                 ) {
                     VersionInfo()
+                    NavigationBarPaddingSpacer()
                 }
             }
         }
@@ -100,7 +102,7 @@ fun FixUI(
 
     var showBottomSheetBackup by remember { mutableStateOf(false) }
     if (showBottomSheetBackup) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheetBackup = false },
             showBottomSheet = showBottomSheetBackup
         ) {
@@ -221,7 +223,7 @@ fun BugShare() {
         var loading by remember { mutableStateOf(false) }
         var refresh by remember { mutableStateOf(0) }
 
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet
         ) {
@@ -302,6 +304,7 @@ fun BugShare() {
                                 }
                             )
                         }
+                        item { NavigationBarPaddingSpacer() }
                     }
                 }
             }

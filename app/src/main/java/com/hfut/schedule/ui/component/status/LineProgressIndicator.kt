@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 import com.hfut.schedule.logic.util.parse.roundOffString
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 
@@ -30,7 +31,7 @@ fun CustomLineProgressIndicator(
     text : String? = "${(value * 100).roundOffString(1)}%",
     color : Color = ProgressIndicatorDefaults.linearColor,
     trackColor : Color = ProgressIndicatorDefaults. linearTrackColor,
-    height : Dp = 20.dp,
+    height : Dp = CARD_NORMAL_DP*8,
     modifier: Modifier = Modifier.fillMaxWidth().padding(horizontal = APP_HORIZONTAL_DP)
 ) {
     val animatedProgress by animateFloatAsState(

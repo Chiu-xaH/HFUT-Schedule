@@ -71,6 +71,7 @@ import com.hfut.schedule.ui.component.button.CardBottomButton
 import com.hfut.schedule.ui.component.button.HazeBottomBar
 import com.hfut.schedule.ui.component.button.HazeBottomBarV2
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.button.bottomBarPadding
 import com.hfut.schedule.ui.component.button.containerBackDrop
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
@@ -91,6 +92,8 @@ import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.nav.destination.LibraryBorrowedDestination
 import com.hfut.schedule.ui.nav.destination.LibraryDestination
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledAllTransplant
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
@@ -294,7 +297,6 @@ private fun SearchScreenCommunity(
     var callNum by remember { mutableStateOf(EMPTY_STRING) }
     var page by remember { mutableIntStateOf(1) }
     val uiState by vm.libraryData.state.collectAsState()
-    val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
 
     LaunchedEffect(page) {
         if(!startUse) {
@@ -307,7 +309,7 @@ private fun SearchScreenCommunity(
 
     var showBottomSheet by remember { mutableStateOf(false) }
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
         ) {
@@ -363,7 +365,13 @@ private fun SearchScreenCommunity(
                 item { InnerPaddingHeight(innerPadding,false) }
                 item { PaddingForPageControllerButton() }
             }
-            PageController(listState,page,onNextPage = { page = it }, onPreviousPage = { page = it }, modifier = Modifier.padding(innerPadding), paddingBottom = false, paddingSafely = enableNewBottomBar)
+            PageController(
+                listState,
+                page,
+                onNextPage = { page = it },
+                onPreviousPage = { page = it },
+                modifier = Modifier.bottomBarPadding(innerPadding)
+            )
         }
     }
 }
@@ -402,8 +410,8 @@ private fun DetailBookUI(vm: NetWorkViewModel, callNo : String) {
                 }
             }
         }
-        Spacer(Modifier.height(20.dp))
     }
+    NavigationBarPaddingSpacer()
 }
 
 // 加入下拉刷新
@@ -704,7 +712,6 @@ private fun SearchScreenLibrary(
     var startUse by remember { mutableStateOf(false) }
     var page by remember { mutableIntStateOf(1) }
     val uiState by vm.librarySearchResp.state.collectAsState()
-    val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
 
     LaunchedEffect(page) {
         if(!startUse) {
@@ -719,7 +726,7 @@ private fun SearchScreenLibrary(
 
     var showBottomSheet by remember { mutableStateOf(false) }
     if (showBottomSheet && detailBean != null) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
 //            isFullScreen = false
@@ -744,11 +751,7 @@ private fun SearchScreenLibrary(
                             }
                         )
                     }
-                    item {
-                        Spacer(Modifier
-                            .height(APP_HORIZONTAL_DP)
-                            .navigationBarsPadding())
-                    }
+                    item { NavigationBarPaddingSpacer() }
                 }
             }
         }
@@ -851,7 +854,13 @@ private fun SearchScreenLibrary(
                 item { InnerPaddingHeight(innerPadding,false) }
                 item { PaddingForPageControllerButton() }
             }
-            PageController(listState,page,onNextPage = { page = it }, onPreviousPage = { page = it }, modifier = Modifier.padding(innerPadding), paddingBottom = false, paddingSafely = enableNewBottomBar)
+            PageController(
+                listState,
+                page,
+                onNextPage = { page = it },
+                onPreviousPage = { page = it },
+                modifier = Modifier.bottomBarPadding(innerPadding)
+            )
         }
     }
 }

@@ -264,7 +264,7 @@ fun GradeItemJxglstuUI(
     var showBottomSheet_Survey by remember { mutableStateOf(false) }
     var surveyCode by remember { mutableStateOf(EMPTY_STRING) }
     if (showBottomSheet_Survey) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet_Survey = false },
             showBottomSheet = showBottomSheet_Survey
         ) {

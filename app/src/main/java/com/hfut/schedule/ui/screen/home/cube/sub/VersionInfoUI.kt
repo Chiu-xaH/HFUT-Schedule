@@ -258,7 +258,7 @@ private fun UpdateItems(
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = CARD_BOTTOM_BUTTON_SIZE,
                         modifier = Modifier
-                            .padding(vertical = APP_HORIZONTAL_DP - 5.dp,horizontal = APP_HORIZONTAL_DP)
+                            .padding(vertical = APP_HORIZONTAL_DP - CARD_NORMAL_DP*2,horizontal = APP_HORIZONTAL_DP)
                             .clickable {
                                 when(to) {
                                     is To.Screen -> navController.push(to.destination, effect = JumpTransitionEffectWallpaper())

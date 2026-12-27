@@ -59,6 +59,7 @@ import com.hfut.schedule.logic.util.sys.datetime.isHolidayTomorrow
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.receiver.widget.util.WidgetCardListItem
 import com.hfut.schedule.receiver.widget.util.WidgetTheme
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.screen.home.calendar.multi.CourseType
 import com.hfut.schedule.ui.screen.home.focus.funiction.getJxglstuCourse
 import com.hfut.schedule.ui.screen.home.focus.funiction.getTodayJxglstuCourse
@@ -113,7 +114,7 @@ suspend fun hasFocusWidget(context : Context) : Int = withContext(Dispatchers.De
     return@withContext glanceIds.size
 }
 
-val widgetPadding = 5.dp
+val widgetPadding = CARD_NORMAL_DP*2
 
 class RefreshWidgetAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {

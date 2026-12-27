@@ -277,7 +277,7 @@ private fun SupabaseScheduleUI(vm: NetWorkViewModel,sortType : SortType,sortReve
 //                                        if (count.isNotEmpty() || count.isNotBlank())
 //                                            Badge(
 //                                                containerColor = MaterialTheme.colorScheme.primary,
-//                                                modifier = Modifier.padding(horizontal = 5.dp)
+//                                                modifier = Modifier.padding(horizontal =CARD_NORMAL_DP*2)
 //                                            ) {
 //                                                Text(text = count)
 //                                            }

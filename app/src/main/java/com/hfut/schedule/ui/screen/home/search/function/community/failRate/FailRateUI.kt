@@ -36,6 +36,7 @@ import com.hfut.schedule.ui.component.screen.pager.PageController
 import com.hfut.schedule.ui.component.status.EmptyIcon
 import com.hfut.schedule.ui.nav.destination.FailRateDestination
 import com.hfut.schedule.ui.nav.destination.FailRateDetailDestination
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.util.layout.currentUiWidthSizeColumnsForCard
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.sharednav.common.helper.NoneRoundShape
@@ -97,7 +98,13 @@ fun FailRateUI(
                 item { InnerPaddingHeight(innerPadding,false) }
             }
         }
-        PageController(listState,page,onNextPage=nextPage,onPreviousPage=previousPage)
+        PageController(
+            listState,
+            page,
+            modifier = Modifier.appNavigationBarPadding(),
+            onNextPage=nextPage,
+            onPreviousPage=previousPage
+        )
     }
 }
 

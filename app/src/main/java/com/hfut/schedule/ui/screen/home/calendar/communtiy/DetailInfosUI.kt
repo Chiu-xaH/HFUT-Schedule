@@ -54,6 +54,7 @@ import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.navigation.util.LocalNavController
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.remove
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.Dispatchers
@@ -131,10 +132,10 @@ fun DetailInfos(sheet : CommunityCourseDetail, isFriend : Boolean = false) {
                                 navController.push(CourseDetailApiDestination(sheet.name, CourseType.COMMUNITY.name,sheet.place))
                             }
                         )
-                    Spacer(modifier = Modifier.height(10.dp))
                 }
             }
         }
+        item { NavigationBarPaddingSpacer() }
     }
 }
 

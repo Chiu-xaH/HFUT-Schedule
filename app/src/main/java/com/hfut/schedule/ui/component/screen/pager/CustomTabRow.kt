@@ -30,6 +30,7 @@ import androidx.compose.ui.zIndex
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import kotlinx.coroutines.launch
 import androidx.compose.ui.draw.clip
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 
 @Composable
 fun CustomTabRow(pagerState: PagerState, titles: List<String>) {
@@ -44,7 +45,7 @@ fun CustomTabRow(pagerState: PagerState, titles: List<String>) {
 private fun CustomSlidingTabRow(
     pagerState: PagerState,
     titles: List<String>,
-    padding: Dp = 10.dp
+    padding: Dp = CARD_NORMAL_DP*4
 ) {
     val scope = rememberCoroutineScope()
     Column(modifier = Modifier.background(Color.Transparent).padding(horizontal = padding)) {
@@ -91,7 +92,7 @@ private fun CustomSlidingTabRow(
                         )
                     },
                     modifier = Modifier
-                        .padding(5.dp)
+                        .padding(CARD_NORMAL_DP*2)
                         .zIndex(1f)
                         .clip(shape = MaterialTheme.shapes.medium)
                         .background(Color.Transparent, shape = MaterialTheme.shapes.medium),
@@ -110,7 +111,7 @@ private fun CustomSlidingTabRow(
 private fun CustomScrollTabRow(
     pagerState: PagerState,
     titles: List<String>,
-    padding : Dp = 10.dp
+    padding : Dp = CARD_NORMAL_DP*4
 ) {
     val scope = rememberCoroutineScope()
     Column(modifier = Modifier) {
@@ -143,7 +144,7 @@ private fun CustomScrollTabRow(
                     Box(
                         modifier = Modifier.fillMaxWidth().padding(start = left + APP_HORIZONTAL_DP - padding, end = totalWidth - right + APP_HORIZONTAL_DP - padding)
                             .fillMaxHeight()
-                            .padding(vertical = 5.dp)
+                            .padding(vertical = CARD_NORMAL_DP*2)
                             .background(
                                 color = MaterialTheme.colorScheme.secondaryContainer,
                                 shape =  MaterialTheme.shapes.medium
@@ -169,7 +170,7 @@ private fun CustomScrollTabRow(
                         )
                     },
                     modifier = Modifier
-                        .padding(5.dp)
+                        .padding(CARD_NORMAL_DP*2)
                         .zIndex(1f)
                         .padding(start = if(pagerState.currentPage == 0) APP_HORIZONTAL_DP-padding else 0.dp)
                         .clip(shape = MaterialTheme.shapes.medium)

@@ -53,6 +53,7 @@ import com.hfut.schedule.ui.component.status.StatusIcon
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
 import com.hfut.schedule.ui.screen.card.bill.main.getHuiXinAuth
 import com.hfut.schedule.ui.screen.home.calendar.jxglstu.loginHuiXin
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
@@ -163,8 +164,7 @@ object HuiXinAuthRequestDestination : NavDestination() {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(APP_HORIZONTAL_DP)
-                        .navigationBarsPadding()
+                        .appNavigationBarPadding()
                 ) {
                     if(neverLogin) {
                         // 从没登陆过

@@ -61,8 +61,7 @@ fun ScheduleTopDate(
     val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
 
     Column(modifier = Modifier.background(Color.Transparent)) {
-        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*0))
-        LazyVerticalGrid(columns = GridCells.Fixed(size),modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP-if (showAll) 1.75.dp else 2.5.dp)){
+        LazyVerticalGrid(columns = GridCells.Fixed(size),modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP-if (showAll) 1.75.dp else CARD_NORMAL_DP)){
             items(size) { item ->
 
                 val date = mondayOfCurrentWeek.plusDays(item.toLong()).toString() //YYYY-MM-DD 与考试对比
@@ -101,8 +100,7 @@ fun ScheduleTopDate(
     val calendarStyle = remember(showAll) { CalendarStyle(showAll) }
 
     Column(modifier = Modifier.background(Color.Transparent)) {
-        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*0))
-        LazyVerticalGrid(columns = GridCells.Fixed(calendarStyle.rowCount),modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP-if (showAll) 1.75.dp else 2.5.dp)){
+        LazyVerticalGrid(columns = GridCells.Fixed(calendarStyle.rowCount),modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP-if (showAll) 1.75.dp else CARD_NORMAL_DP)){
             items(calendarStyle.rowCount) { item ->
 
                 val date = mondayOfCurrentWeek.plusDays(item.toLong()).toString()

@@ -44,6 +44,7 @@ import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.isEmptyOrBlank
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.navigation.model.action.LaunchMode
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
@@ -102,6 +103,7 @@ fun SupabaseSettingsScreen(vm : NetWorkViewModel,innerPadding : PaddingValues,ha
                         supportingContent = { Text("开发者定期查看平台数据库，审核和清理") },
                         leadingContent = { Text("4") }
                     )
+                    NavigationBarPaddingSpacer()
                 }
             }
         }

@@ -38,6 +38,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.component.screen.Party
@@ -141,10 +142,10 @@ fun Egg() {
                 for(i in 0 until num) {
                     RowHorizontal {
                         DraggableImage(R.drawable.hfut_badge,dampingRatio, stiffness)
-                        Spacer(Modifier.width(10.dp))
+                        Spacer(Modifier.width(CARD_NORMAL_DP*4))
 //                        DraggableImage(R.drawable.hfut_dynamic,dampingRatio, stiffness)
                     }
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(CARD_NORMAL_DP*4))
                 }
                 for(i in 0 until num) {
                     RowHorizontal {

@@ -55,6 +55,7 @@ import com.xah.common.ui.component.text.BottomTip
 import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.flow.first
@@ -144,6 +145,7 @@ fun DormitoryScoreScreen(
                     range = Pair(1, MyApplication.MAX_WEEK),
                     resetPage = DateTimeManager.currentWeek.toInt(),
                     text = "第${page}周",
+                    modifier = Modifier.appNavigationBarPadding()
                 )
             }
             Column(

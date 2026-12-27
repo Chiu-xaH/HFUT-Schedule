@@ -102,7 +102,7 @@ fun LiquidButton(
     modifier: Modifier = Modifier,
     enabled : Boolean = true,
     isCircle : Boolean = false,
-    innerPadding : Dp = if(!isCircle) 20.dp else 9.5.dp,
+    innerPadding : Dp = if(!isCircle) CARD_NORMAL_DP*8 else 9.5.dp,
     surfaceColor : Color = MaterialTheme.colorScheme.surfaceContainer,
     content: @Composable RowScope.() -> Unit
 ) {

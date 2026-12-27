@@ -84,6 +84,7 @@ import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -283,7 +284,13 @@ fun TrackScreen(
                         item { PaddingForPageControllerButton() }
                         item { InnerPaddingHeight(innerPadding,false) }
                     }
-                    PageController(listState,page, onNextPage = { page = it }, onPreviousPage = { page = it })
+                    PageController(
+                        listState,
+                        page,
+                        onNextPage = { page = it },
+                        onPreviousPage = { page = it },
+                        modifier = Modifier.appNavigationBarPadding()
+                    )
                 }
             }
         }

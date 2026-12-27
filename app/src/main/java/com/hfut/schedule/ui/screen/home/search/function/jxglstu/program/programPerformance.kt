@@ -93,6 +93,7 @@ import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.util.LocalNavController
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.remove
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 
@@ -501,13 +502,13 @@ private fun PerformanceInfo(
     ) }
 
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
         ) {
             HazeBottomSheetTopBar(itemForInfo.nameZh, isPaddingStatusBar = false)
             ProgramInfoItem(itemForInfo)
-            Spacer(modifier = Modifier.height(45.dp))
+            NavigationBarPaddingSpacer()
         }
     }
 

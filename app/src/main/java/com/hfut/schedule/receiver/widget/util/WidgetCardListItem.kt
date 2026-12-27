@@ -23,6 +23,7 @@ import androidx.glance.text.TextDecoration
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.hfut.schedule.receiver.widget.focus.widgetPadding
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 
 
 /**
@@ -54,7 +55,7 @@ fun WidgetCardListItem(
                 .fillMaxWidth()
                 .cornerRadius(12.dp)
                 .background(colors)
-                .padding(horizontal = 10.dp, vertical = widgetPadding),
+                .padding(horizontal = CARD_NORMAL_DP*4, vertical = widgetPadding),
             verticalAlignment = Alignment.CenterVertically
         ) {
 

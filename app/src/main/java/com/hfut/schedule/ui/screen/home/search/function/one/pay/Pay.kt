@@ -40,6 +40,7 @@ import com.hfut.schedule.network.api.model.response.json.one.OneFeeData
 import com.hfut.schedule.ui.component.button.BUTTON_END_PADDING
 import com.hfut.schedule.ui.component.button.LiquidButton
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.LoadingLargeCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
@@ -62,6 +63,7 @@ import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -139,18 +141,18 @@ fun PayUI(vm: NetWorkViewModel,hazeState : HazeState) {
     var data by remember { mutableStateOf(OneFeeData("0.00","0.00","0.00","0.00","0.00")) }
     var showBottomSheetQRCode by remember { mutableStateOf(false) }
     if (showBottomSheetQRCode) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheetQRCode = false },
             showBottomSheet = showBottomSheetQRCode,
         ) {
             Column {
                 Row(modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = APP_HORIZONTAL_DP, vertical = 5.dp), horizontalArrangement = Arrangement.Center) {
+                    .padding(horizontal = APP_HORIZONTAL_DP, vertical = CARD_NORMAL_DP*2), horizontalArrangement = Arrangement.Center) {
                     val qrPainter = rememberCreateQrCode(Constant.PAY_FEE_URL)
                     qrPainter?.let { Image(it.asImageBitmap(), contentDescription = EMPTY_STRING) }
                 }
-                Spacer(modifier = Modifier.height(APP_HORIZONTAL_DP))
+                NavigationBarPaddingSpacer()
             }
         }
     }

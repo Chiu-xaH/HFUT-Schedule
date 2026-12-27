@@ -41,6 +41,7 @@ import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.ui.component.button.HazeBottomBar
 import com.hfut.schedule.ui.component.button.HazeBottomBarV2
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.screen.pager.CustomTabRow
 import com.hfut.schedule.ui.screen.home.focus.funiction.AddEventFloatButton
 import com.hfut.schedule.ui.screen.supabase.cube.SupabaseSettingsScreen
@@ -142,7 +143,7 @@ fun SupabaseHome(vm : NetWorkViewModel) {
                                             SortType.CREATE_TIME -> SortType.TIME_LINE
                                         }
                                     },
-                                    modifier = Modifier.padding(end = 5.dp)
+                                    modifier = Modifier.padding(end = CARD_NORMAL_DP*2)
                                 ) {
                                     Text(
                                         when(sortType) {

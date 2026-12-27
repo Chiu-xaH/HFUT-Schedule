@@ -94,7 +94,7 @@ private fun TodayBillScreen(vm: NetWorkViewModel,innerPadding: PaddingValues) {
         var showBottomSheet by remember { mutableStateOf(false) }
 
         if(showBottomSheet && infoNum != null) {
-            HazeBottomSheet (
+            HazeBottomSheet(
                 onDismissRequest = { showBottomSheet = false },
 //                isFullScreen = false,
                 showBottomSheet = showBottomSheet,

@@ -50,6 +50,7 @@ import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.hfut.schedule.ui.component.screen.pager.CustomTabRow
 import com.xah.common.ui.component.status.LoadingUI
@@ -105,7 +106,7 @@ fun SupabaseLoginScreen(vm : NetWorkViewModel) {
                 colors = topAppBarColors(containerColor = Color.Transparent, titleContentColor = MaterialTheme.colorScheme.primary),
                 title = {
                     Text(
-                        text = "${MyApplication.APP_NAME}信息平台" , modifier = Modifier.padding(start = 10.dp)
+                        text = "${MyApplication.APP_NAME}信息平台" , modifier = Modifier.padding(start = CARD_NORMAL_DP*4)
                     )
                 },
                 navigationIcon  = {
@@ -115,9 +116,9 @@ fun SupabaseLoginScreen(vm : NetWorkViewModel) {
         }
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding)) {
-            Spacer(modifier = Modifier.height(5.dp))
+            Spacer(modifier = Modifier.height(CARD_NORMAL_DP*2))
 
-            Column(modifier = Modifier.padding(horizontal = 25.dp-APP_HORIZONTAL_DP)) {
+            Column(modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*10-APP_HORIZONTAL_DP)) {
                 CustomTabRow(pagerState,titles)
             }
 
@@ -138,7 +139,7 @@ fun SupabaseLoginScreen(vm : NetWorkViewModel) {
                                 enabled = false,
                                 modifier = Modifier
                                     .weight(1f)
-                                    .padding(horizontal = 25.dp),
+                                    .padding(horizontal = CARD_NORMAL_DP*10),
                                 value = username,
                                 onValueChange = {  },
                                 label = { Text("账号(为保证注册用户为在校生,不可修改)" ) },
@@ -149,12 +150,12 @@ fun SupabaseLoginScreen(vm : NetWorkViewModel) {
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(20.dp))
+                        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
                         Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
                             TextField(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .padding(horizontal = 25.dp),
+                                    .padding(horizontal = CARD_NORMAL_DP*10),
                                 value = password,
                                 onValueChange = { password = it },
                                 label = { Text("密码") },
@@ -177,12 +178,12 @@ fun SupabaseLoginScreen(vm : NetWorkViewModel) {
                         }
 
                         if(isReg) {
-                            Spacer(modifier = Modifier.height(20.dp))
+                            Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
                             Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
                                 TextField(
                                     modifier = Modifier
                                         .weight(1f)
-                                        .padding(horizontal = 25.dp),
+                                        .padding(horizontal = CARD_NORMAL_DP*10),
                                     value = password2,
                                     onValueChange = { password2 = it },
                                     label = { Text("确认密码") },
@@ -204,7 +205,7 @@ fun SupabaseLoginScreen(vm : NetWorkViewModel) {
                         }
 
 
-                        Spacer(modifier = Modifier.height(25.dp))
+                        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*10))
 
                         if(loading) {
                             LoadingUI("网络节点稍慢 请稍后")
@@ -222,7 +223,7 @@ fun SupabaseLoginScreen(vm : NetWorkViewModel) {
                                         }
                                     }
                                 },
-                                modifier = Modifier.fillMaxWidth().padding(horizontal = 25.dp).scale(scale.value),
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = CARD_NORMAL_DP*10).scale(scale.value),
                                 interactionSource = interactionSource,
                                 shape = MaterialTheme.shapes.medium,
                                 enabled = if(isReg) password2 == password else true

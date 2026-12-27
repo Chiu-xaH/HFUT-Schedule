@@ -16,6 +16,8 @@ import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.hfut.schedule.ui.screen.home.calendar.common.numToChinese
 import com.hfut.schedule.ui.screen.home.calendar.timetable.logic.TimeTableItem
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 
 @Composable
@@ -51,11 +53,7 @@ fun TimeTableDetail(
                     )
                 }
             }
-            item {
-                Spacer(Modifier
-                    .height(APP_HORIZONTAL_DP)
-                    .navigationBarsPadding())
-            }
+            item { NavigationBarPaddingSpacer() }
         }
     }
 }

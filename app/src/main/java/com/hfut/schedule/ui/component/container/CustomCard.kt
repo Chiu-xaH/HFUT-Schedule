@@ -192,7 +192,7 @@ fun LargeCard(
 ) {
     Card(
 //        elevation = CardDefaults.cardElevation(defaultElevation = APP_HORIZONTAL_DP),
-        modifier = modifier.fillMaxWidth().padding(horizontal = APP_HORIZONTAL_DP, vertical = 5.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = APP_HORIZONTAL_DP, vertical = CARD_NORMAL_DP*2),
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = color)
     ) {
@@ -244,7 +244,7 @@ fun LoadingLargeCard(
 
     Card(
 //        elevation = CardDefaults.cardElevation(defaultElevation = APP_HORIZONTAL_DP),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = APP_HORIZONTAL_DP, vertical = 5.dp).scale(scale2.value),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = APP_HORIZONTAL_DP, vertical = CARD_NORMAL_DP*2).scale(scale2.value),
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = color)
     ) {

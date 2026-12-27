@@ -40,6 +40,8 @@ import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.network.core.StatusCode
+import com.hfut.schedule.ui.component.button.bottomBarPadding
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.nav.destination.AddEventDestination
 import com.hfut.schedule.ui.nav.destination.CourseDetailApiDestination
 import com.hfut.schedule.ui.nav.destination.ExamDestination
@@ -65,7 +67,6 @@ import com.xah.common.logic.util.LogUtil
 import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.CenterScreen
-import com.xah.common.ui.style.padding.navigationBarHeightPadding
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
@@ -532,7 +533,7 @@ fun JxglstuCourseTableUI(
                 showAll,
                 scaleFactor = scaleFactor,
                 modifier = Modifier
-                    .padding(horizontal = APP_HORIZONTAL_DP-(if (showAll) 1.75.dp else 2.5.dp)-1.dp)
+                    .padding(horizontal = APP_HORIZONTAL_DP-(if (showAll) 1.75.dp else CARD_NORMAL_DP)-1.dp)
                     .verticalScroll(scrollState)
                 ,
                 innerPadding = innerPadding,
@@ -587,13 +588,12 @@ fun JxglstuCourseTableUI(
                     floatingController.push(TimeTableSquareWindow(list))
                 }
             }
-            val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
 
             DraggableWeekButton(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(bottom = innerPadding.calculateBottomPadding() - if(enableNewBottomBar) 0.dp else navigationBarHeightPadding)
-                    .padding(APP_HORIZONTAL_DP),
+                    .bottomBarPadding(innerPadding)
+                    .padding(horizontal = APP_HORIZONTAL_DP),
                 containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(.5f).compositeOver(MaterialTheme.colorScheme.surface),
                 expanded = shouldShowAddButton,
                 onClick = {

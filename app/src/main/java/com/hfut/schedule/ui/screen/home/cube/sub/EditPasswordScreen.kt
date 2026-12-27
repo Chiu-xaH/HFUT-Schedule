@@ -55,6 +55,7 @@ import com.xah.common.logic.util.isEmptyOrBlank
 
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -79,14 +80,14 @@ fun EditHuixXinPasswordScreen(innerPadding : PaddingValues) {
             }
 
             if (showDialog) {
-                HazeBottomSheet (
+                HazeBottomSheet(
                     onDismissRequest = { showDialog = false },
                     showBottomSheet = showDialog
                 ) {
                     Column {
                         Spacer(Modifier.height(APP_HORIZONTAL_DP*1.5f))
                         CirclePoint(text = "录入新密码" , password = input)
-                        Spacer(modifier = Modifier.height(20.dp))
+                        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
                         KeyBoard(
                             modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP),
                             onKeyClick = { num ->
@@ -109,6 +110,7 @@ fun EditHuixXinPasswordScreen(innerPadding : PaddingValues) {
                                 }
                             }
                         )
+                        NavigationBarPaddingSpacer()
                     }
                 }
             }
@@ -179,14 +181,14 @@ fun EditHuixXinPasswordScreen(innerPadding : PaddingValues) {
             }
 
             if (showDialog) {
-                HazeBottomSheet (
+                HazeBottomSheet(
                     onDismissRequest = { showDialog = false },
                     showBottomSheet = showDialog
                 ) {
                     Column {
                         Spacer(Modifier.height(APP_HORIZONTAL_DP*1.5f))
                         CirclePoint(text = "录入新密码" , password = input)
-                        Spacer(modifier = Modifier.height(20.dp))
+                        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
                         KeyBoard(
                             modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP),
                             onKeyClick = { num ->
@@ -209,6 +211,7 @@ fun EditHuixXinPasswordScreen(innerPadding : PaddingValues) {
                                 }
                             }
                         )
+                        NavigationBarPaddingSpacer()
                     }
                 }
             }

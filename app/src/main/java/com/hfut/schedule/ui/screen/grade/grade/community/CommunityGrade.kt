@@ -36,6 +36,7 @@ import com.xah.common.logic.state.NetworkUiState
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.Starter.refreshLogin
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 
 import com.hfut.schedule.ui.component.container.CardListItem
@@ -125,14 +126,14 @@ fun GradeItemUI(vm : NetWorkViewModel, innerPadding : PaddingValues) {
                 label = { Text(text = "$year - ${year + 1}") }
             )
 
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(CARD_NORMAL_DP*4))
 
             AssistChip(
                 onClick = {isUpTerm = !isUpTerm},
                 label = { Text(text = "第 ${if(isUpTerm) 1 else 2} 学期") },
             )
 
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(CARD_NORMAL_DP*4))
             AssistChip(
                 onClick = {
                     scope.launch { refreshNetwork() }

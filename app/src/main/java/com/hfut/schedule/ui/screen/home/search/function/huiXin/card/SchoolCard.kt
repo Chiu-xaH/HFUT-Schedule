@@ -29,6 +29,7 @@ import com.hfut.schedule.logic.util.storage.kv.SharedPrefs.prefs
 import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.network.api.model.response.json.community.CommunityToday
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.container.TransplantListItem
 import com.hfut.schedule.ui.component.container.cardNormalColor
@@ -217,6 +218,6 @@ fun HuiXinPayQuickButton() {
         }
     ) {
         // 特殊缩小size
-        Icon(painterResource(R.drawable.barcode),null, modifier = Modifier.size(20.dp-1.dp))
+        Icon(painterResource(R.drawable.barcode),null, modifier = Modifier.size(CARD_NORMAL_DP*8-1.dp))
     }
 }

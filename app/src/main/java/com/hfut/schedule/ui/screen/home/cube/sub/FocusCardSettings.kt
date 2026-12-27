@@ -480,7 +480,7 @@ fun Special(
     var targetDate by remember { mutableStateOf<String?>(null) }
 
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
         ) {

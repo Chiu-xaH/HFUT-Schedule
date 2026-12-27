@@ -42,7 +42,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.hfut.schedule.R
@@ -55,6 +54,7 @@ import com.hfut.schedule.network.api.util.CryptoUtil
 import com.hfut.schedule.network.api.util.WebVpnConvertor
 import com.hfut.schedule.ui.component.button.HazeBottomBarV2
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.button.bottomBarPadding
 import com.hfut.schedule.ui.component.button.containerBackDrop
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
@@ -85,7 +85,7 @@ import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
-import com.xah.common.ui.style.padding.navigationBarHeightPadding
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 import org.json.JSONArray
@@ -310,7 +310,6 @@ fun TotalNewsScreen(
                 }
             }
         }
-        val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
 
         val listState = rememberLazyListState()
         Box(modifier = Modifier.fillMaxSize()) {
@@ -337,19 +336,13 @@ fun TotalNewsScreen(
                 page,
                 onNextPage = { page = it },
                 onPreviousPage = { page = it },
-                paddingSafely = if(!paddingBottom) enableNewBottomBar else true,
-                modifier = Modifier
-                    .let {
-                        if(!paddingBottom) {
-                            innerPadding?.let { padding ->
-                                it.padding(bottom = padding.calculateBottomPadding()- if(enableNewBottomBar) 0.dp else navigationBarHeightPadding)
-                            } ?: it
-                        } else {
-                            it
-                        }
+                modifier = Modifier.let {
+                    if (paddingBottom) {
+                        it.appNavigationBarPadding()
+                    } else {
+                        innerPadding?.let { it1 -> it.bottomBarPadding(it1) } ?: it
                     }
-                ,
-                paddingBottom = paddingBottom
+                }
             )
         }
     }

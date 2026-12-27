@@ -3,7 +3,6 @@ package com.hfut.schedule.ui.screen.home
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
-import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
@@ -35,8 +34,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -130,6 +127,7 @@ import com.hfut.schedule.ui.component.button.LiquidButton
 import com.hfut.schedule.ui.component.button.SpecialBottomBar
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
 import com.hfut.schedule.ui.component.button.bottomBarBackDrop
+import com.hfut.schedule.ui.component.button.bottomBarPaddingForFab
 import com.hfut.schedule.ui.component.button.bottomBarV2Mask
 import com.hfut.schedule.ui.component.button.calendarSquareBackDrop
 import com.hfut.schedule.ui.component.button.containerBackDrop
@@ -182,7 +180,6 @@ import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.Tota
 import com.hfut.schedule.ui.screen.home.search.function.my.notification.calculatedReadNotificationCount
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
-import com.hfut.schedule.ui.style.navigationBarSupplementPadding
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.bottomBarV2Blur
@@ -216,7 +213,8 @@ import com.xah.common.ui.style.color.TransparentSystemBars
 import com.xah.common.ui.style.color.shimmerEffect
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.mask
-import com.xah.common.ui.style.padding.navigationBarHeightPadding
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.xah.container.component.base.SharedContainer
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.anim.effect.Direction
@@ -314,7 +312,7 @@ fun MainScreen(
         }
     }
     if (showBottomSheet_multi) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             showBottomSheet = showBottomSheet_multi,
             onDismissRequest = { showBottomSheet_multi = false },
 //            isFullScreen = false
@@ -333,7 +331,6 @@ fun MainScreen(
                     },
                     vm = vm,
                 )
-                Spacer(modifier = Modifier.height(APP_HORIZONTAL_DP))
             }
         }
     }
@@ -438,21 +435,11 @@ fun MainScreen(
             },
             floatingActionButton = {
                 val dest = AddEventDestination(origin = HomeDestination(FOCUS).key)
-                // Scaffold 会在 FAB 与 bottomBar 之间强制留 16.dp，抵消他
                 AnimatedVisibility(
                     enter = scaleIn(),
                     exit = scaleOut(),
                     visible = isNavigationIconVisible && (targetPage == FOCUS),
-                    modifier = Modifier
-                        .offset(y = 16.dp)
-                        .padding(bottom = APP_HORIZONTAL_DP)
-                        .let {
-                            if(enableNewBottomBar) {
-                                it
-                            } else {
-                                it.offset(y = navigationBarHeightPadding)
-                            }
-                        }
+                    modifier = Modifier.bottomBarPaddingForFab()
                 ) {
                     SharedContainer(
                         key = dest.key,
@@ -668,10 +655,10 @@ fun MainScreen(
                                             // 限制右边界
                                             .let {
                                                 rightOffsetPx?.let { offset ->
-                                                    it.widthIn(max = with(density) { offset.toDp() } - CARD_NORMAL_DP * 1)
+                                                    it.widthIn(max = with(density) { offset.toDp() } - CARD_NORMAL_DP)
                                                 } ?: it
                                             }
-                                            .padding(horizontal = APP_HORIZONTAL_DP - (if (showAll) 1.75.dp else 2.5.dp) * 3)
+                                            .padding(horizontal = APP_HORIZONTAL_DP - (if (showAll) 1.75.dp else CARD_NORMAL_DP) * 3)
                                             .clip(CircleShape)
                                             .calendarSquareBackDrop(
                                                 backdrop = backdrop,
@@ -802,7 +789,7 @@ fun MainScreen(
                                                 tint = iconColor,
                                             )
                                         }
-                                        Spacer(Modifier.width(APP_HORIZONTAL_DP-(if (showAll) 1.75.dp else 2.5.dp)*3))
+                                        Spacer(Modifier.width(APP_HORIZONTAL_DP-(if (showAll) 1.75.dp else CARD_NORMAL_DP)*3))
                                     }
                                 },
                             )
@@ -986,7 +973,6 @@ fun MainScreen(
                 )
                 val color = if(targetPage == SETTINGS) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surface
                 if (enableNewBottomBar){
-                    val paddingSafely by DataStoreManager.enableNewBottomBarSafelyPadding.collectAsState(initial = true)
                     val shape = remember { CircleShape }
                     Box(
                         modifier = Modifier
@@ -1046,15 +1032,7 @@ fun MainScreen(
                             shape = shape,
                             modifier = Modifier
                                 .padding(horizontal = APP_HORIZONTAL_DP)
-                                .let {
-                                    if (paddingSafely) {
-                                        it.padding(bottom = APP_HORIZONTAL_DP)
-                                    } else {
-                                        // 额外垫高
-                                        it.navigationBarSupplementPadding()
-                                    }
-                                }
-                                .navigationBarsPadding()
+                                .appNavigationBarPadding(false)
                             ,
                         ) {
                             newItems.forEachIndexed { _, data ->
@@ -1498,9 +1476,7 @@ fun SearchEditScreen() {
                         }
                     }
                 }
-                items(2) { Spacer(Modifier
-                    .navigationBarsPadding()
-                    .height(APP_HORIZONTAL_DP)) }
+                items(2) { NavigationBarPaddingSpacer() }
             }
         }
     }
@@ -1662,7 +1638,7 @@ private fun ZhiJianSearchBar(
                                 PaddingHorizontalDivider()
                         }
                         item {
-                            Spacer(Modifier.height(10.dp))
+                            Spacer(Modifier.height(CARD_NORMAL_DP*4))
                             BottomTip("新增请先将学号输入到输入框后再点击右侧保存")
                         }
                     }
@@ -1674,7 +1650,7 @@ private fun ZhiJianSearchBar(
 
     Column {
         Row(modifier = Modifier.padding(horizontal =
-            APP_HORIZONTAL_DP - (if (showAll) 1.75.dp else 2.5.dp)
+            APP_HORIZONTAL_DP - (if (showAll) 1.75.dp else CARD_NORMAL_DP)
         )) {
             TextField(
                 modifier = Modifier

@@ -110,6 +110,7 @@ import com.xah.container.component.base.sharedContainer
 import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.isEmptyOrBlank
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.floating.util.LocalFloatingController
 import com.xah.navigation.util.LocalNavController
 import com.xah.shader.state.rememberShaderState
@@ -479,13 +480,13 @@ private fun TransferUI(
             ) {
                 HazeBottomSheetTopBar("结果", isPaddingStatusBar = false)
                 TransferStatusUI(vm,batchId,id,telephone)
-                Spacer(modifier = Modifier.height(20.dp))
+                NavigationBarPaddingSpacer()
             }
         }
     }
 
     if(showBottomSheet_select) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = {
                 showBottomSheet_select = false
             },
@@ -525,7 +526,7 @@ private fun TransferUI(
                         colors = textFiledTransplant(),
                     )
                 }
-                Spacer(Modifier.height(5.dp))
+                Spacer(Modifier.height(CARD_NORMAL_DP*2))
                 prefs.getString("PHONENUM",EMPTY_STRING)?.let {
                     if(it.isNotEmpty()) {
                         CardListItem(
@@ -565,8 +566,7 @@ private fun TransferUI(
                         )
                     }
                 }
-
-                Spacer(modifier = Modifier.height(20.dp))
+                NavigationBarPaddingSpacer()
             }
         }
     }

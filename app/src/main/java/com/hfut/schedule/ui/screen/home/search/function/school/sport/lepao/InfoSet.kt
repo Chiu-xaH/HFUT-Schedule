@@ -34,11 +34,13 @@ import com.hfut.schedule.R
 import com.hfut.schedule.application.MyApplication
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.logic.util.sys.showToast
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.text.BottomSheetTopBar
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,7 +65,7 @@ fun InfoSet() {
                 topBar = {
                     BottomSheetTopBar("信息配置") {
                         FilledTonalIconButton(
-//                            modifier = Modifier.scale(scale.value).padding(25.dp),
+//                            modifier = Modifier.scale(scale.value).padding(CARD_NORMAL_DP*10),
                             interactionSource = interactionSource,
                             onClick = {
                                 // showBottomSheet_inputchanged
@@ -83,7 +85,7 @@ fun InfoSet() {
                         )
 //                    }
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
 
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                         TextField(
@@ -100,7 +102,7 @@ fun InfoSet() {
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(20.dp))
+                    NavigationBarPaddingSpacer()
                 }
             }
 }

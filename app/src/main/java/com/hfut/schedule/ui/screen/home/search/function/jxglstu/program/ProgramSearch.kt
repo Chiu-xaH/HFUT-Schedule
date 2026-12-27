@@ -80,6 +80,8 @@ import com.xah.common.ui.component.text.ScrollText
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -114,7 +116,7 @@ fun ProgramSearchScreen(
     var title by remember { mutableStateOf("培养方案详情") }
     var showBottomSheet by remember { mutableStateOf(false) }
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
         ) {
@@ -261,7 +263,8 @@ fun ProgramSearchScreen(
                                     page = it
                                     refreshNetwork()
                                 }
-                            }
+                            },
+                            modifier = Modifier.appNavigationBarPadding()
                         )
                     }
                 }
@@ -312,7 +315,7 @@ private fun ProgramSearchChildrenUI(entity : UniAppProgramData?, hazeState : Haz
         var bean by remember { mutableStateOf<UniAppProgramData?>(null) }
         bean?.let {
             if (showBottomSheet_Program) {
-                HazeBottomSheet (
+                HazeBottomSheet(
                     onDismissRequest = { showBottomSheet_Program = false },
                     showBottomSheet = showBottomSheet_Program
                 ) {
@@ -328,7 +331,6 @@ private fun ProgramSearchChildrenUI(entity : UniAppProgramData?, hazeState : Haz
                                 .fillMaxSize()
                         ){
                             ProgramSearchChildrenUI(it, hazeState = hazeState,vm,ifSaved)
-                            Spacer(modifier = Modifier.height(20.dp))
                         }
                     }
                 }
@@ -377,6 +379,7 @@ private fun ProgramSearchChildrenUI(entity : UniAppProgramData?, hazeState : Haz
                     }
                 )
             }
+            item { NavigationBarPaddingSpacer() }
         }
     }
     if(planCourses.isNotEmpty()) {

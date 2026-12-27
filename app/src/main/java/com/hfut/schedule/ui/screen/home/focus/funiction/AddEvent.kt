@@ -120,6 +120,7 @@ import com.hfut.schedule.ui.component.button.BottomTextButtonGroup
 import com.hfut.schedule.ui.component.button.CardBottomButton
 import com.hfut.schedule.ui.component.button.LiquidButton
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.button.bottomBarPadding
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.container.ComponentStack
@@ -149,7 +150,7 @@ import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPerson
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.transfer.EventCampus
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.transfer.getEventCampus
 import com.hfut.schedule.ui.screen.supabase.login.loginSupabaseWithCheck
-import com.hfut.schedule.ui.style.appNavigationBarPadding
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.color.topBarTitleStyle
 import com.hfut.schedule.ui.style.special.backDropSource
@@ -163,7 +164,6 @@ import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.model.Campus
 import com.xah.common.logic.state.NetworkUiState
 import com.xah.common.logic.util.EMPTY_STRING
-import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.isNotEmptyAndBlank
 import com.xah.common.logic.util.isNotNullAndEmptyAndBlank
 import com.xah.common.logic.util.isNullOrEmptyOrBlank
@@ -177,7 +177,7 @@ import com.xah.common.ui.style.align.ColumnVertical
 import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.common.ui.style.color.topBarTransplantColor
 import com.xah.common.ui.style.padding.InnerPaddingHeight
-import com.xah.common.ui.style.padding.navigationBarHeightPadding
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.common.ui.util.text
 import com.xah.container.util.LocalSharedRegistry
 import com.xah.navigation.model.action.LaunchMode
@@ -521,13 +521,10 @@ private fun SharedTransitionScope.ButtonUI(
     boundsTransform: BoundsTransform
 ) {
     if (isVisible) {
-        val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
-        val paddingBottomValue = innerPaddings.calculateBottomPadding() - if(enableNewBottomBar) 0.dp else navigationBarHeightPadding
-
         FloatingActionButton(
             modifier = Modifier
-                .padding(bottom = paddingBottomValue)
-                .padding(horizontal = APP_HORIZONTAL_DP, vertical = APP_HORIZONTAL_DP)
+                .bottomBarPadding(innerPaddings)
+                .padding(horizontal = APP_HORIZONTAL_DP)
                 .sharedBounds(
                     boundsTransform = boundsTransform,
                     enter = AppAnimationManager.fadeAnimation.enter,
@@ -1350,7 +1347,7 @@ private fun AddEventUI(
                                     ) {
                                         Text(text = "取消")
                                     }
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Spacer(modifier = Modifier.width(CARD_NORMAL_DP*4))
                                     Button(onClick = {
                                         classList.add(input)
                                         showAddDialog = false
@@ -1371,8 +1368,6 @@ private fun AddEventUI(
                         input = EMPTY_STRING
                     }
                 }
-
-                Spacer(Modifier.height(5.dp - CARD_NORMAL_DP*2f))
                 CustomCard(color = cardNormalColor()) {
                     TransplantListItem(
                         headlineContent = { Text("适用范围" ) },
@@ -1392,9 +1387,9 @@ private fun AddEventUI(
                             Column {
                                 Row {
                                     FilterChip(onClick = { campus = EventCampus.HEFEI }, label = { Text("合肥") }, selected = campus == EventCampus.HEFEI)
-                                    Spacer(Modifier.width(10.dp))
+                                    Spacer(Modifier.width(CARD_NORMAL_DP*4))
                                     FilterChip(onClick = { campus = EventCampus.XUANCHENG }, label = { Text("宣城") }, selected = campus == EventCampus.XUANCHENG)
-                                    Spacer(Modifier.width(10.dp))
+                                    Spacer(Modifier.width(CARD_NORMAL_DP*4))
                                     FilterChip(onClick = { campus = EventCampus.DEFAULT }, label = { Text("所有人可见") }, selected = campus == EventCampus.DEFAULT)
                                 }
                             }
@@ -1448,7 +1443,7 @@ private fun AddEventUI(
                                 .align(Alignment.Bottom)
                                 .padding(
                                     horizontal = APP_HORIZONTAL_DP,
-                                    vertical = APP_HORIZONTAL_DP - 5.dp
+                                    vertical = APP_HORIZONTAL_DP - CARD_NORMAL_DP*2
                                 )
                                 .clickable {
                                     showAddDialog = true
@@ -1462,7 +1457,7 @@ private fun AddEventUI(
                                 .align(Alignment.Top)
                                 .padding(
                                     horizontal = APP_HORIZONTAL_DP,
-                                    vertical = APP_HORIZONTAL_DP - 5.dp
+                                    vertical = APP_HORIZONTAL_DP - CARD_NORMAL_DP*2
                                 )
                                 .clickable {
                                     isEditMode = !isEditMode
@@ -1476,7 +1471,7 @@ private fun AddEventUI(
                                 .align(Alignment.Bottom)
                                 .padding(
                                     horizontal = APP_HORIZONTAL_DP,
-                                    vertical = APP_HORIZONTAL_DP - 5.dp
+                                    vertical = APP_HORIZONTAL_DP - CARD_NORMAL_DP*2
                                 )
                                 .clickable {
                                     classList.clear()
@@ -1490,7 +1485,7 @@ private fun AddEventUI(
                                 .align(Alignment.Bottom)
                                 .padding(
                                     horizontal = APP_HORIZONTAL_DP,
-                                    vertical = APP_HORIZONTAL_DP - 5.dp
+                                    vertical = APP_HORIZONTAL_DP - CARD_NORMAL_DP*2
                                 )
                                 .clickable {
                                     val sorted = classList.sorted() // 生成排序后的副本
@@ -1500,20 +1495,19 @@ private fun AddEventUI(
                         )
                     }
                 }
-                Spacer(Modifier.height(5.dp - CARD_NORMAL_DP))
+                Spacer(Modifier.height(CARD_NORMAL_DP))
                 CardListItem(
                     headlineContent = { Text("同时克隆卡片至本地")},
                     supportingContent = { Text(if(isClone)"上传卡片时，同时添加入本地聚焦当中" else "仅共享卡片 自己无需使用")},
                     trailingContent = { CustomSwitch(checked = isClone, onCheckedChange = { ch -> isClone = ch }) },
                     modifier = Modifier.clickable { isClone = !isClone }
                 )
-                Spacer(Modifier.height(5.dp))
+                Spacer(Modifier.height(CARD_NORMAL_DP*2))
                 BottomTip("结果将上传至云端,仅持有校园邮箱用户可访问")
             }
             InnerPaddingHeight(innerPadding,false)
-            Spacer(Modifier
-                .height(bottomHeight + APP_HORIZONTAL_DP)
-                .appNavigationBarPadding())
+            NavigationBarPaddingSpacer()
+            Spacer(Modifier.height(bottomHeight))
         }
     }
 }

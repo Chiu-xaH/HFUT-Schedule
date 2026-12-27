@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.hfut.schedule.R
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
@@ -38,7 +39,7 @@ fun GuaguaBills(innerPadding: PaddingValues, vm: NetWorkViewModel) {
         val list = response.data
         LazyColumn {
             item { InnerPaddingHeight(innerPadding,true) }
-            item { Spacer(modifier = Modifier.height(5.dp)) }
+            item { Spacer(modifier = Modifier.height(CARD_NORMAL_DP*2)) }
             items(list.size) {item ->
                 val info = list[item].description
                 CardListItem(

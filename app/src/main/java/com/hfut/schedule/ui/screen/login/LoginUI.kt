@@ -99,6 +99,8 @@ import com.hfut.schedule.ui.screen.card.function.main.RefreshHuiXin
 import com.hfut.schedule.ui.screen.card.function.main.RefreshUniApp
 import com.hfut.schedule.ui.screen.home.cube.sub.DownloadMLUI
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.person.getPersonInfo
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.corner.bottomSheetRound
 import com.hfut.schedule.ui.style.special.bottomBarBlur
@@ -376,7 +378,7 @@ fun LoginScreen(
                                 }
                             },
                             text = "回到登录页面",
-                            modifier = Modifier.fillMaxWidth().padding(APP_HORIZONTAL_DP).navigationBarsPadding(),
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = APP_HORIZONTAL_DP).appNavigationBarPadding(),
                             icon = R.drawable.login,
                             containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(.9f),
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -401,7 +403,7 @@ fun LoginScreen(
                                 }
                             },
                             text = text,
-                            modifier = Modifier.fillMaxWidth().padding(APP_HORIZONTAL_DP).navigationBarsPadding(),
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = APP_HORIZONTAL_DP).appNavigationBarPadding(),
                             icon = if(!showTip && !showTip2) R.drawable.settings else R.drawable.notifications,
                             containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(.9f),
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -634,7 +636,6 @@ fun LoginScreen(
                                 }
                             }
                         }
-                        Spacer(Modifier.height(APP_HORIZONTAL_DP*2).navigationBarsPadding())
                         InnerPaddingHeight(innerPadding,false)
                     }
                 }
@@ -684,7 +685,7 @@ private fun TwoTextField(
                     BottomSheetTopBar("图片验证码自动填充")
                 },) {innerPadding ->
                 DownloadMLUI(innerPadding)
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
             }
         }
     }
@@ -796,7 +797,7 @@ private fun TwoTextField(
                                     )
                                 },
                                 trailingIcon = {
-                                    Box(modifier = Modifier.padding(5.dp)) {
+                                    Box(modifier = Modifier.padding(CARD_NORMAL_DP*2)) {
                                         ImageCodeUI(vm) {
                                             inputCode = it
                                         }

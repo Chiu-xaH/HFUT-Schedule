@@ -48,9 +48,11 @@ import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.network.api.util.CryptoUtil
 import com.hfut.schedule.network.core.GsonInstance
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.network.onListenStateHolder
 import com.hfut.schedule.ui.nav.destination.GuaGuaDestination
 import com.hfut.schedule.ui.screen.shower.cube.EditLoginCode
+import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.special.bottomBarBlur
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
@@ -89,7 +91,7 @@ fun ShowerLogin(vm : NetWorkViewModel) {
                 colors = topBarTransplantColor(),
                 title = {
                     Text(
-                        text = "呱呱物联-登录", modifier = Modifier.padding(start = 10.dp)
+                        text = "呱呱物联-登录", modifier = Modifier.padding(start = CARD_NORMAL_DP*4)
                     )
                 },
                 actions = {
@@ -116,10 +118,10 @@ fun ShowerLogin(vm : NetWorkViewModel) {
                 visible = show,
                 enter = AppAnimationManager.toBottomAnimation.enter,
                 exit = AppAnimationManager.toBottomAnimation.exit,
-                modifier = Modifier.padding(APP_HORIZONTAL_DP).navigationBarsPadding().bottomBarBlur(hazeState)
+                modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP).appNavigationBarPadding().bottomBarBlur(hazeState)
             ) {
                 Row(
-//                    modifier = Modifier.padding(horizontal = 5.dp)
+//                    modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*2)
                 ) {
                     EditLoginCode(true,{
                         saveString("PHONENUM",username)
@@ -178,7 +180,7 @@ private fun GuaGuaLoginUI(vm : NetWorkViewModel,username : String,onUsername : (
             TextField(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = 25.dp),
+                    .padding(horizontal = CARD_NORMAL_DP*10),
                 value = username,
                 onValueChange = onUsername,
                 label = { Text("手机号" ) },
@@ -197,12 +199,12 @@ private fun GuaGuaLoginUI(vm : NetWorkViewModel,username : String,onUsername : (
             )
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
         Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
             TextField(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = 25.dp),
+                    .padding(horizontal = CARD_NORMAL_DP*10),
                 value = inputAES,
                 onValueChange = { inputAES = it },
                 label = { Text("密码") },
@@ -229,13 +231,13 @@ private fun GuaGuaLoginUI(vm : NetWorkViewModel,username : String,onUsername : (
         }
 
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*8))
 
         Button(
             onClick = {
                 scope.launch { loginGuaGuaClick(username,inputAES,vm,navController) }
             },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 25.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = CARD_NORMAL_DP*10),
             shape = MaterialTheme.shapes.medium
         ) {
             Text("登录")

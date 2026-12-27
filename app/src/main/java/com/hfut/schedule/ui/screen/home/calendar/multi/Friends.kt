@@ -51,6 +51,7 @@ import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.viewmodel.network.NetWorkViewModel
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import kotlinx.coroutines.launch
 
 fun getFriendsList() : List<CommunityFriend?> {
@@ -244,4 +245,5 @@ fun FriendsSetting(vm : NetWorkViewModel) {
             }
         }
     }
+    NavigationBarPaddingSpacer()
 }

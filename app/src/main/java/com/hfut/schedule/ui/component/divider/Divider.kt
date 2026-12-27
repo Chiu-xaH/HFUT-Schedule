@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.util.navigation.AppAnimationManager
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
@@ -59,8 +60,8 @@ private fun DashedDivider(
     modifier: Modifier = Modifier,
     color: Color = DividerDefaults.color,
     strokeWidth: Dp = 1.dp,
-    dashLength: Dp = 5.dp,
-    gapLength: Dp = 5.dp,
+    dashLength: Dp = CARD_NORMAL_DP*2,
+    gapLength: Dp = CARD_NORMAL_DP*2,
 ) {
     Canvas(modifier = modifier.fillMaxWidth().height(strokeWidth)) {
         val strokeWidthPx = strokeWidth.toPx()

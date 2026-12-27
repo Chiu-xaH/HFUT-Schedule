@@ -63,6 +63,7 @@ import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.logic.util.sys.showToast
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.network.core.GsonInstance
+import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CardListItem
 import com.hfut.schedule.ui.component.container.LoadingLargeCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
@@ -79,6 +80,7 @@ import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.ui.component.status.LoadingUI
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.logic.util.LogUtil
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import com.xah.navigation.controller.NavigationController
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
@@ -159,7 +161,7 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
 
     if (showBottomSheet) {
 
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
         ) {
@@ -181,9 +183,9 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
             Column {
                 Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
                     OutlinedCard{
-                        LazyColumn(modifier = Modifier.padding(horizontal = 10.dp)) {
+                        LazyColumn(modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*4)) {
                             item {
-                                Text(text = "选取金额 ￥${payNumber}", modifier = Modifier.padding(10.dp))
+                                Text(text = "选取金额 ￥${payNumber}", modifier = Modifier.padding(CARD_NORMAL_DP*4))
                             }
                             item {
                                 LazyRow {
@@ -213,14 +215,14 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                 }
                             }
                         }
-                        Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
                     }
                 }
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
                 Row(modifier = Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.Center) {
                     FilledTonalIconButton(
                         onClick = {payNumber = payNumber.replaceFirst(".$".toRegex(), EMPTY_STRING)},
-                        modifier = Modifier.padding(horizontal = 5.dp)
+                        modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*2)
                     ) {
                         Icon(painter = painterResource(R.drawable.backspace), contentDescription = "description")
                     }
@@ -231,7 +233,7 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                             if(payNumber != EMPTY_STRING && payNumber != "0" && payNumber != "00" && payNumber != "000")
                                 showBottomSheet = true
                         },
-                        modifier = Modifier.padding(horizontal = 5.dp)
+                        modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*2)
                     ) {
                         Icon(painterResource(R.drawable.check), contentDescription = "description")
                     }
@@ -242,7 +244,7 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                             payNumber = "0.01"
                             showBottomSheet = true
                         },
-                        modifier = Modifier.padding(horizontal = 5.dp)
+                        modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*2)
                     ) {
                         Text("尝试充值0.01")
                     }
@@ -357,7 +359,7 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                             },
                             color = MaterialTheme.colorScheme.secondaryContainer
                         )
-                        Spacer(Modifier.height(APP_HORIZONTAL_DP*3))
+                        NavigationBarPaddingSpacer()
                     }
                     XUANCHENG_TAB -> {
                         Column {
@@ -385,11 +387,11 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                     Spacer(modifier = Modifier.height(7.dp))
                                     Row (modifier = Modifier.padding(horizontal = APP_HORIZONTAL_DP)){
                                         OutlinedCard{
-                                            LazyColumn(modifier = Modifier.padding(horizontal = 10.dp)) {
+                                            LazyColumn(modifier = Modifier.padding(horizontal = CARD_NORMAL_DP*4)) {
                                                 item {
                                                     Text(
                                                         text = " 选取手机号",
-                                                        modifier = Modifier.padding(10.dp)
+                                                        modifier = Modifier.padding(CARD_NORMAL_DP*4)
                                                     )
                                                 }
                                                 item {
@@ -420,7 +422,7 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                                     }
                                                 }
                                             }
-                                            Spacer(modifier = Modifier.height(10.dp))
+                                            Spacer(modifier = Modifier.height(CARD_NORMAL_DP*4))
                                         }
                                     }
                                 }
@@ -450,7 +452,7 @@ fun ShowerUI(vm : NetWorkViewModel, isInGuagua : Boolean = false, hazeState: Haz
                                         )
                                     }
                                 }
-                                Spacer(Modifier.height(APP_HORIZONTAL_DP*3))
+                                NavigationBarPaddingSpacer()
                             }
                         }
                     }

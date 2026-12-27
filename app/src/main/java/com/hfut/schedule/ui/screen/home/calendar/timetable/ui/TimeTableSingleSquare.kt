@@ -119,7 +119,7 @@ fun TimetableSingleSquare(
     val columnCount = (5 + 2 * animatedFactor).coerceIn(5f, 7f)
     // 平滑 padding 变化
     val everyPadding by animateDpAsState(
-        targetValue = if (showAll) 1.75.dp else 2.5.dp,
+        targetValue = if (showAll) 1.75.dp else CARD_NORMAL_DP,
     )
     val useBackground = !showLine
 

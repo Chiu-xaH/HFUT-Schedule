@@ -88,6 +88,7 @@ import com.sharednav.common.helper.NoneRoundShape
 import com.xah.common.logic.util.EMPTY_STRING
 import com.xah.common.logic.util.LogUtil
 import com.xah.common.logic.util.remove
+import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
@@ -273,7 +274,7 @@ fun CommunityTodayCourseItem(list : CommunityCourseDetail, timeNow : String) {
     val state = timeState.first
 
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
 //            isFullScreen = false
@@ -345,7 +346,7 @@ fun CommunityTomorrowCourseItem(list: CommunityCourseDetail) {
     //课程详情
     var showBottomSheet by remember { mutableStateOf(false) }
     if (showBottomSheet) {
-        HazeBottomSheet (
+        HazeBottomSheet(
             onDismissRequest = { showBottomSheet = false },
             showBottomSheet = showBottomSheet,
 //            isFullScreen = false
@@ -664,7 +665,7 @@ fun TodayUI(vm: NetWorkViewModel) {
         var showBottomSheet by  remember { mutableStateOf(false) }
 
         if (showBottomSheet ) {
-            HazeBottomSheet (
+            HazeBottomSheet(
                 onDismissRequest = { showBottomSheet = false },
                 showBottomSheet = showBottomSheet,
             ) {
@@ -675,8 +676,7 @@ fun TodayUI(vm: NetWorkViewModel) {
                 ){
                     HazeBottomSheetTopBar("聚焦通知", isPaddingStatusBar = false)
                     TodayInfo(data!!)
-                    Spacer(modifier = Modifier.height(20.dp))
-
+                    NavigationBarPaddingSpacer()
                 }
             }
         }
