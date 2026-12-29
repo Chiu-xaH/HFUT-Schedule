@@ -60,6 +60,7 @@ import com.hfut.schedule.ui.component.media.SimpleVideo
 import com.hfut.schedule.ui.component.media.checkOrDownloadVideo
 import com.hfut.schedule.ui.component.status.CustomSwitch
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
+import com.hfut.schedule.ui.nav.destination.ControlCenterDestination
 import com.hfut.schedule.ui.nav.destination.SettingsBackupDestination
 import com.hfut.schedule.ui.nav.destination.SettingsCalendarDestination
 import com.hfut.schedule.ui.nav.destination.SettingsDeepLinkDestination
@@ -68,6 +69,7 @@ import com.hfut.schedule.ui.nav.destination.SettingsFocusWidgetDestination
 import com.hfut.schedule.ui.nav.destination.SettingsLabDestination
 import com.hfut.schedule.ui.nav.destination.SettingsOcrDestination
 import com.hfut.schedule.ui.nav.destination.SettingsShortcutEditDestination
+import com.hfut.schedule.ui.nav.effect.ControlCenterTransitionEffect
 import com.hfut.schedule.ui.screen.home.calendar.multi.CourseType
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.getDefaultStartTerm
 import com.sharednav.common.helper.NoneRoundShape
@@ -78,6 +80,7 @@ import com.xah.common.ui.style.APP_HORIZONTAL_DP
 import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.common.ui.style.padding.InnerPaddingHeight
 import com.xah.container.component.base.SharedContainer
+import com.xah.navigation.model.action.LaunchMode
 import com.xah.navigation.util.LocalNavController
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
@@ -151,6 +154,21 @@ fun ConfigurationSettingsScreen(innerPaddings: PaddingValues, ) {
                         if(AppVersion.CAN_PREDICTIVE) {
                             scope.launch { DataStoreManager.savePredict(!enablePredictive) }
                         }
+                    }
+                )
+                PaddingHorizontalDivider()
+                TransplantListItem(
+                    headlineContent = { Text(text = "启动台") },
+                    supportingContent = {
+                        Text("从左上角返回图标(如无图标则从左上角标题)下滑，唤出启动台")
+                    },
+                    leadingContent = { Icon(painterResource(R.drawable.flash_on), contentDescription = "Localized description",) },
+                    modifier = Modifier.clickable {
+                        navTopController.push(
+                            ControlCenterDestination,
+                            LaunchMode.Push(keepPreviousAlive = true),
+                            ControlCenterTransitionEffect()
+                        )
                     }
                 )
             }

@@ -59,10 +59,10 @@ fun Modifier.drawCurrentTimeLine(
     todayColumnIndex: Int? = null,
     columnWidthPx: Float = 0f,
 ): Modifier {
-    val enableShowCalendarTimeLine by DataStoreManager.enableShowCalendarTimeLine.collectAsState(initial = true)
-    if(!enableShowCalendarTimeLine) {
-        return this
-    }
+//    val enableShowCalendarTimeLine by DataStoreManager.enableShowCalendarTimeLine.collectAsState(initial = true)
+//    if(!enableShowCalendarTimeLine) {
+//        return this
+//    }
 
     // 非本周不画线
     if (todayColumnIndex == null) {

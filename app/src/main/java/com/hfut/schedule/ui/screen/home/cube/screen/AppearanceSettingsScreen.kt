@@ -281,10 +281,10 @@ fun SharedAppearanceSettingsScreen(
         val customColorStyle by DataStoreManager.customColorStyle.collectAsState(initial = ColorStyle.DEFAULT.code)
 //        val showBottomBarLabel by DataStoreManager.showBottomBarLabel.collectAsState(initial = true)
         val enableLiquidGlass by DataStoreManager.enableLiquidGlass.collectAsState(initial = AppVersion.CAN_SHADER)
-        val enableCameraDynamicRecord by DataStoreManager.enableCameraDynamicRecord.collectAsState(initial = false)
+//        val enableCameraDynamicRecord by DataStoreManager.enableCameraDynamicRecord.collectAsState(initial = false)
         val useDoubleExtension by DataStoreManager.useDoubleExtension.collectAsState(initial = false)
         val enableContainerTilt by DataStoreManager.enableContainerTilt.collectAsState(initial = SharedNavTilt.ROTATION.code)
-        val enableQuadraticCornerLerp by DataStoreManager.enableQuadraticCornerLerp.collectAsState(initial = false)
+//        val enableQuadraticCornerLerp by DataStoreManager.enableQuadraticCornerLerp.collectAsState(initial = false)
 //        val enableContainerShare by DataStoreManager.enableContainerShare.collectAsState(initial = true)
         val enableNavSplashScreen by DataStoreManager.enableNavSplashScreen.collectAsState(initial = false)
         val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
@@ -682,6 +682,7 @@ fun SharedAppearanceSettingsScreen(
                         }
                     }
                 )
+                /*
                 PaddingHorizontalDivider()
                 TransplantListItem(
                     headlineContent = {
@@ -706,6 +707,7 @@ fun SharedAppearanceSettingsScreen(
                         }
                     }
                 )
+                 */
             }
         }
         DividerTextExpandedWith(stringResource(R.string.appearance_settings_dynamic_effect_half_title),contentColor=contentColor) {
@@ -788,29 +790,13 @@ fun SharedAppearanceSettingsScreen(
                             }
                         })
                     },
+                    modifier = Modifier.clickable {
+                        scope.launch {
+                            DataStoreManager.saveNavSplashScreen(!enableNavSplashScreen)
+                        }
+                    },
                     leadingContent = { Icon(painterResource(R.drawable.resize), contentDescription = "Localized description") },
                 )
-                if(AppVersion.isDev) {
-                    PaddingHorizontalDivider()
-                    TransplantListItem(
-                        headlineContent = { Text(text = "模糊特效采样率 ${navController.blurSamplingRate}") },
-                        leadingContent = {
-                            Icon(
-                                painterResource(R.drawable.deblur),
-                                contentDescription = "Localized description"
-                            )
-                        },
-                    )
-                    CustomSlider(
-                        value = navController.blurSamplingRate,
-                        onValueChange = {
-                            navController.blurSamplingRate = it
-                        },
-                        modifier = Modifier.padding(bottom = APP_HORIZONTAL_DP),
-                        valueRange = 0f..1f,
-                        processText = navController.blurSamplingRate.toString()
-                    )
-                }
                 if(transition != EffectLevel.NONE.levelNum) {
                     /*
                     PaddingHorizontalDivider()
@@ -859,6 +845,7 @@ fun SharedAppearanceSettingsScreen(
                                 DataStoreManager.saveContainerTilt(it)
                             }
                         }
+                        /*
                         PaddingHorizontalDivider()
                         TransplantListItem(
                             headlineContent = { Text(text = "二次形变") },
@@ -874,6 +861,7 @@ fun SharedAppearanceSettingsScreen(
                             },
                             leadingContent = { Icon(painterResource(R.drawable.shapes), contentDescription = "Localized description") },
                         )
+                         */
                         PaddingHorizontalDivider()
                         TransplantListItem(
                             headlineContent = { Text(text = stringResource(R.string.appearance_settings_transition_extension_title)) },
@@ -1105,7 +1093,7 @@ private fun ExtensionSample() {
 fun CalendarUISettings(
     isTiny : Boolean  = false
 ) {
-    val enableShowCalendarTimeLine by DataStoreManager.enableShowCalendarTimeLine.collectAsState(initial = true)
+//    val enableShowCalendarTimeLine by DataStoreManager.enableShowCalendarTimeLine.collectAsState(initial = true)
     val calendarSquareHeightNew by DataStoreManager.calendarSquareHeight.collectAsState(initial = MyApplication.CALENDAR_SQUARE_HEIGHT)
     val calendarSquareTextSize by DataStoreManager.calendarSquareTextSize.collectAsState(initial = 1f)
     val calendarSquareTextPadding by DataStoreManager.calendarSquareTextPadding.collectAsState(initial = MyApplication.CALENDAR_SQUARE_TEXT_PADDING)
@@ -1485,6 +1473,7 @@ fun CalendarUISettings(
             valueRange = 1f..2f,
             processText = calendarSquareTextPadding.roundOffString(2)
         )
+        /*
         if(!isTiny) {
             PaddingHorizontalDivider()
             TransplantListItem(
@@ -1510,6 +1499,7 @@ fun CalendarUISettings(
                 },
             )
         }
+         */
     }
 }
 

@@ -48,7 +48,8 @@ fun ScanQrCode(
     modifier: Modifier = Modifier,
     onResult : (com.google.zxing.Result) -> Unit,
 ) {
-    val enableCameraDynamicRecord by DataStoreManager.enableCameraDynamicRecord.collectAsState(initial = null)
+//    val enableCameraDynamicRecord by DataStoreManager.enableCameraDynamicRecord.collectAsState(initial = null)
+    val enableCameraDynamicRecord = remember { false }
 
     when(enableCameraDynamicRecord) {
         true -> ScanQrCodeView2(modifier,onResult)

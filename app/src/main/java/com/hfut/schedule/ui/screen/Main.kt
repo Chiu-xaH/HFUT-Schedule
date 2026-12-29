@@ -110,7 +110,6 @@ fun MainHost(
     val currentContainerFilledModeIndex by DataStoreManager.containerFilledStrategy.collectAsState(initial = SharedContainerFilledStrategy.DEFAULT.code)
     val defaultTransitionEffectIndex by DataStoreManager.defaultTransitionEffect.collectAsState(initial = SharedNavEffect.DEFAULT.code)
     val sharedNavSpeedRadio by DataStoreManager.sharedNavSpeedRadio.collectAsState(initial = 1f)
-    val enableQuadraticCornerLerp by DataStoreManager.enableQuadraticCornerLerp.collectAsState(initial = false)
 
     // 动态ShortCut添加（长按图标菜单）
     LaunchedEffect(shortcutSort) {
@@ -185,10 +184,6 @@ fun MainHost(
 
             LaunchedEffect(useDoubleExtension) {
                 registry.extensionDouble = useDoubleExtension
-            }
-
-            LaunchedEffect(enableQuadraticCornerLerp) {
-                registry.enforceQuadraticCornerLerp = enableQuadraticCornerLerp
             }
 
             LaunchedEffect(enableLiquidGlass) {

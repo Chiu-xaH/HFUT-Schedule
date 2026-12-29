@@ -73,6 +73,7 @@ fun VersionInfo() {
         UpdateItems("优化 打开外观设置、添加日程页面时的动画掉帧", type = UpdateType.PERFORMANCE)
         UpdateItems("优化 通知公告存在部分重复项目的问题")//
         UpdateItems("优化 部分界面的显示")//
+        UpdateItems("优化 精简若干冗余选项开关", type = UpdateType.DEGREE)
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
 //        UpdateItems("新增 语言切换功能","位于 选项-偏好与配置-语言，支持中英文",to = To.Screen(SettingsConfigurationDestination))
 //        UpdateItems("新增 允许在课程表显示日历账户的日程")
