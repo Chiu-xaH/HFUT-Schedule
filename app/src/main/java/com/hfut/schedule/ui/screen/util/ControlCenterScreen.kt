@@ -1,12 +1,11 @@
 package com.hfut.schedule.ui.screen.util
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -235,15 +235,63 @@ fun ControlCenterScreen() {
             }
         },
     ) { innerPadding ->
+        // 滑动阈值
+        val threshold = remember { 0f }
         Box(modifier = Modifier.fillMaxSize()) {
             Box(
                 Modifier
                     .matchParentSize()
+                    /*
                     .clickable(
                         indication = null,
                         interactionSource = remember { MutableInteractionSource() }
                     ) {
                         navController.pop()
+                    }
+                     */
+                    .pointerInput(Unit) {
+                        var accumulated = 0f
+                        var started = false
+                        var endedUp = false
+
+                        fun reset() {
+                            accumulated = 0f
+                            started = false
+                        }
+
+                        detectVerticalDragGestures(
+                            onDragStart = { reset() },
+                            onDragEnd = {
+                                if (started) {
+                                    if (endedUp) {
+                                        navController.confirmPredictivePop(null)
+                                    } else {
+                                        navController.cancelPredictivePop(null)
+                                    }
+                                }
+                                reset()
+                            },
+                            onDragCancel = {
+                                navController.cancelPredictivePop(null)
+                                reset()
+                            }
+                        ) { _, dragAmount ->
+                            if (dragAmount < 0f) {
+                                endedUp = true
+                                accumulated += -dragAmount
+                                if (!started && accumulated >= threshold) {
+                                    started = true
+                                    navController.startPredictivePopOnly(false)
+                                }
+                            } else if (dragAmount > 0f) {
+                                endedUp = false
+                                accumulated = (accumulated - dragAmount).coerceAtLeast(0f)
+                            }
+                            if (started) {
+                                val progress = FastOutSlowInEasing.transform((accumulated / 1000).coerceIn(0f, 1f))
+                                navController.updatePredictivePop(progress,Offset.Zero,null)
+                            }
+                        }
                     }
             )
             Box(

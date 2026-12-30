@@ -32,8 +32,9 @@ import com.bumptech.glide.integration.compose.GlideImage
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.hfut.schedule.ui.component.button.TopBarNavigationIcon
+import com.hfut.schedule.ui.component.button.openControlCenterByDrag
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
-import com.hfut.schedule.ui.nav.effect.ControlCenterTransitionEffect
+import com.hfut.schedule.ui.nav.effect.rememberControlCenterTransitionEffect
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.rememberHazeBlur
 import com.hfut.schedule.ui.style.special.topBarBlur
@@ -116,6 +117,7 @@ object TestDestination : NavDestination() {
                             result
                         }
                     }
+                    val effect = rememberControlCenterTransitionEffect(surfaceColor)
                     TransparentSystemBars(color?.let { it1 -> Color(it1) })
                     GlideImage(
                         model = file,
@@ -126,39 +128,7 @@ object TestDestination : NavDestination() {
                             .clickable {
                                 inFullScreen = !inFullScreen
                             }
-                            .pointerInput(Unit) {
-                                detectDragGestures(
-                                    onDrag = { _, dragAmount ->
-                                        val dx = dragAmount.x
-                                        val dy = dragAmount.y
-
-                                        // 下滑唤醒启动台 TODO 后期做跟手
-                                        if (dy > 0 && kotlin.math.abs(dy) > kotlin.math.abs(dx)) {
-                                            downDrag += dy
-
-                                            if (downDrag >= 300f) {
-                                                downDrag = 0f
-                                                inFullScreen = true
-                                                navController.push(
-                                                    destination = ControlCenterDestination,
-                                                    effect = ControlCenterTransitionEffect(compositeOverColor = surfaceColor),
-                                                    launchMode = LaunchMode.Push(keepPreviousAlive = true)
-                                                )
-                                            }
-                                        }
-                                        // 向右
-                                        else if (dx > 0 && kotlin.math.abs(dx) > kotlin.math.abs(dy)) {
-                                            downDrag = 0f
-                                        }
-                                    },
-                                    onDragEnd = {
-                                        downDrag = 0f
-                                    },
-                                    onDragCancel = {
-                                        downDrag = 0f
-                                    }
-                                )
-                            }
+                            .openControlCenterByDrag(navController,effect)
                     )
                 }
                 Column(

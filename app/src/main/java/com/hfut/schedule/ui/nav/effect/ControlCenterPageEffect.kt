@@ -1,19 +1,20 @@
 package com.hfut.schedule.ui.nav.effect
 
 import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import com.hfut.schedule.logic.util.other.AppVersion
+import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
 import com.sharednav.common.helper.NoneRoundShape
-import com.xah.navigation.controller.NavigationController
 import com.xah.navigation.model.anim.EffectLevel
 import com.xah.navigation.model.anim.TransitionEffect
 import com.xah.navigation.model.anim.effect.BackgroundPageEffectState
@@ -29,17 +30,30 @@ private const val CONTROL_CENTER_TWEEN = 550
 
 data class ControlCenterTransitionEffect(
     val compositeOverColor : Color? = null,
-    override val pageEffect : PageEffects = ControlCenterEffects(compositeOverColor),
+    override val pageEffect : PageEffects = ControlCenterEffects(AppVersion.CAN_MOTION_BLUR, compositeOverColor),
     override val predictiveMinValue: Float = CONTROL_CENTER_SCALE,
     override val pushAnimation: AnimationSpec<Float> = tween(CONTROL_CENTER_TWEEN),
     override val popAnimation: AnimationSpec<Float> = tween(CONTROL_CENTER_TWEEN)
 ) : TransitionEffect
 
 @Composable
-fun rememberControlCenterEffects(): PageEffects = ControlCenterEffects(MaterialTheme.colorScheme.background)
+fun rememberControlCenterTransitionEffect(compositeOverColor : Color? = null): ControlCenterTransitionEffect {
+    val motionBlur by DataStoreManager.enableMotionBlur.collectAsState(initial = AppVersion.CAN_MOTION_BLUR)
+    val bg = MaterialTheme.colorScheme.background
+    val effect = remember(motionBlur,bg) {
+        ControlCenterEffects(motionBlur,bg)
+    }
+    return remember(effect) {
+        ControlCenterTransitionEffect(
+            compositeOverColor,
+            effect
+        )
+    }
+}
 
-fun ControlCenterEffects(
-    compositeOverColor : Color? = null
+private fun ControlCenterEffects(
+    enableBlur : Boolean,
+    compositeOverColor : Color? = null,
 ) : PageEffects {
     val fgScale = 0.9f
     val blur = 42.5.dp
@@ -91,7 +105,7 @@ fun ControlCenterEffects(
     ) {
         override fun background(progress: Float, level: EffectLevel): PageEffectFrame {
             return when {
-                AppVersion.CAN_MOTION_BLUR -> backgroundEffect.lerp(progress)
+                enableBlur -> backgroundEffect.lerp(progress)
                 else -> {
                     // 蒙层完全盖住 带缩放
                     backgroundEffect
@@ -107,7 +121,7 @@ fun ControlCenterEffects(
         }
         override fun foreground(progress: Float, level: EffectLevel): PageEffectFrame {
             return when {
-                AppVersion.CAN_MOTION_BLUR -> foregroundEffect.lerp(progress)
+                enableBlur -> foregroundEffect.lerp(progress)
                 else -> {
                     // 蒙层完全盖住 带缩放
                     foregroundEffect
@@ -118,4 +132,3 @@ fun ControlCenterEffects(
         }
     }
 }
-

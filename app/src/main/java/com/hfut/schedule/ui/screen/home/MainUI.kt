@@ -131,6 +131,7 @@ import com.hfut.schedule.ui.component.button.bottomBarPaddingForFab
 import com.hfut.schedule.ui.component.button.bottomBarV2Mask
 import com.hfut.schedule.ui.component.button.calendarSquareBackDrop
 import com.hfut.schedule.ui.component.button.containerBackDrop
+import com.hfut.schedule.ui.component.button.openControlCenterByDrag
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.container.CustomCard
 import com.hfut.schedule.ui.component.container.TransplantListItem
@@ -157,7 +158,7 @@ import com.hfut.schedule.ui.nav.destination.NotificationBoxDestination
 import com.hfut.schedule.ui.nav.destination.SettingsSearchDestination
 import com.hfut.schedule.ui.nav.destination.TermCoursesDestination
 import com.hfut.schedule.ui.nav.destination.WorkAndRestDestination
-import com.hfut.schedule.ui.nav.effect.ControlCenterTransitionEffect
+import com.hfut.schedule.ui.nav.effect.rememberControlCenterTransitionEffect
 import com.hfut.schedule.ui.nav.window.AppEnvWarningWindow
 import com.hfut.schedule.ui.screen.home.calendar.common.ScheduleTopDate
 import com.hfut.schedule.ui.screen.home.calendar.common.numToChinese
@@ -379,7 +380,6 @@ fun MainScreen(
     val count by produceState(initialValue = 0) {
         value = calculatedReadNotificationCount()
     }
-    var drag by remember { mutableFloatStateOf(0f) }
     val surfaceColor = MaterialTheme.colorScheme.surface
 
 //    LaunchedEffect(inCustomBackgroundCalendar) {
@@ -387,30 +387,7 @@ fun MainScreen(
 //            GlobalUiStateHolder.backgroundColor = Color.Black
 //        }
 //    }
-
-    fun Modifier.controlCenterDrag() : Modifier = this.pointerInput(Unit) {
-        detectVerticalDragGestures(
-            onVerticalDrag = { _, dragAmount ->
-                if (dragAmount > 0) {
-                    drag += dragAmount
-                    if (drag >= 300f) {
-                        drag = 0f
-                        navHostTopController.push(
-                            destination = ControlCenterDestination,
-                            effect = ControlCenterTransitionEffect(compositeOverColor = surfaceColor),
-                            launchMode = LaunchMode.Push(keepPreviousAlive = true)
-                        )
-                    }
-                }
-            },
-            onDragEnd = {
-                drag = 0f
-            },
-            onDragCancel = {
-                drag = 0f
-            }
-        )
-    }
+    val effect = rememberControlCenterTransitionEffect(surfaceColor)
 
     val enableNewBottomBar by DataStoreManager.enableNewBottomBar.collectAsState(initial = false)
     val currentColorModeIndex by DataStoreManager.colorModeForCalendar.collectAsState(initial = ColorMode.AUTO.code)
@@ -491,7 +468,7 @@ fun MainScreen(
                             title = {
                                 ScrollText(
                                     topBarText(targetPage,context),
-                                    modifier = Modifier.controlCenterDrag(),
+                                    modifier = Modifier.openControlCenterByDrag(navHostTopController,effect),
                                     style = topBarTitleStyle()
                                 )
                             },
@@ -673,7 +650,7 @@ fun MainScreen(
                                                     vertical = CARD_NORMAL_DP * 2,
                                                     horizontal = CARD_NORMAL_DP * 3
                                                 )
-                                                .controlCenterDrag(),
+                                                .openControlCenterByDrag(navHostTopController,effect),
                                             fontSize = 20.5.sp
                                         )
                                     }
@@ -805,7 +782,7 @@ fun MainScreen(
                                 title = {
                                     ScrollText(
                                         topBarText(CALENDAR,context),
-                                        modifier = Modifier.controlCenterDrag(),
+                                        modifier = Modifier.openControlCenterByDrag(navHostTopController,effect),
                                         style = topBarTitleStyle()
                                     )
                                 },

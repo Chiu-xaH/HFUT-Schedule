@@ -2,9 +2,11 @@ package com.hfut.schedule.ui.component.button
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +37,7 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
@@ -42,6 +45,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.navigation.NavController
 import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.other.AppVersion
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
@@ -51,9 +55,10 @@ import com.hfut.schedule.ui.component.text.DIVIDER_TEXT_VERTICAL_PADDING
 import com.hfut.schedule.ui.nav.destination.ControlCenterDestination
 import com.hfut.schedule.ui.nav.destination.base.NavDestination
 import com.hfut.schedule.ui.nav.effect.ControlCenterTransitionEffect
-import com.hfut.schedule.ui.util.ICON_DEFAULT_SIZE
+import com.hfut.schedule.ui.nav.effect.rememberControlCenterTransitionEffect
 import com.kyant.backdrop.Backdrop
 import com.xah.common.ui.style.APP_HORIZONTAL_DP
+import com.xah.navigation.controller.NavigationController
 import com.xah.navigation.model.action.LaunchMode
 import com.xah.navigation.util.LocalNavController
 import dev.chrisbanes.haze.HazeState
@@ -163,59 +168,14 @@ fun TopBarNavigationIcon(
             }
         }
     }
-    var downDrag by remember { mutableFloatStateOf(0f) }
-    var rightDrag by remember { mutableFloatStateOf(0f) }
+
+    val effect = rememberControlCenterTransitionEffect(surfaceColor)
 
     Box(
         modifier = Modifier
             .padding(horizontal = CARD_NORMAL_DP/2)
             .clip(CircleShape)
-            .pointerInput(Unit) {
-                detectDragGestures(
-                    onDrag = { _, dragAmount ->
-                        val dx = dragAmount.x
-                        val dy = dragAmount.y
-
-                        // 下滑唤醒启动台 TODO 后期做跟手
-                        if (dy > 0 && kotlin.math.abs(dy) > kotlin.math.abs(dx)) {
-                            downDrag += dy
-                            rightDrag = 0f
-
-                            if (downDrag >= 300f) {
-                                downDrag = 0f
-                                navController.push(
-                                    destination = ControlCenterDestination,
-                                    effect = ControlCenterTransitionEffect(compositeOverColor = surfaceColor),
-                                    launchMode = LaunchMode.Push(keepPreviousAlive = true)
-                                )
-                            }
-                        }
-                        // 向右
-                        else if (dx > 0 && kotlin.math.abs(dx) > kotlin.math.abs(dy)) {
-                            rightDrag += dx
-                            downDrag = 0f
-
-                            if (rightDrag >= 300f) {
-                                rightDrag = 0f
-                                // 右滑返回 TODO 后期做跟手
-//                                if(canPop) {
-//                                    navController.pop()
-//                                } else {
-//                                    activity?.finish()
-//                                }
-                            }
-                        }
-                    },
-                    onDragEnd = {
-                        downDrag = 0f
-                        rightDrag = 0f
-                    },
-                    onDragCancel = {
-                        downDrag = 0f
-                        rightDrag = 0f
-                    }
-                )
-            }
+            .openControlCenterByDrag(navController,effect)
             .combinedClickable(
                 enabled = true,
                 onClick = {
@@ -341,3 +301,56 @@ fun TopBarNavigationIconForControlCenter(
     }
 }
 
+fun Modifier.openControlCenterByDrag(
+    navController : NavigationController,
+    effect : ControlCenterTransitionEffect,
+    threshold : Float = 0f,
+) = this.pointerInput(effect,threshold,navController) {
+    var accumulated = 0f
+    var started = false
+    var endedUp = false
+
+    fun reset() {
+        accumulated = 0f
+        started = false
+    }
+
+    detectVerticalDragGestures(
+        onDragStart = { reset() },
+        onDragEnd = {
+            if (started) {
+                if (endedUp) {
+                    navController.confirmPredictivePush(null)
+                } else {
+                    navController.cancelPredictivePush(null)
+                }
+            }
+            reset()
+        },
+        onDragCancel = {
+            navController.cancelPredictivePush(null)
+            reset()
+        }
+    ) { _, dragAmount ->
+        if (dragAmount > 0f) {
+            endedUp = true
+            accumulated += dragAmount
+            if (!started && accumulated >= threshold) {
+                started = true
+                navController.startPredictivePushOnly(
+                    destination = ControlCenterDestination,
+                    effect = effect,
+                    launchMode = LaunchMode.Push(keepPreviousAlive = true),
+                    enableMinValue = false
+                )
+            }
+        } else if (dragAmount < 0f) {
+            endedUp = false
+            accumulated = (accumulated + dragAmount).coerceAtLeast(0f)
+        }
+        if (started) {
+            val progress = FastOutSlowInEasing.transform((accumulated / 1000).coerceIn(0f, 1f))
+            navController.updatePredictivePush(progress,Offset.Zero,null)
+        }
+    }
+}

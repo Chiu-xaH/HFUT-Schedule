@@ -18,7 +18,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -69,7 +68,7 @@ import com.hfut.schedule.ui.nav.destination.SettingsFocusWidgetDestination
 import com.hfut.schedule.ui.nav.destination.SettingsLabDestination
 import com.hfut.schedule.ui.nav.destination.SettingsOcrDestination
 import com.hfut.schedule.ui.nav.destination.SettingsShortcutEditDestination
-import com.hfut.schedule.ui.nav.effect.ControlCenterTransitionEffect
+import com.hfut.schedule.ui.nav.effect.rememberControlCenterTransitionEffect
 import com.hfut.schedule.ui.screen.home.calendar.multi.CourseType
 import com.hfut.schedule.ui.screen.home.search.function.jxglstu.totalCourse.getDefaultStartTerm
 import com.sharednav.common.helper.NoneRoundShape
@@ -115,6 +114,7 @@ fun ConfigurationSettingsScreen(innerPaddings: PaddingValues, ) {
 
 
         val navController = LocalNavController.current
+        val effect = rememberControlCenterTransitionEffect()
         val video by produceState<String?>(initialValue = null) {
             scope.launch {
                 navController.awaitTransition()
@@ -167,7 +167,7 @@ fun ConfigurationSettingsScreen(innerPaddings: PaddingValues, ) {
                         navTopController.push(
                             ControlCenterDestination,
                             LaunchMode.Push(keepPreviousAlive = true),
-                            ControlCenterTransitionEffect()
+                            effect
                         )
                     }
                 )
