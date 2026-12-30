@@ -69,6 +69,7 @@ fun TimeTable(
     squareModifier : Modifier = Modifier,
     scaleFactor : Float = 1f,
     shaderState : Backdrop? = null,
+    enableLongTapDrag : Boolean = true,
     onTapBlankRegion : ((TimeTableBlankTap) -> Unit)? = null,
     onLongTapBlankRegion : ((TimeTableBlankTap) -> Unit)? = null,
     onDoubleTapBlankRegion : ((TimeTableBlankTap) -> Unit)? = null,
@@ -144,6 +145,7 @@ fun TimeTable(
                 TimetableCommonSquare(
                     items = list,
                     modifier = modifier,
+                    enableLongTapDrag = enableLongTapDrag,
                     showAll = showAll,
                     showLine = !hasBackground,
                     innerPadding = innerPadding,
@@ -389,6 +391,7 @@ fun TimeTable(
                 TimetableSingleSquare(
                     items = list,
                     modifier = modifier,
+                    enableLongTapDrag = enableLongTapDrag,
                     showAll = showAll,
                     showLine = !hasBackground,
                     innerPadding = innerPadding,

@@ -96,6 +96,7 @@ fun TimetableSingleSquare(
     modifier: Modifier = Modifier,
     innerPadding : PaddingValues,
     scrollState : ScrollState,
+    enableLongTapDrag : Boolean = true,
     startTime: Float = parseTimeToFloat(DEFAULT_START_TIME),
     endTime : Float = parseTimeToFloat(DEFAULT_END_TIME),
     hourHeight: Dp = MyApplication.CALENDAR_SQUARE_HEIGHT.dp,
@@ -187,53 +188,69 @@ fun TimetableSingleSquare(
                                     onTapBlankRegion?.invoke(
                                         blankTapFactory.create(offset)
                                     )
+                                },
+                                onLongPress = if(enableLongTapDrag) {
+                                    null
+                                } else {
+                                    { offset ->
+                                        onLongTapBlankRegion?.invoke(
+                                            blankTapFactory.create(offset)
+                                        )
+                                    }
                                 }
                             )
                         }
                         // 长按并拖拽
-                        .pointerInput(Unit) {
-                            val granularityHours = 0.25f
-                            val flingThresholdPxPerSecond = 1000.dp.toPx()
-                            awaitEachGesture {
-                                val down = awaitFirstDown(requireUnconsumed = false)
-                                val longPress = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
-                                var current = longPress.position
-                                var released = false
-                                val velocityTracker = VelocityTracker()
-                                velocityTracker.addPosition(longPress.uptimeMillis, longPress.position)
+                        .let {
+                            if(enableLongTapDrag) {
+                                it
+                                    .pointerInput(Unit) {
+                                        val granularityHours = 0.25f
+                                        val flingThresholdPxPerSecond = 1000.dp.toPx()
+                                        awaitEachGesture {
+                                            val down = awaitFirstDown(requireUnconsumed = false)
+                                            val longPress = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
+                                            var current = longPress.position
+                                            var released = false
+                                            val velocityTracker = VelocityTracker()
+                                            velocityTracker.addPosition(longPress.uptimeMillis, longPress.position)
 
-                                fun updateBubble(position: Offset) {
-                                    dragOffset = position
-                                    dragTime = blankTapFactory.create(position,granularityHours).time
-                                }
+                                            fun updateBubble(position: Offset) {
+                                                dragOffset = position
+                                                dragTime = blankTapFactory.create(position,granularityHours).time
+                                            }
 
-                                updateBubble(current)
+                                            updateBubble(current)
 
-                                while (true) {
-                                    val event = awaitPointerEvent()
-                                    val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                    velocityTracker.addPosition(change.uptimeMillis, change.position)
-                                    change.consume()
-                                    if (!change.pressed) {
-                                        released = true
-                                        break
+                                            while (true) {
+                                                val event = awaitPointerEvent()
+                                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                                velocityTracker.addPosition(change.uptimeMillis, change.position)
+                                                change.consume()
+                                                if (!change.pressed) {
+                                                    released = true
+                                                    break
+                                                }
+                                                if (change.position != current) {
+                                                    current = change.position
+                                                    updateBubble(current)
+                                                }
+                                            }
+                                            val velocity = velocityTracker.calculateVelocity()
+                                            val isFling = released && hypot(velocity.x, velocity.y) > flingThresholdPxPerSecond
+                                            if (released && !isFling) {
+                                                onLongTapBlankRegion?.invoke(
+                                                    blankTapFactory.create(current,granularityHours)
+                                                )
+                                            } else {
+                                                // 快速甩开，取消本次新建
+                                                dragOffset = null
+                                                dragTime = null
+                                            }
+                                        }
                                     }
-                                    if (change.position != current) {
-                                        current = change.position
-                                        updateBubble(current)
-                                    }
-                                }
-                                val velocity = velocityTracker.calculateVelocity()
-                                val isFling = released && hypot(velocity.x, velocity.y) > flingThresholdPxPerSecond
-                                if (released && !isFling) {
-                                    onLongTapBlankRegion?.invoke(
-                                        blankTapFactory.create(current,granularityHours)
-                                    )
-                                } else {
-                                    // 快速甩开，取消本次新建
-                                    dragOffset = null
-                                    dragTime = null
-                                }
+                            } else {
+                                it
                             }
                         }
                 )

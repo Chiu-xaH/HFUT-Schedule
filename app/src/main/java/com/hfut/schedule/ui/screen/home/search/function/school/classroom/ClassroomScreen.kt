@@ -1106,7 +1106,8 @@ fun ClassroomLessonsScreen(
                         onLongTapBlankRegion = {
                             floatingController.push(TimeTablePreviewWindow(items,currentWeek.toInt()))
                         },
-                        onSquareClick = null
+                        onSquareClick = null,
+                        enableLongTapDrag = false
                     )
 
                     DraggableWeekButton(
