@@ -72,6 +72,7 @@ fun VersionInfo() {
         UpdateItems("修复 点击聚焦页面的天气预警后崩溃的Bug")//
         UpdateItems("修复 教室课程表长按空闲区域时异常唤出拖拽块的Bug")//
         UpdateItems("修复 聚焦页面右下角添加日程按钮位置异常偏高的Bug")//
+        UpdateItems("修复 用户刷新登陆成功后，返回时再次回到登陆页面的Bug")//
         UpdateItems("优化 转场动画特效等级Level3时的性能" ,type = UpdateType.PERFORMANCE)//
 //        UpdateItems("优化 打开外观设置、添加日程页面时的动画掉帧", type = UpdateType.PERFORMANCE)
         UpdateItems("优化 精简若干冗余选项开关", type = UpdateType.DEGREE)//
