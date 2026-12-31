@@ -75,11 +75,11 @@ fun VersionInfo() {
         UpdateItems("修复 用户刷新登陆成功后，返回时再次回到登陆页面的Bug")//
         UpdateItems("修复 Android 11及以下在系统与App的深色模式开关状态相反时，打开新的Activity出现开屏闪烁的Bug")//
         UpdateItems("优化 转场动画特效等级Level3时的性能" ,type = UpdateType.PERFORMANCE)//
-//        UpdateItems("优化 打开外观设置、添加日程页面时的动画掉帧", type = UpdateType.PERFORMANCE)
         UpdateItems("优化 精简若干冗余选项开关", type = UpdateType.DEGREE)//
         UpdateItems("优化 通知公告存在部分重复项目的问题")//
         UpdateItems("优化 拉取最新节假日安排的机制")//
         UpdateItems("优化 全局统一对系统导航栏的避让")//
+//        UpdateItems("优化 打开外观设置、添加日程页面时的动画掉帧", type = UpdateType.PERFORMANCE)
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
 //        UpdateItems("新增 语言切换功能","位于 选项-偏好与配置-语言，支持中英文",to = To.Screen(SettingsConfigurationDestination))
 //        UpdateItems("新增 允许在课程表显示日历账户的日程")
