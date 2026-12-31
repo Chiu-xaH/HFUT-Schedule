@@ -44,6 +44,9 @@ fun AppTheme(
 
     // View体系跟随App深浅色
     LaunchedEffect(currentColorModeIndex) {
+        if(currentColorModeIndex == null) {
+            return@LaunchedEffect
+        }
         setNightMode(
             context,
             when(currentColorModeIndex) {

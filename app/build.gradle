@@ -99,6 +99,8 @@ android {
             // 关闭以防止F-Droid构建时与本包不同
             vcsInfo.include false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // 默认用debug签
+            signingConfig signingConfigs.debug
         }
     }
 
