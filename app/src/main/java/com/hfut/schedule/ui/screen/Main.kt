@@ -110,6 +110,7 @@ fun MainHost(
     val currentContainerFilledModeIndex by DataStoreManager.containerFilledStrategy.collectAsState(initial = SharedContainerFilledStrategy.DEFAULT.code)
     val defaultTransitionEffectIndex by DataStoreManager.defaultTransitionEffect.collectAsState(initial = SharedNavEffect.DEFAULT.code)
     val sharedNavSpeedRadio by DataStoreManager.sharedNavSpeedRadio.collectAsState(initial = 1f)
+    val enableDegreeScale by DataStoreManager.enableDegreeScale.collectAsState(initial = true)
 
     // 动态ShortCut添加（长按图标菜单）
     LaunchedEffect(shortcutSort) {
@@ -137,7 +138,7 @@ fun MainHost(
         if(transitionEntry == null) {
             return@LaunchedEffect
         }
-        if(GlobalUiStateHolder.ab) {
+        if(!enableDegreeScale) {
             AnimationSpecManager.scaleMirrorLowerStrategy = ScaleMirrorLowerStrategy.LAYERS
             return@LaunchedEffect
         }

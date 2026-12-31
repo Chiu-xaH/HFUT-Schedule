@@ -3,7 +3,6 @@ package com.hfut.schedule.ui.screen.home.cube.screen
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
-import android.os.Build
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -30,7 +29,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -40,7 +38,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Colors
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -51,7 +48,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -123,7 +119,6 @@ import com.hfut.schedule.ui.model.choice.SharedNavTilt
 import com.hfut.schedule.ui.nav.destination.SettingsScreenCornerDestination
 import com.hfut.schedule.ui.nav.effect.CONTROL_CENTER_ALPHA
 import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
-import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.shader.scaleMirror
 import com.hfut.schedule.ui.style.special.backDropSource
 import com.hfut.schedule.ui.style.special.enableEffect
@@ -150,13 +145,11 @@ import com.xah.common.ui.style.align.ColumnVertical
 import com.xah.common.ui.style.align.RowHorizontal
 import com.xah.common.ui.style.mask
 import com.xah.common.ui.style.padding.InnerPaddingHeight
-import com.xah.container.component.base.SharedContainer
 import com.xah.container.component.base.sharedContainer
 import com.xah.container.util.shader.pixelExtension
 import com.xah.navigation.controller.NavigationController
 import com.xah.navigation.model.anim.EffectLevel
 import com.xah.navigation.util.LocalNavController
-import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -797,6 +790,60 @@ fun SharedAppearanceSettingsScreen(
                     },
                     leadingContent = { Icon(painterResource(R.drawable.resize), contentDescription = "Localized description") },
                 )
+                if(transition >= EffectLevel.MEDIUM.levelNum && !enableLiquidGlass) {
+                    val enableDegreeScale by DataStoreManager.enableDegreeScale.collectAsState(initial = true)
+                    // 缩放
+                    PaddingHorizontalDivider()
+                    TransplantListItem(
+                        headlineContent = { Text(text = "缩放效果降级") },
+                        supportingContent = {
+                            Text("降级为纯缩放，而不是兼容性的镜面缩放效果，可提高流畅度，观感会下降")
+                        },
+                        trailingContent = {
+                            CustomSwitch(checked = enableDegreeScale, onCheckedChange = {
+                                scope.launch {
+                                    DataStoreManager.saveDegreeScale(!enableDegreeScale)
+                                }
+                            })
+                        },
+                        modifier = Modifier.clickable {
+                            scope.launch {
+                                DataStoreManager.saveDegreeScale(!enableDegreeScale)
+                            }
+                        },
+                        leadingContent = {
+                            ShaderIcon(!enableDegreeScale)
+                        },
+                    )
+                }
+                /*
+                if(transition == EffectLevel.HIGH.levelNum) {
+                    val enableDegreeBlur by DataStoreManager.enableDegreeBlur.collectAsState(initial = true)
+                    // 模糊
+                    PaddingHorizontalDivider()
+                    TransplantListItem(
+                        headlineContent = { Text(text = "效果降级") },
+                        supportingContent = {
+                            Text("将背景模糊效果降低采样分辨率，可提高流畅度，观感会下降")
+                        },
+                        trailingContent = {
+                            CustomSwitch(checked = false, onCheckedChange = {
+                                scope.launch {
+                                    DataStoreManager.saveDegreeBlur(!enableDegreeBlur)
+                                }
+                            })
+                        },
+                        modifier = Modifier.clickable {
+                            scope.launch {
+                                DataStoreManager.saveDegreeBlur(!enableDegreeBlur)
+                            }
+                        },
+                        leadingContent = {
+                            MotionBlurIcon(enableDegreeBlur)
+                        },
+                    )
+                }
+                 */
                 if(transition != EffectLevel.NONE.levelNum) {
                     /*
                     PaddingHorizontalDivider()

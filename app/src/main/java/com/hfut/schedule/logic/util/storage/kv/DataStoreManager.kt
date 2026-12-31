@@ -213,6 +213,8 @@ object DataStoreManager : IDataStore {
     private val UNJOINED_GRADE_ITEMS = stringPreferencesKey("unjoined_grade_items")
     private val IGNORE_UNJOINED_GRADE_ITEMS = booleanPreferencesKey("ignore_unjoined_grade_items")
     private val ENABLE_ROOM_DATA_STORE = booleanPreferencesKey("enable_room_data_store")
+    private val DEGREE_BLUR = booleanPreferencesKey("degree_blur")
+    private val DEGREE_SCALE = booleanPreferencesKey("degree_scale")
 
     suspend fun saveAnimationType(value: Int) = saveValue(ANIMATION_TYPE,value)
     suspend fun savePureDark(value: Boolean) = saveValue(PURE_DARK,value)
@@ -279,6 +281,8 @@ object DataStoreManager : IDataStore {
     suspend fun saveLiveCourseReminder(value: Boolean) = saveValue(LIVE_COURSE_REMINDER, value)
     suspend fun saveLiveCourseReminderMinutes(value: Int) = saveValue(LIVE_COURSE_REMINDER_MINUTES, value)
     suspend fun saveLanguage(value: Language) = saveValue(LANGUAGE, value.code)
+    suspend fun saveDegreeBlur(value: Boolean) = saveValue(DEGREE_BLUR, value)
+    suspend fun saveDegreeScale(value: Boolean) = saveValue(DEGREE_SCALE, value)
     suspend fun saveHefeiElectric(bean : HefeiElectricStorage)  = withContext(Dispatchers.IO) {
         with(bean) {
             launch { saveHefeiRoomNumber(roomNumber) }
@@ -406,6 +410,8 @@ object DataStoreManager : IDataStore {
     val enableShowFocusGrade = getFlow(SHOW_FOCUS_GRADE,GradeAutoCheckMode.ONLY_VACATION.code)
     val enableMergeSquare = getFlow(MERGE_SQUARE,false)
     val enableUse = getFlow(CAN_USE, false)
+    val enableDegreeBlur = getFlow(DEGREE_BLUR, true)
+    val enableDegreeScale = getFlow(DEGREE_SCALE, true)
     val uniAppGradeCount = getFlow(UNI_APP_GRADE_COUNT, -1)
     val enableNewBottomBar = getFlow(NEW_BOTTOM_BAR, false)
 //    val enableNewBottomBarSafelyPadding = getFlow(NEW_BOTTOM_BAR_SAFELY_PADDING, false)

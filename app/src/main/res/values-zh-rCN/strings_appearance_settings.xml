@@ -67,6 +67,6 @@
     <string name="appearance_settings_transition_extension_description">动画过程中对内容的填充为上下或左右，关闭时只填充底部或右侧</string>
     <string name="appearance_settings_transition_screen_corner_description">动画过程中进行圆角插值的屏幕圆角值(Android 13+自动计算，无需手动校准)</string>
     <string name="appearance_settings_transition_screen_corner_title">屏幕圆角校准</string>
-    <string name="appearance_settings_transition_splash_description">在动画过程中使用虚假的遮罩代替渲染页面，可提高动画的流畅度</string>
+    <string name="appearance_settings_transition_splash_description">动画过程使用遮罩，完成后再渲染页面，可提高流畅度，观感会下降</string>
     <string name="appearance_settings_transition_splash_title">懒加载</string>
 </resources>
