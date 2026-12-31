@@ -349,37 +349,32 @@ fun FocusCard(
                 Special()
                 if(showWeather) {
                     val uiStateWarn by vm.weatherWarningData.state.collectAsState()
+                    val list = (uiStateWarn as? NetworkUiState.Success)?.data?.warning
                     AnimatedVisibility(
-                        visible = uiStateWarn is NetworkUiState.Success,
+                        visible = !list.isNullOrEmpty(),
                         exit = AppAnimationManager.fadeAnimation.exit,
                         enter = AppAnimationManager.fadeAnimation.enter
                     ) {
-                        val list = (uiStateWarn as NetworkUiState.Success).data.warning
-                        AnimatedVisibility(
-                            visible = list.isNotEmpty(),
-                            exit = AppAnimationManager.fadeAnimation.exit,
-                            enter = AppAnimationManager.fadeAnimation.enter
-                        ) {
-                            with(list[0]) {
-                                val lifeDest = LifeDestination()
-                                SharedContainer(
-                                    key = lifeDest.key,
-                                    shape = MaterialTheme.shapes.medium.copy(
-                                        topStart = CornerSize(0.dp),
-                                        topEnd = CornerSize(0.dp),
-                                    ),
-                                    containerColor = cardNormalColor()
-                                ) {
-                                    TransplantListItem(
-                                        color = cardNormalColor(),
-                                        headlineContent = { Text(title) },
-                                        overlineContent = { Text(typeName)},
-                                        leadingContent = { Icon(painterResource(R.drawable.temp_preferences_eco),null)},
-                                        modifier = Modifier.clickable {
-                                            navController.push(lifeDest)
-                                        },
-                                    )
-                                }
+                        val data = list?.get(0) ?: return@AnimatedVisibility
+                        with(data) {
+                            val lifeDest = LifeDestination()
+                            SharedContainer(
+                                key = lifeDest.key,
+                                shape = MaterialTheme.shapes.medium.copy(
+                                    topStart = CornerSize(0.dp),
+                                    topEnd = CornerSize(0.dp),
+                                ),
+                                containerColor = cardNormalColor()
+                            ) {
+                                TransplantListItem(
+                                    color = cardNormalColor(),
+                                    headlineContent = { Text(title) },
+                                    overlineContent = { Text(typeName)},
+                                    leadingContent = { Icon(painterResource(R.drawable.temp_preferences_eco),null)},
+                                    modifier = Modifier.clickable {
+                                        navController.push(lifeDest)
+                                    },
+                                )
                             }
                         }
                     }
