@@ -66,7 +66,6 @@ import com.hfut.schedule.logic.util.sys.Starter
 import com.hfut.schedule.logic.util.sys.datetime.DateTimeManager
 import com.hfut.schedule.logic.util.sys.datetime.SpecialDay
 import com.hfut.schedule.logic.util.sys.datetime.isHolidayOrSpecificWorkDay
-import com.hfut.schedule.logic.util.sys.showDevelopingToast
 import com.hfut.schedule.network.api.model.Constant
 import com.hfut.schedule.network.api.model.response.html.Bus
 import com.hfut.schedule.ui.component.button.BUTTON_END_PADDING
@@ -128,6 +127,7 @@ private enum class BusDate(val type : String,val description: String) {
 
 @OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class)
 @Composable
+@Deprecated("智慧社区数据源，现在不给最新值了")
 fun BusScreen(
     vm : NetWorkViewModel,
 ) {
@@ -817,7 +817,7 @@ private fun BusNowScreen(
                             newEventParams = AddEventDestination.Companion.NewEventParams(
                                 title = "乘坐校车(终到:$to)",
                                 desc = place,
-                                isSchedule = false,
+                                isSchedule = true,
                                 date = date,
                                 startTime = time,
                                 endTime = time

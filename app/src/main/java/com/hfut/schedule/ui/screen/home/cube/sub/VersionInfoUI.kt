@@ -54,7 +54,7 @@ import com.xah.navigation.util.LocalNavController
 import com.xah.navigation.util.LocalNavControllerSafely
 import kotlinx.coroutines.launch
 
-private const val RELEASE_DATE = "2026-12-31"
+private const val RELEASE_DATE = "2027-01-01"
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
@@ -65,20 +65,8 @@ fun VersionInfo() {
         // 关闭着色器 容器共享以填充方式 使用自定义颜色 -> 复现颜色填充不一的问题
 //        UpdateItems("新增 为Android 12设备适配课程表使用背景时的组件模糊效果")
 //        UpdateItems("新增 添加时间段日程支持多选日期")
+        UpdateItems("修复 跨栈返回时动画异常的Bug")
 //        UpdateItems("新增 使用提示","位于 选项-维护与关于",to = To.Screen(TipsDestination))//
-        UpdateItems("新增 校车支持添加为日程","位于 查询中心-校车-出行，每个项目右上角的按钮",to = To.Screen(BusDestination))//
-        UpdateItems("新增 Android 12及以下设备支持镜像缩放效果","由于实现机制不同，相比Android 13+的性能表现略差，请酌情开启，位于 选项-外观设置-动效-特效等级，大于等于Level2时，会显示相应开关",to = To.Screen(SettingsAppearanceDestination))//
-        UpdateItems("回归 启动台展开收起支持跟手","v4.19.4的功能，历经36个版本终于回归了")//
-        UpdateItems("修复 点击聚焦页面的天气预警后崩溃的Bug")//
-        UpdateItems("修复 教室课程表长按空闲区域时异常唤出拖拽块的Bug")//
-        UpdateItems("修复 聚焦页面右下角添加日程按钮位置异常偏高的Bug")//
-        UpdateItems("修复 用户刷新登陆成功后，返回时再次回到登陆页面的Bug")//
-        UpdateItems("修复 Android 11及以下在系统与App的深色模式开关状态相反时，打开新的Activity出现开屏闪烁的Bug")//
-        UpdateItems("优化 转场动画特效等级Level3时的性能" ,type = UpdateType.PERFORMANCE)//
-        UpdateItems("优化 精简若干冗余选项开关", type = UpdateType.DEGREE)//
-        UpdateItems("优化 通知公告存在部分重复项目的问题")//
-        UpdateItems("优化 拉取最新节假日安排的机制")//
-        UpdateItems("优化 全局统一对系统导航栏的避让")//
 //        UpdateItems("优化 打开外观设置、添加日程页面时的动画掉帧", type = UpdateType.PERFORMANCE)
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
 //        UpdateItems("新增 语言切换功能","位于 选项-偏好与配置-语言，支持中英文",to = To.Screen(SettingsConfigurationDestination))
