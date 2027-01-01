@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -54,7 +53,7 @@ import com.xah.common.logic.state.NetworkUiState
 import com.hfut.schedule.logic.util.storage.kv.SharedPrefs
 import com.hfut.schedule.logic.util.sys.PermissionSet.checkAndRequestCameraPermission
 import com.hfut.schedule.logic.util.sys.showToast
-import com.hfut.schedule.ui.component.camera.ScanQrCodeView
+import com.hfut.schedule.ui.component.camera.ScanQrCodeTextureView
 import com.hfut.schedule.ui.component.container.CARD_NORMAL_DP
 import com.hfut.schedule.ui.component.dialog.LittleDialog
 import com.hfut.schedule.ui.component.network.CommonNetworkScreen
@@ -62,7 +61,6 @@ import com.hfut.schedule.ui.component.status.StatusIcon
 import com.hfut.schedule.ui.component.text.DividerTextExpandedWith
 import com.hfut.schedule.ui.component.text.HazeBottomSheetTopBar
 import com.xah.common.ui.style.padding.NavigationBarPaddingSpacer
-import com.xah.common.ui.style.padding.appNavigationBarPadding
 import com.hfut.schedule.ui.style.color.textFiledTransplant
 import com.hfut.schedule.ui.style.corner.bottomSheetRound
 import com.hfut.schedule.ui.style.special.HazeBottomSheet
@@ -147,7 +145,7 @@ fun StartShowerUI(vm: NetWorkViewModel, hazeState: HazeState) {
             }
         ) {
             Box(modifier = Modifier.height(height)) {
-                ScanQrCodeView(modifier = Modifier.fillMaxSize()) { result ->
+                ScanQrCodeTextureView(modifier = Modifier.fillMaxSize()) { result ->
                     val text = result.text
                     if(text.contains("KLCXKJ-Water")) {
                         try {

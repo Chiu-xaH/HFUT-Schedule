@@ -4,20 +4,16 @@ import android.graphics.Bitmap
 import android.graphics.Matrix
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
-import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
@@ -29,18 +25,11 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.MultiFormatReader
-import com.google.zxing.NotFoundException
 import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.common.HybridBinarizer
-import com.hfut.schedule.R
 import com.hfut.schedule.logic.util.other.QRCodeAnalyzer
-import com.hfut.schedule.logic.util.storage.kv.DataStoreManager
-import com.hfut.schedule.ui.component.status.StatusIcon
 import com.hfut.schedule.ui.nav.destination.ScanQrCodeDestination
 import com.xah.common.logic.util.LogUtil
-import com.xah.common.ui.component.status.LoadingScreen
-import com.xah.common.ui.style.align.CenterScreen
-import com.xah.common.ui.util.text
 
 
 @Composable
@@ -49,16 +38,16 @@ fun ScanQrCode(
     onResult : (com.google.zxing.Result) -> Unit,
 ) {
 //    val enableCameraDynamicRecord by DataStoreManager.enableCameraDynamicRecord.collectAsState(initial = null)
-    val enableCameraDynamicRecord = remember { false }
+    val enableCameraDynamicRecord = remember { true }
 
     when(enableCameraDynamicRecord) {
-        true -> ScanQrCodeView2(modifier,onResult)
-        false -> ScanQrCodeView(modifier,onResult)
+        true -> ScanQrCodeTextureView(modifier,onResult)
+        false -> ScanQrCodeSurfaceView(modifier,onResult)
         null -> ScanQrCodeDestination.PlaceHolder()
     }
 }
 @Composable
-fun ScanQrCodeView(
+fun ScanQrCodeSurfaceView(
     modifier: Modifier = Modifier,
     onResult : (com.google.zxing.Result) -> Unit,
 ) {
@@ -118,7 +107,7 @@ fun decode(bitmap: Bitmap): com.google.zxing.Result? {
 }
 
 @Composable
-fun ScanQrCodeView2(
+fun ScanQrCodeTextureView(
     modifier: Modifier = Modifier,
     onResult: (com.google.zxing.Result) -> Unit,
 ) {
