@@ -6,18 +6,20 @@
 <div align="center">
 
 [![GitHub](https://img.shields.io/github/v/release/Chiu-xaH/HFUT-Schedule?logo=github&label=GitHub&style=for-the-badge)](https://github.com/Chiu-xaH/HFUT-Schedule/releases/latest)
+[![Gitee](https://img.shields.io/github/v/release/Chiu-xaH/HFUT-Schedule?logo=gitee&label=Gitee&style=for-the-badge)](https://gitee.com/chiu-xah/HFUT-Schedule/releases/tag/Android)
 [![F-Droid](https://img.shields.io/f-droid/v/com.hfut.schedule?logo=fdroid&style=for-the-badge)](https://f-droid.org/packages/com.hfut.schedule)
-[![F-Droid](https://img.shields.io/github/v/release/Chiu-xaH/HFUT-Schedule?logo=gitee&label=Gitee&style=for-the-badge)](https://gitee.com/chiu-xah/HFUT-Schedule/releases/tag/Android)
-
+[![OpenApk](https://img.shields.io/github/v/release/Chiu-xaH/HFUT-Schedule?logo=openApk&label=OpenApk&style=for-the-badge)](https://www.openapk.net/%E8%9A%E5%9C%A8%E5-%A5%E5%A4-/com.hfut.schedule/)
 </div>
 
 > 从 stage 分支构建；
-> 
-> F-Droid 发行的版本经过重签名（无法与其他渠道版本更新覆盖安装 Apk），且节奏较慢，不推荐 ；
-> 
+>
 > Github 发行的版本有三个 Apk，分别对应 arm64, x86_64, 通用包（universal），按需选择安装（一般选 arm64）；
+>
+> Gitee 发行的是 Github 的 arm64，适用于绝大多数移动设备；
 > 
-> Gitee 发行的版本只有 arm64，且只有 arm64 版本支持增量更新。
+> F-Droid 发行的版本经过重签名（无法与其他渠道版本覆盖安装），且节奏较慢，不太推荐 ；
+>
+> OpenApk 发行的是 Github 的三个 Apk。
 
 ### [开发版（Dev）](https://github.com/Chiu-xaH/HFUT-Schedule/releases/tag/Develop)
 > 供尝鲜正在开发中的版本，每次随 dev 分支代码提交而触发 CI 构建 Apk，不代表最终正式版。
@@ -173,5 +175,5 @@ Android 8.0 (SDK26+) 及以上，接入互联网
 若干开发者和用户的帮助：
 - linsui 帮助上架 F-Droid
 - James-Zhang2 提供 GPA 评定数据源
-- tinyvan,Today1337, zxbmmmmmmmmm, Junpgle, G-E-E-D 提交 RR 助力开发
+- 若干 Contributor 提交 PR 帮助开发（见右侧）
 - 其他用户帮助推广、通过邮件、issue 等提供功能建议与反馈等，在此不一一列举了

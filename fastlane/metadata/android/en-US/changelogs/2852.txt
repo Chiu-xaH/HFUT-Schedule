@@ -1,0 +1,13 @@
+• New Shuttle trips can be added as events (Query Center → Shuttle → Trips, top-right button on each item)
+• New Mirror zoom effects on Android 12 and below (slightly slower than Android 13+ due to the implementation; enable at your discretion; Options → Appearance → Motion → Effect level; the switch appears at Level 2+)
+• Restored Launcher expand/collapse now follows the gesture (a v4.19.4 feature, back after 36 versions)
+• Fixed Crash when tapping weather alerts on the Focus page
+• Fixed Drag block wrongly appearing when long-pressing empty areas in the classroom timetable
+• Fixed Add-event button sitting too high at the bottom-right of the Focus page
+• Fixed Login page reappearing when going back after a successful refresh login
+• Fixed Startup flash on Android 11 and below when system and app dark-mode switches differ and a new Activity opens
+• Improved Transition effect performance at Level 3
+• Improved Removed several redundant option switches
+• Improved Duplicate items in announcements
+• Improved Mechanism for fetching the latest holiday schedule
+• Improved Unified system navigation bar inset handling across the app

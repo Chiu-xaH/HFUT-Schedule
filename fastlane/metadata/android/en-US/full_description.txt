@@ -1,1 +1,1 @@
-HFUT-Schedule is an all-in-one school service app for Hefei University of Technology students. You can view your academic affairs information, school card information and Internet electric bills.
+An all-in-one campus service Android app for undergraduates at Hefei University of Technology (HFUT), covering 40+ scenarios and features across academic affairs, campus life, and on-campus services. Built with a native, modern tech stack, it delivers a comprehensive, clean, and efficient experience.

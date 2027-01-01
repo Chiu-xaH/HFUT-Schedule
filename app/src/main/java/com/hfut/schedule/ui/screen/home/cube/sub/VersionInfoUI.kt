@@ -66,6 +66,7 @@ fun VersionInfo() {
 //        UpdateItems("新增 为Android 12设备适配课程表使用背景时的组件模糊效果")
 //        UpdateItems("新增 添加时间段日程支持多选日期")
         UpdateItems("修复 跨栈返回时动画异常的Bug")
+        // 给扫码适配启动台
 //        UpdateItems("新增 使用提示","位于 选项-维护与关于",to = To.Screen(TipsDestination))//
 //        UpdateItems("优化 打开外观设置、添加日程页面时的动画掉帧", type = UpdateType.PERFORMANCE)
 //        UpdateItems("新增 合工大教务数据源的开课查询、培养方案、个人信息",to = To.Screen(PersonInfoDestination))
