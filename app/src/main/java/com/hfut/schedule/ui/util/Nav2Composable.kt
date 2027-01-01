@@ -9,7 +9,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.xah.floating.component.FloatingBackHandler
 import com.xah.floating.util.LocalFloatingControllerSafely
-import com.xah.navigation.component.NavigationBackHandler
+import com.xah.navigation.component.helper.NavigationBackHandler
 import com.xah.navigation.util.LocalNavControllerSafely
 
 @OptIn(ExperimentalSharedTransitionApi::class)
